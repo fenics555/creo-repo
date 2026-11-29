@@ -13,7 +13,9 @@ executor: Cline
 > 🔗 **Смежная тема — API Creo:** `D:\AI\repo\Creo\API\_INDEX.md` → `SKILL_creojs_api.md` (Creo.JS / `pfc*`),
 > `SKILL_creo_api_ecosystem.md` (OTK, JLINK, VB, Web.Link, CREOSON). Там — API **самого Creo** (`pfc*`);
 > здесь — API **подпрограмм дома** (как программа управляет собой). Разные предметы, перекрёстные ссылки для быстрого поиска.
-> Живой образец (боевой): `D:\AI\tools\agent\plm_reader\plm_api.py` + `plm_api_adapter.py` (V221, 21 команда).
+> Живые образцы (боевые):
+> - `D:\AI\tools\agent\plm_reader\plm_api.py` + `plm_api_adapter.py` (V221, **21 команда**: жизнь/настройки/БД/логи/операции + write).
+> - `D:\AI\tools\agent\config_audit\config_audit_api.py` + `config_audit_api_adapter.py` (V2, **8 команд** read-only: status/settings/vars/install/audit/audit_protk/report_list/log_tail) — второй носитель, класс Р.
 > Эталон-первоисточник: `D:\AI\AGENT_SETTINGS\checks\stand_gui_v2.py` (методы `_api_*`, строки ~2546–2760).
 > Дорожная карта и эстафета темы: `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_API.md`, `ESTAFETA_AGENT_API.md`.
 
