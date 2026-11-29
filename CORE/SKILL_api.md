@@ -2,7 +2,7 @@
 name: api
 system: дом
 description: Use when: всё про API дома — API-слой подпрограмм (управление без вспомогательных скриптов через файловые JSON-команды api\in|out) и навигация на API Creo. Точка входа темы «API».
-when: API, API дома, API подпрограммы, program_api, plm_api, config_audit_api, dup_scan_api, cmnm_scan_api, agent_api, файловый API, управление без скриптов, api/in api/out, вкладка API, schema команды, api-пульт инструмента, pult_api, каналы управления, проба API, _probe, API Creo, creojs, pfc, jlink, otk, creoson
+when: API, API дома, API подпрограммы, program_api, plm_api, config_audit_api, dup_scan_api, cmnm_scan_api, orphan_scan_api, agent_api, файловый API, управление без скриптов, api/in api/out, вкладка API, schema команды, api-пульт инструмента, pult_api, каналы управления, проба API, _probe, API Creo, creojs, pfc, jlink, otk, creoson
 priority: high
 date: 29.11.2026
 executor: Cline
@@ -18,6 +18,7 @@ executor: Cline
 > - `D:\AI\tools\agent\config_audit\config_audit_api.py` + `config_audit_api_adapter.py` (V2, **8 команд** read-only: status/settings/vars/install/audit/audit_protk/report_list/log_tail) — второй носитель, класс Р.
 > - `D:\AI\tools\agent\dup_scan\dup_scan_api.py` + `dup_scan_api_adapter.py` (v1, **6 команд**: status/settings_get/settings_set/run/log_list/log_tail; поиск read-only, перенос — `mode=move`+`apply`) — третий носитель, класс Р.
 > - `D:\AI\tools\agent\cmnm_scan\cmnm_scan_api.py` + `cmnm_scan_api_adapter.py` (v1, **6 команд**: status/settings_get/settings_set/run/log_list/log_tail; сверка внутреннего имени CMNM с именем файла, read-only) — четвёртый носитель, класс Р.
+> - `D:\AI\tools\agent\orphan_scan\orphan_scan_api.py` + `orphan_scan_api_adapter.py` (v1, **6 команд**: status/settings_get/settings_set/run/log_list/log_tail; поиск чертежей-сирот, read-only, читает базы агента) — пятый носитель, класс Р. **Особенность:** движок — КЛАСС `OrphanScanner`, `scan()` ничего не возвращает (результат в атрибутах `stats`/`orphans`).
 > Эталон-первоисточник: `D:\AI\AGENT_SETTINGS\checks\stand_gui_v2.py` (методы `_api_*`, строки ~2546–2760).
 > Дорожная карта и эстафета темы: `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_API.md`, `ESTAFETA_AGENT_API.md`.
 
@@ -102,6 +103,10 @@ executor: Cline
 - 🔴 **`read=False` в каркасе = ТРЕБОВАНИЕ `apply`.** Чисто читающую команду (напр. `run` в режиме `report`) регистрируй
   **read-командой** (`read=True`), а защиту write-ветки держи **ВНУТРИ** обработчика (`if mode=='move' and cmd.get('apply')`).
   Иначе каркас отвергнет нормальный отчёт («write-команда: нужен флаг apply»).
+- 🔴 **Движок может быть КЛАССОМ, а не функцией (находка orphan_scan, 29.11.2026).** У `orphan_scan` движок — класс
+  `OrphanScanner`: адаптер создаёт экземпляр (`d.OrphanScanner()`), зовёт `scan(roots=...)`, а результат читает из
+  **атрибутов** (`stats`, `orphans`, `model_elsewhere_list`, `distribution`) — потому что `scan()` **возвращает `None`**.
+  Сверяй: функция это или метод; что возвращает; где лежит результат (return или self.*).
 
 ### ГРАБЛИ, ПРОВЕРЕННЫЕ ТЕСТОМ 28/28 (28.11.2026, PLM V221)
 
@@ -142,6 +147,7 @@ executor: Cline
   - `D:\AI\PROBA\agent_api_probe\_probe_ca_live.py` — config_audit (8 команд, класс Р) → `PROBE_CA_LIVE OK (10/10)`.
   - `D:\AI\PROBA\agent_api_probe\_probe_dup_live.py` — dup_scan (6 команд, класс Р, **с `clean_api()`**) → `PROBE_DUP_LIVE OK (12/12)`.
   - `D:\AI\PROBA\agent_api_probe\_probe_cmnm_live.py` — cmnm_scan (6 команд, класс Р, **с `clean_api()`**, фикстура с Creo-заголовком CMNM) → `PROBE_CMNM_LIVE OK (11/11)`.
+  - `D:\AI\PROBA\agent_api_probe\_probe_orphan_live.py` — orphan_scan (6 команд, класс Р, **с `clean_api()`**, фикстура: .drw с моделью рядом и без) → `PROBE_ORPHAN_LIVE OK (13/13)`.
 - Запуск: `Start-Process python -ArgumentList '-X','utf8','<путь>\_probe_api_all.py'` (фоном, лог в урну).
 - 🔴 **ПЕРЕД ПРОБОЙ — ЧИСТИТЬ `api\in` и `api\out`** (иначе `raw()` прочитает старый ответ из `out` и соврёт). См. `clean_api()` в `_probe_dup_live.py`.
 - Что проверять обязательно: `schema` = число команд; write-без-`apply` → отказ; `db_query` не-SELECT → отказ;
