@@ -154,6 +154,8 @@ executor: Cline
   - `D:\AI\PROBA\agent_api_probe\_probe_drw_live.py` — drawing_audit (6 команд, класс Р, **с `clean_api()`**, фикстура: настоящий PDF через pymupdf) → `PROBE_DRW_LIVE OK (11/11)`.
 - Запуск: `Start-Process python -ArgumentList '-X','utf8','<путь>\_probe_api_all.py'` (фоном, лог в урну).
 - 🔴 **ПЕРЕД ПРОБОЙ — ЧИСТИТЬ `api\in` и `api\out`** (иначе `raw()` прочитает старый ответ из `out` и соврёт). См. `clean_api()` в `_probe_dup_live.py`.
+- **ПРОВЕРКА ВСЕХ НОСИТЕЛЕЙ СРАЗУ:** `D:\AI\PROBA\agent_api_probe\_probe_all_tools.py` — гоняет все 7 проб подпроцессами,
+  печатает `ALL_PROBES OK (7/7)`. Запускать **фоном** (PLM-проба ~48 с, лимит консоли 30 с): `Start-Process python -ArgumentList '-X','utf8','<путь>\_probe_all_tools.py'` + лог в урну.
 - Что проверять обязательно: `schema` = число команд; write-без-`apply` → отказ; `db_query` не-SELECT → отказ;
   `db_info.writable` = `False` для `Z:`; `settings_set` → есть `backup`; **реальный поиск/действие на временной фикстуре** (не только `ok:true`).
 - 🔴 После правки каркаса/адаптера — пересобрать манифест: `python make_version_json.py "<notes>"` + `--verify`.
