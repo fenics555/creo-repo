@@ -2,7 +2,7 @@
 name: api
 system: дом
 description: Use when: всё про API дома — API-слой подпрограмм (управление без вспомогательных скриптов через файловые JSON-команды api\in|out) и навигация на API Creo. Точка входа темы «API».
-when: API, API дома, API подпрограммы, program_api, plm_api, config_audit_api, dup_scan_api, cmnm_scan_api, orphan_scan_api, hol_check_api, drawing_audit_api, log_clean_api, make_lst_api, agent_api, файловый API, управление без скриптов, api/in api/out, вкладка API, schema команды, api-пульт инструмента, pult_api, каналы управления, проба API, _probe, API Creo, creojs, pfc, jlink, otk, creoson
+when: API, API дома, API подпрограммы, program_api, plm_api, config_audit_api, dup_scan_api, cmnm_scan_api, orphan_scan_api, hol_check_api, drawing_audit_api, log_clean_api, make_lst_api, purge_versions_api, agent_api, файловый API, управление без скриптов, api/in api/out, вкладка API, schema команды, api-пульт инструмента, pult_api, каналы управления, проба API, _probe, API Creo, creojs, pfc, jlink, otk, creoson
 priority: high
 date: 29.11.2026
 executor: Cline
@@ -23,6 +23,7 @@ executor: Cline
 > - `D:\AI\tools\agent\drawing_audit\drawing_audit_api.py` + `drawing_audit_api_adapter.py` (v1, **6 команд**: status/settings_get/settings_set/run/log_list/log_tail; аудит PDF-чертежей, read-only, требует `pymupdf`) — седьмой носитель, класс Р.
 > - `D:\AI\tools\agent\log_clean\log_clean_api.py` + `log_clean_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/scan/clean/log_list/log_tail; уборка логов: `scan` read, `clean` write+apply, корзина) — восьмой носитель, класс Р.
 > - `D:\AI\tools\agent\make_lst\make_lst_api.py` + `make_lst_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/build/write/log_list/log_tail; сборка list.lst: `build` read, `write` write+apply+бэкап `_pre`) — девятый носитель, класс Р.
+> - `D:\AI\tools\agent\purge_versions\purge_versions_api.py` + `purge_versions_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/preview/execute/log_list/log_tail; очистка версий: `preview` read, `execute` write+apply+перенос в backup_dir) — десятый носитель, класс Р.
 > Эталон-первоисточник: `D:\AI\AGENT_SETTINGS\checks\stand_gui_v2.py` (методы `_api_*`, строки ~2546–2760).
 > Дорожная карта и эстафета темы: `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_API.md`, `ESTAFETA_AGENT_API.md`.
 
@@ -156,6 +157,7 @@ executor: Cline
   - `D:\AI\PROBA\agent_api_probe\_probe_drw_live.py` — drawing_audit (6 команд, класс Р, **с `clean_api()`**, фикстура: настоящий PDF через pymupdf) → `PROBE_DRW_LIVE OK (11/11)`.
   - `D:\AI\PROBA\agent_api_probe\_probe_lc_live.py` — log_clean (7 команд, класс Р, **с `clean_api()`**, фикстура: старый лог 60 дней + свежий; проверка write+apply) → `PROBE_LC_LIVE OK (13/13)`.
   - `D:\AI\PROBA\agent_api_probe\_probe_ml_live.py` — make_lst (7 команд, класс Р, **с `clean_api()`**, запись в ВРЕМЕННУЮ папку, не на Z:; проверка build read + write apply) → `PROBE_ML_LIVE OK (13/13)`.
+  - `D:\AI\PROBA\agent_api_probe\_probe_pv_live.py` — purge_versions (7 команд, класс Р, **с `clean_api()`**, фикстура: model.prt.1/2/3; проверка preview read + execute apply+бэкап) → `PROBE_PV_LIVE OK (12/12)`.
 - Запуск: `Start-Process python -ArgumentList '-X','utf8','<путь>\_probe_api_all.py'` (фоном, лог в урну).
 - 🔴 **ПЕРЕД ПРОБОЙ — ЧИСТИТЬ `api\in` и `api\out`** (иначе `raw()` прочитает старый ответ из `out` и соврёт). См. `clean_api()` в `_probe_dup_live.py`.
 - **ПРОВЕРКА ВСЕХ НОСИТЕЛЕЙ СРАЗУ:** `D:\AI\PROBA\agent_api_probe\_probe_all_tools.py` — гоняет все 7 проб подпроцессами,
