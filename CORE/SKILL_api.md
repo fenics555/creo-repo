@@ -16,6 +16,7 @@ executor: Cline
 > Живые образцы (боевые):
 > - `D:\AI\tools\agent\plm_reader\plm_api.py` + `plm_api_adapter.py` (V221, **21 команда**: жизнь/настройки/БД/логи/операции + write).
 > - `D:\AI\tools\agent\config_audit\config_audit_api.py` + `config_audit_api_adapter.py` (V2, **8 команд** read-only: status/settings/vars/install/audit/audit_protk/report_list/log_tail) — второй носитель, класс Р.
+> - `D:\AI\tools\agent\dup_scan\dup_scan_api.py` + `dup_scan_api_adapter.py` (v1, **6 команд**: status/settings_get/settings_set/run/log_list/log_tail; поиск read-only, перенос — `mode=move`+`apply`) — третий носитель, класс Р.
 > Эталон-первоисточник: `D:\AI\AGENT_SETTINGS\checks\stand_gui_v2.py` (методы `_api_*`, строки ~2546–2760).
 > Дорожная карта и эстафета темы: `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_API.md`, `ESTAFETA_AGENT_API.md`.
 
