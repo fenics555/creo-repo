@@ -2,7 +2,7 @@
 name: api
 system: дом
 description: Use when: всё про API дома — API-слой подпрограмм (управление без вспомогательных скриптов через файловые JSON-команды api\in|out) и навигация на API Creo. Точка входа темы «API».
-when: API, API дома, API подпрограммы, program_api, plm_api, config_audit_api, dup_scan_api, cmnm_scan_api, orphan_scan_api, agent_api, файловый API, управление без скриптов, api/in api/out, вкладка API, schema команды, api-пульт инструмента, pult_api, каналы управления, проба API, _probe, API Creo, creojs, pfc, jlink, otk, creoson
+when: API, API дома, API подпрограммы, program_api, plm_api, config_audit_api, dup_scan_api, cmnm_scan_api, orphan_scan_api, hol_check_api, agent_api, файловый API, управление без скриптов, api/in api/out, вкладка API, schema команды, api-пульт инструмента, pult_api, каналы управления, проба API, _probe, API Creo, creojs, pfc, jlink, otk, creoson
 priority: high
 date: 29.11.2026
 executor: Cline
@@ -19,6 +19,7 @@ executor: Cline
 > - `D:\AI\tools\agent\dup_scan\dup_scan_api.py` + `dup_scan_api_adapter.py` (v1, **6 команд**: status/settings_get/settings_set/run/log_list/log_tail; поиск read-only, перенос — `mode=move`+`apply`) — третий носитель, класс Р.
 > - `D:\AI\tools\agent\cmnm_scan\cmnm_scan_api.py` + `cmnm_scan_api_adapter.py` (v1, **6 команд**: status/settings_get/settings_set/run/log_list/log_tail; сверка внутреннего имени CMNM с именем файла, read-only) — четвёртый носитель, класс Р.
 > - `D:\AI\tools\agent\orphan_scan\orphan_scan_api.py` + `orphan_scan_api_adapter.py` (v1, **6 команд**: status/settings_get/settings_set/run/log_list/log_tail; поиск чертежей-сирот, read-only, читает базы агента) — пятый носитель, класс Р. **Особенность:** движок — КЛАСС `OrphanScanner`, `scan()` ничего не возвращает (результат в атрибутах `stats`/`orphans`).
+> - `D:\AI\tools\agent\hol_check\hol_check_api.py` + `hol_check_api_adapter.py` (v1, **6 команд**: status/settings_get/settings_set/run/log_list/log_tail; проверка таблиц отверстий `.hol`, read-only) — шестой носитель, класс Р.
 > Эталон-первоисточник: `D:\AI\AGENT_SETTINGS\checks\stand_gui_v2.py` (методы `_api_*`, строки ~2546–2760).
 > Дорожная карта и эстафета темы: `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_API.md`, `ESTAFETA_AGENT_API.md`.
 
@@ -148,6 +149,7 @@ executor: Cline
   - `D:\AI\PROBA\agent_api_probe\_probe_dup_live.py` — dup_scan (6 команд, класс Р, **с `clean_api()`**) → `PROBE_DUP_LIVE OK (12/12)`.
   - `D:\AI\PROBA\agent_api_probe\_probe_cmnm_live.py` — cmnm_scan (6 команд, класс Р, **с `clean_api()`**, фикстура с Creo-заголовком CMNM) → `PROBE_CMNM_LIVE OK (11/11)`.
   - `D:\AI\PROBA\agent_api_probe\_probe_orphan_live.py` — orphan_scan (6 команд, класс Р, **с `clean_api()`**, фикстура: .drw с моделью рядом и без) → `PROBE_ORPHAN_LIVE OK (13/13)`.
+  - `D:\AI\PROBA\agent_api_probe\_probe_hol_live.py` — hol_check (6 команд, класс Р, **с `clean_api()`**, фикстура: .hol с разорванным именем колонки) → `PROBE_HOL_LIVE OK (12/12)`.
 - Запуск: `Start-Process python -ArgumentList '-X','utf8','<путь>\_probe_api_all.py'` (фоном, лог в урну).
 - 🔴 **ПЕРЕД ПРОБОЙ — ЧИСТИТЬ `api\in` и `api\out`** (иначе `raw()` прочитает старый ответ из `out` и соврёт). См. `clean_api()` в `_probe_dup_live.py`.
 - Что проверять обязательно: `schema` = число команд; write-без-`apply` → отказ; `db_query` не-SELECT → отказ;
