@@ -2,7 +2,7 @@
 name: api
 system: дом
 description: Use when: всё про API дома — API-слой подпрограмм (управление без вспомогательных скриптов через файловые JSON-команды api\in|out) и навигация на API Creo. Точка входа темы «API». 🔴 ЗАКОН ПИСАРЯ: файлы API чистит сам каркас программы (ротор out, чистка in), а не клиент.
-when: API, API дома, API подпрограммы, program_api, plm_api, config_audit_api, dup_scan_api, cmnm_scan_api, orphan_scan_api, hol_check_api, drawing_audit_api, log_clean_api, make_lst_api, purge_versions_api, navigator_api, rules_api, checks_api, excel_api, db_profile_api, services_live_api, batch_params_api, plan_run_api, postregen_clean_api, agent_api, файловый API, управление без скриптов, api/in api/out, вкладка API, schema команды, api-пульт инструмента, pult_api, каналы управления, проба API, _probe, чистота API, писарь, ротор out, мусор api, api_call, API Creo, creojs, pfc, jlink, otk, creoson
+when: API, API дома, API подпрограммы, program_api, plm_api, config_audit_api, dup_scan_api, cmnm_scan_api, orphan_scan_api, hol_check_api, drawing_audit_api, log_clean_api, make_lst_api, purge_versions_api, navigator_api, rules_api, checks_api, excel_api, db_profile_api, services_live_api, batch_params_api, plan_run_api, postregen_clean_api, agent_api, файловый API, управление без скриптов, api/in api/out, вкладка API, schema команды, api-пульт инструмента, pult_api, каналы управления, проба API, _probe, чистота API, писарь, ротор out, мусор api, api_call, турбо, poll, скорость API, нагрузка диск, API Creo, creojs, pfc, jlink, otk, creoson
 priority: high
 date: 30.11.2026
 executor: Cline
@@ -161,6 +161,29 @@ executor: Cline
   `mode=move`+`apply` → `moved>=1` (перенос в `_trash_dup`).
 - **Переносимость:** после добавления API прогнать `tool_contract.py` → **«контрактов: N, проблемных: 0»**
   (жёстких путей `D:\AI`/`C:\` в `*_api*.py` быть не должно).
+
+## ⚡ ТУРБО-РЕЖИМ КАРКАСА (poll=0.02, 30.11.2026)
+
+**Замер (живой, 30.11.2026):** `api_call` при `poll=1.5` = **1502 мс/вызов**; при `poll=0.02` = **22 мс/вызов**
+(ускорение в **~68 раз**). Все 19 каркасов переведены на турбо.
+
+| poll | мс/вызов |
+|---|---|
+| 1.5 с (было) | 1502 |
+| 0.2 с | 202 |
+| 0.05 с | 52 |
+| **0.02 с (стало)** | **22** |
+
+- **Адаптивный `_loop`:** после работы — пауза `poll` (0.02); в простое плавно растёт до `idle_max` (0.5 с),
+  чтобы простаивающий поток не жёг CPU и не дёргал антивирус. Первый файл всё равно ловится за ~20 мс.
+- **Клиент `api_tools.api_call`** ждёт ответ шагом **0.01 с** (было 0.1) — без этого турбо не виден.
+- **Безопасно для диска (замер):** `os.listdir` маленькой папки = **8.5 мкс** — это **кэш каталога в RAM**,
+  диск не трогается. При `poll=0.02` нагрузка = **0.43 мс CPU/с** (0.04% ядра); в простое (0.5 с) — 0.017 мс/с.
+  SSD от чтения не изнашивается. **Единственный риск — антивирус** (много событий) → лечится адаптивом/исключением `api\`.
+- **Стоимость батареи проб** упала в ~10 раз (dup_scan 18 с → 1.8 с; вся батарея 19 проб ~6 мин → ~60 с).
+- **Гонка при турбо:** пробы идут ~1.6 с, подпроцесс не успевает освободить ресурсы → следующий стартует поверх
+  (мигающие провалы на разных программах). **Лечение:** пауза 0.8 с между пробами в `_probe_all_tools.py`.
+- **`watchdog`** (события ОС) — не используем: внешняя зависимость, каркас держим на **чистой stdlib**.
 
 ## 🔴 ЧИСТОТА ФАЙЛОВ API — ЗАКОН ПИСАРЯ (30.11.2026)
 
