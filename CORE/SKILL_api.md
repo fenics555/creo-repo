@@ -2,7 +2,7 @@
 name: api
 system: дом
 description: Use when: всё про API дома — API-слой подпрограмм (управление без вспомогательных скриптов через файловые JSON-команды api\in|out) и навигация на API Creo. Точка входа темы «API».
-when: API, API дома, API подпрограммы, program_api, plm_api, config_audit_api, dup_scan_api, cmnm_scan_api, orphan_scan_api, hol_check_api, drawing_audit_api, log_clean_api, make_lst_api, purge_versions_api, navigator_api, rules_api, checks_api, agent_api, файловый API, управление без скриптов, api/in api/out, вкладка API, schema команды, api-пульт инструмента, pult_api, каналы управления, проба API, _probe, API Creo, creojs, pfc, jlink, otk, creoson
+when: API, API дома, API подпрограммы, program_api, plm_api, config_audit_api, dup_scan_api, cmnm_scan_api, orphan_scan_api, hol_check_api, drawing_audit_api, log_clean_api, make_lst_api, purge_versions_api, navigator_api, rules_api, checks_api, excel_api, db_profile_api, services_live_api, batch_params_api, plan_run_api, postregen_clean_api, agent_api, файловый API, управление без скриптов, api/in api/out, вкладка API, schema команды, api-пульт инструмента, pult_api, каналы управления, проба API, _probe, API Creo, creojs, pfc, jlink, otk, creoson
 priority: high
 date: 29.11.2026
 executor: Cline
@@ -27,6 +27,12 @@ executor: Cline
 > - `D:\AI\tools\agent\navigator\navigator_api.py` + `navigator_api_adapter.py` (v1, **9 команд**: status/settings_get/settings_set/find/find_words/bom/path/log_list/log_tail; навигация по базам: поиск/деталировка/пути, всё read-only) — одиннадцатый носитель, класс Р.
 > - `D:\AI\tools\agent\rules\rules_api.py` + `rules_api_adapter.py` (v1, **9 команд**: status/settings_get/settings_set/rules_get/rules_stats/rules_text/rules_check/log_list/log_tail; правила дома read-only) — двенадцатый носитель, класс Р. **Особенность:** движок ВНЕ папки (`..\rules_engine.py`), адаптер грузит из родительской папки; у rules нет settings-файла.
 > - `D:\AI\tools\agent\checks\checks_api.py` + `checks_api_adapter.py` (v1, **5 команд**: status/registry/run/log_list/log_tail; ЕДИНЫЙ ПРОГОН проверок дома, read-only) — тринадцатый носитель, класс Р. **Особенность:** движок В КОРНЕ агента (`..\checks.py`); нет settings.
+> - `D:\AI\tools\agent\excel\excel_api.py` + `excel_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/read/build/log_list/log_tail; XLSX: `read` read, `build` write+apply) — четырнадцатый носитель, класс Р.
+> - `D:\AI\tools\agent\db_profile\db_profile_api.py` + `db_profile_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/profile/run/log_list/log_tail; профиль баз read-only) — пятнадцатый носитель, **класс B (нет окна → батник-сервер `db_profile_api.bat`)**.
+> - `D:\AI\tools\agent\services_live\services_live_api.py` + `services_live_api_adapter.py` (v1, **6 команд**: status/settings_get/settings_set/check/log_list/log_tail; проверка портов read-only) — шестнадцатый носитель, **класс B (батник `services_live_api.bat`)**.
+> - `D:\AI\tools\agent\batch_params\batch_params_api.py` + `batch_params_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/plan/apply/log_list/log_tail; `plan` read, `apply` write+Creo) — семнадцатый носитель, класс Ж. **Особенность:** адаптер даёт движку путь к `creo_read` (в `plm_reader`) — сам `plan.py` падает.
+> - `D:\AI\tools\agent\plan_run\plan_run_api.py` + `plan_run_api_adapter.py` (v1, **6 команд**: status/validate/from_bp/run/log_list/log_tail; `validate`/`from_bp` read, `run` write+Creo) — восемнадцатый носитель, класс Ж.
+> - `D:\AI\tools\agent\postregen_clean\postregen_clean_api.py` + `postregen_clean_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/plan/apply/log_list/log_tail; `plan`/`apply` требуют Creoson при моделях) — девятнадцатый носитель, класс Ж.
 > Эталон-первоисточник: `D:\AI\AGENT_SETTINGS\checks\stand_gui_v2.py` (методы `_api_*`, строки ~2546–2760).
 > Дорожная карта и эстафета темы: `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_API.md`, `ESTAFETA_AGENT_API.md`.
 
@@ -164,6 +170,12 @@ executor: Cline
   - `D:\AI\PROBA\agent_api_probe\_probe_nv_live.py` — navigator (9 команд, класс Р, **с `clean_api()`**, поиск на реальных базах дома) → `PROBE_NV_LIVE OK (13/13)`.
   - `D:\AI\PROBA\agent_api_probe\_probe_rl_live.py` — rules (9 команд, класс Р, **с `clean_api()`**, читает реальный rules.json) → `PROBE_RL_LIVE OK (11/11)`.
   - `D:\AI\PROBA\agent_api_probe\_probe_chk_live.py` — checks (5 команд, класс Р, **с `clean_api()`**, прогон `scope=house` → 10 проверок) → `PROBE_CHK_LIVE OK (8/8)`.
+  - `_probe_ex_live.py` — excel (7, класс Р, цикл build→read XLSX) → 9/9.
+  - `_probe_dbp_live.py` — db_profile (7, класс B, профиль реальных баз) → 9/9.
+  - `_probe_svc_live.py` — services_live (6, класс B, проверка портов) → 8/8.
+  - `_probe_bp_live.py` — batch_params (7, класс Ж, plan без Creo) → 8/8.
+  - `_probe_pr_live.py` — plan_run (6, класс Ж, validate/from_bp) → 8/8.
+  - `_probe_prc_live.py` — postregen_clean (7, класс Ж, plan на пустой папке) → 7/7.
 - Запуск: `Start-Process python -ArgumentList '-X','utf8','<путь>\_probe_api_all.py'` (фоном, лог в урну).
 - 🔴 **ПЕРЕД ПРОБОЙ — ЧИСТИТЬ `api\in` и `api\out`** (иначе `raw()` прочитает старый ответ из `out` и соврёт). См. `clean_api()` в `_probe_dup_live.py`.
 - **ПРОВЕРКА ВСЕХ НОСИТЕЛЕЙ СРАЗУ:** `D:\AI\PROBA\agent_api_probe\_probe_all_tools.py` — гоняет все 7 проб подпроцессами,
