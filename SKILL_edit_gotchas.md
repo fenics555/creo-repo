@@ -207,7 +207,7 @@ $p='<файл>'; $b=[IO.File]::ReadAllBytes($p); $s=[IO.File]::ReadAllText($p)
 
 ## 18. ТРИ ПРИЗРАКА СВЯЗЕЙ: СВЯЗИ «ЕСТЬ», А ИХ НЕТ
 
-Проверять всегда: (1) связь-в-шаблон (`SBORKA_MM`, `SBORKA_MFG`, `MM_PART`, `MFG_NC`) — не связь изделия; (2) связь не собрана движком («нет в `links`» ≠ «нет в файле»); (3) обрезка лимитом (`total > 120`, `slice(0,25)`). Проверка — SQL-счётом: `SELECT parent, child, qty FROM links WHERE parent=? OR child=?;`. Детали — `PLM\SKILL_plm_reader.md`.
+Проверять всегда: (1) связь-в-шаблон (`SBORKA_MM`, `SBORKA_MFG`, `MM_PART`, `MFG_NC`) — не связь изделия; (2) связь не собрана движком («нет в `links`» ≠ «нет в файле»); (3) обрезка лимитом (`total > 120`, `slice(0,25)`). Проверка — SQL-счётом: `SELECT parent, child, qty FROM links WHERE parent=? OR child=?;`. Детали — `Python\SKILL_plm_reader_commands.md` (раздел «ТРИ ПРИЗРАКА «нет связей»»).
 
 ---
 

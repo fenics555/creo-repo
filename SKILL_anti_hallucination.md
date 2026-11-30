@@ -146,7 +146,7 @@ executor: Cline
 - ❌ Не REVIVE-ить на отсутствие источника — это не краш.
 
 ## 15. РОДСТВЕННЫЕ СКИЛЛЫ
-- `D:\AI\repo\D:\AI\repo\SKILL_noga_health.md` ч.1 п.1–3 (цитата, сырой близнец, бекап).
+- `D:\AI\repo\SKILL_noga_health.md` ч.1 п.1–3 (цитата, сырой близнец, бекап).
 - `D:\AI\repo\SKILL_local_agent_cline.md` §9 — анти-петля и «детские ошибки»: как дисциплина вызовов в Cline удерживает от выдумки (факт = свежая цитата) — частный случай правила этого скилла.
 - `D:\AI\AGENT_SETTINGS\PROMPT\SKILL_fewshot_as_template.md` (few-shot как шаблон).
 - `D:\AI\AGENT_SETTINGS\PROMPT\SKILL_prompt_index.md` (указатель).
