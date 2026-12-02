@@ -17,6 +17,7 @@ executor: Cline
 - **Метаданные:** `<session_id>.json` — `provider`, `model`, `started_at`, `status`, `cwd`, `prompt`, `enable_spawn`, `messages_path`.
 - **История шагов:** `<session_id>.messages.json` — `messages[]`; каждый шаг: `role`, `content` (список блоков `text` / `tool_use` / `tool_result` / `thinking`), `ts`, `modelInfo`, `metrics`.
 - Файлы субагентов лежат рядом: `agent_<uuid>.messages.json` — не путать с сессией.
+- **Быстрый индекс сессий (SQLite):** `db\sessions.db`, таблица `sessions` — поля `session_id`, `source` (`vscode`/`desktop`), `started_at`, `updated_at`, `messages_path`. Удобно искать сессию по модели/времени без обхода папок; связан с WAL (`sessions.db-wal` / `-shm`). Схема хранения и очистка — `CLINE\SKILL_cline_cleanup_maintenance.md`.
 
 ## 2. НАЙТИ НУЖНУЮ СЕССИЮ (по модели/времени)
 ```powershell

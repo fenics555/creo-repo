@@ -21,6 +21,7 @@ executor: Cline
 | `..\SKILL_cline_context_mechanism.md` (**critical**) | **МЕХАНИЗМ Cline**: где ищет правила, как подставляет `{{CLINE_RULES}}`, **точный шаблон промпта (12 блоков, 4.1.28)**, 8 плейсхолдеров, `use_skill`, эталон для применения | любая работа со схемой Cline, правка `HOUSE_SYSTEM` стенда, механизм правил |
 | `..\SKILL_local_agent_cline.md` (**critical**) | **ВЫЖИВАНИЕ в Cline**: транспорт, редактор, режимы (§2.1–2.3), лимиты, REVIVE, замер окна §8 | старт ноги, длинная сессия, сбой |
 | `CLINE\SKILL_cline_session_audit.md` | **АУДИТ сессии другой ноги**: чтение `messages.json`, поиск сессии по модели, разбор шагов, ловля петель | аудит чужого хода, разбор петель |
+| `CLINE\SKILL_cline_cleanup_maintenance.md` (**high**) | **ОБСЛУЖИВАНИЕ/ОЧИСТКА истории Cline**: схема хранения (`sessions\` + `db\sessions.db` + WAL + `session-search.db`), безопасная ротация (закрыть Cline → проверка блокировки → бэкап → удаление папок+строк → `VACUUM`), скрипт `CLINE\scripts\clean_cline_20d.py` | чистка/ротация истории Cline, `sessions.db`, обслуживание `.cline\data` |
 | `..\crash\SKILL_crash_cline_longsession_context_death.md` | крах: окно Cline молча обрывается на длинной сессии | обрыв длинной сессии |
 | `..\Prog\SKILL_prog_local_agent_cline.md` | указатель (1 строка) | — |
 | `AGENT_SETTINGS\checks\agentic\SKILL_cline_scheme.md` | «работаем по схеме Cline»: где искать в `extension.js`, лимиты 48 000 | работа со стендом по схеме Cline |
