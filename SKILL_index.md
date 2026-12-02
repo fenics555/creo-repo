@@ -25,6 +25,7 @@ date: 30.11.2026
 - **Культура файлов и адресов дома:** `CORE\CULTURE_files.md` — адреса логов, отчетов, урны (`D:\AI\log\urn\<исполнитель>\`), запрет выгрузки БД в GitHub, синхронизация `.clinerules`.
 - **Выживание в Cline / VS Code:** `SKILL_local_agent_cline.md` — **critical**, режимы §2 (ПОШАГОВО / АВТОНОМНО / ДИСПЕТЧЕР), микро-субагенты (Библиотекарь, Разведчик, Арбитр, Тестировщик), ветка Solo-Chunked, замер заполнения окна (§8, без скриптов), чек-лист перед ходом, протокол REVIVE; механизм подгрузки правил/скиллов — `SKILL_cline_context_mechanism.md`.
 - **Подсмотр/аудит хода ноги Cline (`CLINE\`):** `CLINE\SKILL_cline_session_audit.md` — чтение пошаговой истории другой сессии (`messages.json`), поиск сессии по модели, разбор шагов, ловля петель/угадываний/несоблюдения правил.
+- **Оркестрация субагентов (`CLINE\`):** `CLINE\SKILL_subagent_orchestration.md` — **critical**, предполётный аудит перед `spawn_agent` (модель субагента, скилл движка, замер объёма счётчиком), бюджет окна субагента `SUBAGENT_TARGET_CTX=150000`, строгая очередь (1 за ход на локальной модели; параллельно — облако/слово владельца), входная пачка 150–200 vs выход ≤100 строк, накопительный файл, алгоритм при пустом `task_result`.
 - **Здоровье ноги (самопередача):** `SKILL_noga_health.md` — **critical**, шкала окна от `MAX_CTX` (§2.1: 45/70/80%, зоны ЗЕЛЁНАЯ/ЖЁЛТАЯ/ОРАНЖЕВАЯ/КРАСНАЯ), страховочные пороги вызовов (40 / 55 / 70), три признака деградации, учёт сжатий, футер `[НОГА: ...]`.
 - **План и Эстафета (дорожная карта и передача смены):** `SKILL_handover.md` — **critical**, триггеры `ПЛАН` / `СДЕЛАЙ ПЛАН` и `ЭСТАФЕТА` / `передай ногу`; адреса `D:\AI\ЭСТАФЕТЫ\PLAN_<ТЕМА>.md` и `ESTAFETA_<ТЕМА>.md`, обязательный состав из 10 пунктов.
 - **Стартовый промпт для новой ноги:** `SKILL_start_prompt.md` — **critical**, сборка самодостаточного промпта (7 блоков, шаблон, анти-паттерны); НЕ путать с эстафетой.
@@ -107,7 +108,7 @@ date: 30.11.2026
 
 ### 5. Общее (Core), Аудит и Автономный Агент
 - **Ядро и управление (корень и `CORE\`):**
-  - `SKILL_anti_hallucination.md`, `SKILL_edit_gotchas.md`, `SKILL_parallel_legs.md`, `SKILL_local_agent_cline.md`, `SKILL_noga_health.md`, `SKILL_handover.md` — **critical**.
+  - `SKILL_anti_hallucination.md`, `SKILL_edit_gotchas.md`, `SKILL_parallel_legs.md`, `SKILL_local_agent_cline.md`, `CLINE\SKILL_subagent_orchestration.md`, `SKILL_noga_health.md`, `SKILL_handover.md` — **critical**.
   - `SKILL_CHARGE.md` и `SKILL_CHARGE_START.md` (автогенерируемая карта и стартовый набор).
   - `CORE\CULTURE_files.md`, `CORE\company_conventions.md`, `CORE\strategy.md`, `CORE\PASSPORT.md`, `CORE\AGENT_MAP.md`, `CORE\AGENT_WORK_MAP.md`, `CORE\BACKLOG_tools.md`, `CORE\SKILL_api.md` (**точка входа темы «API дома»**: API-слой подпрограмм — управление без скриптов через `api\in|out`, каркас свой у каждой программы; ссылка на API Creo — `Creo\API\`).
 - **Аудит (`AUDIT\`):**
