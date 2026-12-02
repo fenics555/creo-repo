@@ -32,7 +32,7 @@ date: 30.11.2026
 - **Крахи и сбои:** `crash\SKILL_crash_constitution.md` (закон, шаблоны экземпляра и передачи) + `crash\SKILL_crash_index.md` (список всех крах-скиллов по группам).
 - **Подсчет файлов и строк:** `Prog\SKILL_count_files_template.md` — **critical**, счет только программным счетчиком с диска.
 - **Закон шары `Z:` (PLM Reader):** `Powershell\SKILL_plm_reader_sync.md` — **critical**, шару `Z:\PTC\CREO-START\plm_reader` агенты не трогают ни в каком виде.
-- **Локальный сервер Strata (модели Qwen3.8, порт 18500, ключ sk-strata, подключение Kilo/Cline):** `Strata\SKILL_strata_index.md` — **critical**, где взять актуальный ключ, как поднять субагентов, что изучить для автоподгрузки/смены моделей «как Ollama».
+- **Локальный сервер Strata (модели Qwen3.8, порт 18500, ключ sk-strata, подключение Kilo/Cline):** `Strata\SKILL_strata_index.md` — **critical**, где взять актуальный ключ, как поднять субагентов, что изучить для автоподгрузки/смены моделей «как Ollama», лимиты CPU/GPU и приоритет (`§7`: pool-workers, vram-reserve, профиль work, BelowNormal).
 | - **Общие грабли:** `SKILL_grabli_general.md` |
 | - **Грабли СТЕНДА (журнал ошибок стенда):** `D:\AI\AGENT_SETTINGS\ГРАБЛИ\ГРАБЛИ.md` (вне git — отдельное направление) |
 | - **Грабли PLM:** `Creo\PLM\SKILL_creo_plm_grabli.md` |

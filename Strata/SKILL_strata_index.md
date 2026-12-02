@@ -60,3 +60,10 @@ executor: Kilo
 - Проверка API: `Invoke-WebRequest http://127.0.0.1:18500/v1/models -Headers @{Authorization="Bearer <key>"}`
 - Ключ: прочитать `source_config` из `%APPDATA%\Strata\profiles\app-1.json`, затем `api_key` из него.
 - Логи десктопа: `%LOCALAPPDATA%\Strata\logs\desktop-*.log`; лог движка: `%LOCALAPPDATA%\Strata\install\strata-iq2_xs.log`.
+
+## 7. Ограничение ресурсов CPU/GPU (замер 02.12.2026, применено)
+- **CPU:** ключа ограничения % загрузки НЕТ — управление числом worker'ов: `--pool-workers N` (default 0 = все физ. ядра), `--pool-affinity all|auto|p-cores`, `--pool-cores LIST` (pinning), `--aux-cpus SET`, `--no-host-worker` (host-поток вне дренирования), `--prefill CHUNK` (потолок пика prefill). На 24 ядрах (285K, гибрид 8P+16E): `--pool-workers 14 --no-host-worker` = дренирование ≤58%, гарантированный запас ≥4 ядер; `--prefill 256` режет пики.
+- **GPU:** `--vram-reserve-mib N` — свободный VRAM; hot-изменение POST `/v1/vram` `{"reserve_mib":N}` работает только при opt-in `vram_elastic` (иначе 400; 409 = движок занят). Ключа ограничения % утилизации нет — 98% во время генерации штатны. `flash_attn` — только диагностический `--native-flash-attn-short` (ctx≤256); `gpu_layers`/`ubatch_size` в native-движке нет.
+- **UI-профиль:** `ui_resource_profile = "work"` — режим «Оставить запас для моей работы» (`presets.py:105`); autotune считает reserve/RAM-wish обещанием (`autotune.py:716–731`). `"performance"` = full speed.
+- **Приоритет процесса:** ключа в движке нет; `BelowNormal` фиксируется скриптом `D:\AI\tools\agent\strata_low_prio.ps1` (адресно по PID, для `strata`/`rustingstrata`).
+- **Применено 02.12.2026** (run-config app-1 → native-instance `eccfe15b-...json`): `work`, `--pool-workers 14`, `--no-host-worker`, `--prefill 256`, `--vram-reserve-mib 1600`; флаги действуют со следующего запуска движка, приоритет уже применён (PID 11376).
