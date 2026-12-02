@@ -27,6 +27,7 @@ executor: Kilo
 ```
 Плюс в корне конфига: `"subagent_model": "3/qwen3.8-flash-next-iq2_xs"` (иначе субагенты не пойдут на Strata).
 Проверка живости: `Invoke-WebRequest http://127.0.0.1:18500/v1/models -Headers @{Authorization="Bearer <key>"}` → `200` + список моделей.
+- **Роут `/v1/completions` отсутствует (404)** (проверено 02.12.2026): все запросы и замеры скорости — только через `/v1/chat/completions`.
 
 ## 3. Ключ доступа (sk-strata) — где брать (ФАКТ, ГЛАВНОЕ)
 - Сервер требует `Authorization: Bearer <api_key>`. Оба endpoint (18500 control и 47831 desktop host) дают **401** при неверном ключе.
@@ -34,6 +35,9 @@ executor: Kilo
 - **Где найти актуальный ключ:** открыть `%APPDATA%\Strata\profiles\app-1.json` → поле `source_config` (путь) → в этом JSON поле **`api_key`**. Пример (актуальный на 02.12.2026, но НЕ хранить в репозитории — только путь): `C:\Users\User\.strata\data\native-instances\<uuid>.json`.
 - Формат ключа: `sk-strata-...` (генерируется `access.new_key()`), либо hex-строка (как в native-instance).
 - После смены ключа: обновить `apiKey` в `kilo.jsonc` (провайдер `3`) и **перезагрузить окно Kilo Code** — запущенная сессия держит провайдер в кэше и продолжит давать `missing or wrong API key` до reload.
+- **Приоритет источников ключа:** флаг `--api-key` > env `STRATA_API_KEY` > `api_key` в JSON (server.py:9462 `default=os.environ.get("STRATA_API_KEY","")`, server.py:9591 `raw_key = a.api_key or cfg.get("api_key","")`). Для «вечного ключа»: зафиксировать `api_key` в JSON и НЕ иметь env/флага — тогда JSON выживает при перезапуске launch; env/флаг перебивают JSON при каждом запуске.
+- **Ротации при старте нет:** `--new-key` и кнопка — «the only ways to rotate it» (access.py:382); при запуске старый ключ сохраняется через `kept_key()` (cmd.py:442). Ключ принимает csv/JSON-список (http_api.py:212–214).
+- **Без ключа:** исключений для 127.0.0.1 НЕТ — `_authorized` сверяет только заголовок (server.py:7522–7532); отключение только глобально: `--no-api-key` или `"api_key": "none"` / `STRATA_API_KEY=none` — «warns once, never refuses» (server.py:9467, http_api.py:223).
 
 ## 4. Уже решённые вопросы (проверено)
 1. **`strata: cannot reach Strata server: URLError`** (CLI `strata status`) → сервер не запущен/порт другой. Проверить слушателей `Get-NetTCPConnection -State Listen`, процесс control (`python.exe … Strata\control`).
@@ -54,6 +58,10 @@ executor: Kilo
   - Роль шлюза `stand_gateway.py` (порт **11510**, REGISTRY/route) из стенда — сейчас **не запущен**; возможно, он и есть маршрутизатор моделей.
   - Env: `STRATA_API_KEY`, `STRATA_URL`, `STRATA_ENGINE`, `STRATA_CLOUDFLARED` — какие ключи принимает сервер и как задать «ключ не нужен для localhost».
 - **Желаемое поведение (спека):** единый base URL; при запросе модели, которой нет в RAM — загрузка из `D:\AI\Strata\Models`; при нехватке RAM/VRAM — выгрузка LRU; список установленных моделей на лету; единый ключ/без ключа для loopback.
+- **Ответы разведки 02.12.2026 (субагенты, цитаты перепроверены главным окном):**
+  1. Роутер: ОДИН инстанс = ОДИН движок («One sequence at a time behind a FIFO», server.py:7); поле `model` в запросе не выбирает движок — только сверка имени, чужие имена обслужит загруженный движок («Other names are still served», server.py:4708; `--strict-model` → 404, 4726–4727); load-on-demand по имени нет (404 `model_not_found`), но движок стартует по требованию: `ensure_loaded` «Start the engine if it is not running» (5071), «the next request after an unload starts the engine again» (4436).
+  2. Management-API переключения — на control-порту **8791** (`host\server\index.mjs:110` `STRATA_PORT ?? 8791`): POST `/api/runtime/load` (1609), `/api/runtime/<id>/(unload|default)` (1616), `/api/engine/stop` (1690). Порт 18500 — только модельный сервер. CLI без GUI: `strata launch --model` (cmd.py:84–87), `runtime start|stop|cleanup` (cli.py:236/259/266); Python-API `runtime.start()`/`stop()` (runtime.py:622 wait=300, 801 timeout=330). Освобождение VRAM при остановке подтверждено (native-control.mjs:335), на порту модели POST `/unload` «give the GPU back now» (server.py:7991).
+  3. Шлюз `stand_gateway.py` (`D:\AI\AGENT_SETTINGS\checks\`, порт 11510): route только по префиксу `strata:`/`cline:` (302–307), upstream strata по умолчанию `http://127.0.0.1:8080` — НЕ 18500 (260); дефолт ollama (262); логики переключения движка нет; `Authorization` не шлётся (74–75) → 401 при активном ключе; статусы upstream заглушаются `_stub`-200 (408–414). DO-PISAT': таблица model→runtime в `_route`, при несовпадении — control 8791 (`/api/engine/stop` → цикл ожидания VRAM → `/api/runtime/load`), проброс реальных статусов, Authorization/`none`-ключ.
 
 ## 6. Полезные команды
 - Живость: `Get-NetTCPConnection -State Listen | ? LocalPort -eq 18500`
@@ -65,5 +73,5 @@ executor: Kilo
 - **CPU:** ключа ограничения % загрузки НЕТ — управление числом worker'ов: `--pool-workers N` (default 0 = все физ. ядра), `--pool-affinity all|auto|p-cores`, `--pool-cores LIST` (pinning), `--aux-cpus SET`, `--no-host-worker` (host-поток вне дренирования), `--prefill CHUNK` (потолок пика prefill). На 24 ядрах (285K, гибрид 8P+16E): `--pool-workers 14 --no-host-worker` = дренирование ≤58%, гарантированный запас ≥4 ядер; `--prefill 256` режет пики.
 - **GPU:** `--vram-reserve-mib N` — свободный VRAM; hot-изменение POST `/v1/vram` `{"reserve_mib":N}` работает только при opt-in `vram_elastic` (иначе 400; 409 = движок занят). Ключа ограничения % утилизации нет — 98% во время генерации штатны. `flash_attn` — только диагностический `--native-flash-attn-short` (ctx≤256); `gpu_layers`/`ubatch_size` в native-движке нет.
 - **UI-профиль:** `ui_resource_profile = "work"` — режим «Оставить запас для моей работы» (`presets.py:105`); autotune считает reserve/RAM-wish обещанием (`autotune.py:716–731`). `"performance"` = full speed.
-- **Приоритет процесса:** ключа в движке нет; `BelowNormal` фиксируется скриптом `D:\AI\tools\agent\strata_low_prio.ps1` (адресно по PID, для `strata`/`rustingstrata`).
+- **Приоритет процесса:** ключа в движке нет; `BelowNormal` фиксируется скриптом `D:\AI\tools\agent\strata_low_prio.ps1` (адресно по PID, для `strata`/`rustingstrata`). Скрипт применяется к **текущему** PID: после каждого перезапуска Strata PID меняется — скрипт нужно запускать повторно (политика выполнения `.ps1` отключена — выполнять inline или `powershell -ExecutionPolicy Bypass -File`). Повтор 02.12.2026: PID 11376 (старый) vs PID 20200 — фактически был `Normal`, перефиксировано.
 - **Применено 02.12.2026** (run-config app-1 → native-instance `eccfe15b-...json`): `work`, `--pool-workers 14`, `--no-host-worker`, `--prefill 256`, `--vram-reserve-mib 1600`; флаги действуют со следующего запуска движка, приоритет уже применён (PID 11376).
