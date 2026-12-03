@@ -50,5 +50,6 @@ py_compile с workdir, Select-String по маркерам, `tests\test_fennotkv
 - ФАКТ портативности: пути `__file__`/`%~dp0`; `tests\test_fennotkvn.py` обязателен после правок Windows-модуля (03.12 17:01 — 16/16 PASS). Правка — с бэкапом `pre_`.
 
 ## 9. Android-контур (03.12, этап 2)
-- Корень `tools\FENnotKVN\android\`: CMake `byedpi/*.c` (минус `win_service.c`, `-DANDROID_APP`) + ndk-build `jni\Android.mk` → `hev-socks5-tunnel` (клон heiher); `cpp\byedpi` из `byedpi-main` (`error.h`: ветка `ANDROID_APP`).
-- `assets\strategies.json` — формат Windows-совместим, только ciadpi, C02/C03 первыми. Kotlin `byedpi\strategy\` (маркер `// fennotkvn`): StrategyRepository (org.json), StrategyTester (probe i.ytimg, 404=дост.), StrategyAutoSelector (`byedpi_cmd_args`+`byedpi_enable_cmd_settings`, перезапуск ServiceManager, ключ `active_strategy`), кнопка `strategy_check_button`. Gradle — по слову владельца.
+- Корень `android\`: CMake `byedpi/*.c` (минус `win_service.c`) + ndk-build `jni\Android.mk` → `hev-socks5-tunnel` (клон heiher, submodule init); `cpp\byedpi` — pinned commit `078842` (v0.13).
+- `assets\strategies.json` — только ciadpi, C02/C03 первыми. Kotlin `byedpi\strategy\` (маркер `// fennotkvn`): StrategyRepository (org.json), StrategyTester (probe i.ytimg, 404=дост.), StrategyAutoSelector (`byedpi_cmd_args`, ServiceManager, ключ `active_strategy`), кнопка `strategy_check_button`. Gradle — по слову владельца.
+- Грабли: Gradle 8.4 требует JDK ≤21 (`tools\jdk17`) — на JBR 25 падает Kotlin-DSL; C-обвязка совместима с byedpi **v0.13 (078842)**, не с v0.17.3.
