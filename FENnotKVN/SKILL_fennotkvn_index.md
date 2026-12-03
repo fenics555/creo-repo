@@ -20,17 +20,17 @@ executor: Kilo
 - **Правило прототипа**: перебор — сначала ciadpi (без прав), WinDivert второй эшелон.
 
 ## 3. Формат strategies.json
-Профиль: `id`, `engine` (ciadpi|winws|winws2), `mode` (user|admin), `priority` (1=первый), `args` (массив CLI-токенов). C01–C05/W01 — фактические, P01–P10 — на разбор.
+Профиль: `id`, `engine` (ciadpi|winws|winws2), `mode`, `priority` (1=первый), `args`. C01–C05/W01 — фактические.
 
 ## 4. Маркеры обновления
 - `NEED_ENGINE_UPDATE` — ни один профиль не дал OK контрольному HTTPS → движок устарел; пишется в лог (`config.json` `log_path`).
 - `update_core.py` — проверка релизов GitHub API, бэкап перед записью `versions.json`.
 
 ## 5. Приёмка
-py_compile с workdir, Select-String по маркерам, `tests\test_fennotkvn.py` (4 сценария) — **обязателен после любых правок Windows-модуля**, отчёт в `log\reports\`.
+py_compile с workdir, Select-String по маркерам, `tests\test_fennotkvn.py` — **обязателен после правок Windows-модуля**; отчёт в `log\reports\`.
 
 ## 6. Живой прогон 03.12.2026 (факты)
-- Базовая прямая проба youtube — FAIL; прогон 14:50 (P01–P10): все FAIL → `NEED_ENGINE_UPDATE`.
+- База youtube FAIL; прогон P01–P10 — все FAIL → `NEED_ENGINE_UPDATE`.
 - ФАКТ 14:56 (v2): ciadpi без --fake/--hosts — C02 (1.2 с), C03 (1.1 с); C01 FAIL — fake не работает.
 - ФАКТ: `--out-range`/`--lua-desync` неизвестны `winws.exe` — опции winws2/Lua.
 - ФАКТ (протокол): SOCKS5-ответ CONNECT — полный дренаж (иначе `WRONG_VERSION_NUMBER`); TLS `CERT_NONE`, таймаут 5 с.
@@ -39,12 +39,16 @@ py_compile с workdir, Select-String по маркерам, `tests\test_fennotkv
 ## 7. Факты 03.12 (рубель и GUI)
 - ФАКТ: winws `--hostlist` — БЕЗ `@`; `-b` у ciadpi по умолчанию 16384; C02 + блок QUIC — OK оба узла за 2.5 с.
 - ФАКТ браузер (03.12): **победил W01** (winws + WinDivert + блок QUIC, прозрачный). C02 — резерв; active W01, fallback C02.
-- `STOP_ALL_NET.bat` — автономный рубильник без Python/ИИ: UAC, taskkill, WinDivert(14), сброс прокси+InternetSetOption(37/39), правило, flushdns, Restart-NetAdapter; `proxy_off.bat` — restore backup.
-- `fennotkvn_gui.py` (tkinter): СТАРТ/СТОП/СТОП ВСЁ/Автотест, живой лог, откат `atexit`/`WM_DELETE_WINDOW`; `start_kvn.bat` — `pythonw` без консоли, UAC `Hidden`, отказ → пользовательский режим.
-- ФАКТ (браузеры): `ProxyServer = socks=...` читается Chromium как SOCKS4 → ERR_CONNECTION_RESET; решение — PAC `http://127.0.0.1:1081/proxy.pac` → `SOCKS5 :1080`; держит PAC.
+- `STOP_ALL_NET.bat` — рубильник (UAC, taskkill, WinDivert(14), сброс прокси, flushdns); `proxy_off.bat` — restore.
+- `fennotkvn_gui.py` (tkinter): СТАРТ/СТОП/Автотест, откат `atexit`; `start_kvn.bat` — `pythonw`, отказ UAC → пользовательский режим.
+- ФАКТ (браузеры): `socks=` читается Chromium как SOCKS4 (ERR_CONNECTION_RESET) — решение PAC `127.0.0.1:1081/proxy.pac` → SOCKS5.
 
 ## 8. Умный автотест (ФАКТ 03.12, нога qwen3.8)
-- ФАКТ: `attempt()` — ciadpi wait 5 с; winws — прогрев 1.5 с + retry 2 (gap 0.5 с; без прогрева — ложный FAIL); узлы youtube+i.ytimg; `direct_probe`: 404 = достижимость (`HTTPError` отдельно).
-- ФАКТ: автотест мягко останавливает движок и **ждёт выхода процесса** (иначе WinDivert занят, probe мерит базовую сеть); crash-retry GUI = 1/1.
-- ФАКТ: `build_order` (admin) — сначала winws-группа (W01→P01..P05), C02 — крайний резерв ciadpi; первый OK → `save_config()` как `active_profile`, GUI переключает выбор; при winws PAC форс-OFF (плашка ВЫКЛ).
-- ФАКТ портативности: пути `__file__`/`%~dp0`/`%~f0`; лог `config.json` `log_path`; `tests\test_fennotkvn.py` — после правок Windows-модуля: 03.12 17:01 — 16/16 PASS (S2: W01 OK 2.0 с, плашка ВЫКЛ; S5: winws-первенство). Правка — с бэкапом `pre_`.
+- ФАКТ `attempt()`: ciadpi wait 5 с; winws прогрев 1.5 с + retry 2 (без прогрева — ложный FAIL); узлы youtube+i.ytimg; `direct_probe`: 404 = достижимость.
+- ФАКТ: автотест ждёт выхода процесса перед probe (WinDivert-хендл); crash-retry GUI = 1/1.
+- ФАКТ `build_order` (admin): W01→P01..P05, C02 — резерв; первый OK → `active_profile`; при winws PAC форс-OFF.
+- ФАКТ портативности: пути `__file__`/`%~dp0`; `tests\test_fennotkvn.py` обязателен после правок Windows-модуля (03.12 17:01 — 16/16 PASS). Правка — с бэкапом `pre_`.
+
+## 9. Android-контур (03.12, этап 2)
+- Корень `tools\FENnotKVN\android\`: CMake `byedpi/*.c` (минус `win_service.c`, `-DANDROID_APP`) + ndk-build `jni\Android.mk` → `hev-socks5-tunnel` (клон heiher); `cpp\byedpi` из `byedpi-main` (`error.h`: ветка `ANDROID_APP`).
+- `assets\strategies.json` — формат Windows-совместим, только ciadpi, C02/C03 первыми. Kotlin `byedpi\strategy\` (маркер `// fennotkvn`): StrategyRepository (org.json), StrategyTester (probe i.ytimg, 404=дост.), StrategyAutoSelector (`byedpi_cmd_args`+`byedpi_enable_cmd_settings`, перезапуск ServiceManager, ключ `active_strategy`), кнопка `strategy_check_button`. Gradle — по слову владельца.
