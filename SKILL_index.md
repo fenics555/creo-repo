@@ -103,6 +103,7 @@ date: 30.11.2026
 - **Трейлы (`Трейлы\`):** `Трейлы\SKILL_trails_index.md` (журнал сессий Creo `TRAIL_JOURNAL.md`).
 - **Локальные модели (`OLAMA\`):** `OLAMA\SKILL_ollama_index.md` (**critical**, раннер Ollama), `OLAMA\SKILL_llm_answer_measurement.md`, `OLAMA\SKILL_answer_vs_thinking.md`, `OLAMA\SKILL_num_predict_for_reasoning_models.md`.
 - **Проектирование промптов (`PROMPT\`):** `PROMPT\SKILL_prompt_index.md` (указатель правил проектирования промптов).
+- **DPI-обход (`FENnotKVN\`):** `FENnotKVN\SKILL_fennotkvn_index.md` (архитектура 3 ОС, движки ciadpi/winws, формат strategies.json, маркер NEED_ENGINE_UPDATE).
 
 ---
 
