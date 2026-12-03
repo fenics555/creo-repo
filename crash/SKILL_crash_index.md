@@ -16,6 +16,7 @@ executor: Cline
 
 **НОВЫЕ (01.12.2026, нога Kilo — git push):**
 *   `SKILL_crash_runcommands_gitpush_post_no_response` — `--dry-run` push проходит за 1.2 с, реальный висит до таймаута: POST git-receive-pack отправлен, ответа нет; запускать детачем (`Start-Process` + `GIT_TRACE`) и проверять песочницу/осиротевшие процессы; связан с `command-30s-timeout`; ПОВТОРЫ: 1.
+*   `SKILL_crash_runcommands_pycompile_no_workdir` — `py_compile` с относительным путём без `workdir` = «No such file or directory», а подмена инлайн `python -c` (запрещён §4.5) маскирует непройденную проверку; фиксация по прямому слову владельца (по п.5 класс — логическая ошибка модели); ПОВТОРЫ: 1.
 
 **НОВЫЕ (02.12.2026, нога Kilo — переименование):**
 *   `SKILL_crash_mass-rename-no-preflight-journal-at-end` — `Directory.Move` падает на `:`/`/` в целевом имени; скрипт обрывается после частичного выполнения, а `undo_rename.csv` (Export в конце) не пишется; нужны предполётная валидация имён, санитизация, инкрементальный журнал и идемпотентность; ПОВТОРЫ: 1.
