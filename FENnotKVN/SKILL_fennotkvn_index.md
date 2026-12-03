@@ -28,3 +28,11 @@ executor: Kilo
 
 ## 5. Приёмка
 py_compile через `run_commands` с workdir окна инструмента, Select-String по маркерам, отчёт в `D:\AI\log\reports\`.
+
+## 6. Живой прогон 03.12.2026 (факты)
+- Базовый прямой пробы youtube.com — FAIL (DPI блокирует); прогон 14:50 (P01–P10): ни один не работал → `NEED_ENGINE_UPDATE`.
+- ФАКТ прогон 14:56 (стратегическая правка v2): **работают ciadpi без --fake/--hosts** — C02 `--disorder 1+s --tlsrec 1+s` (OK, 1.2 с) и C03 `--split 2 --disorder 1 --tlsrec 1+s` (OK, 1.1 с); C01 FAIL — работают фрагментации ClientHello, не fake-подмена.
+- ФАКТ: `--out-range`/`--lua-desync` неизвестны `winws.exe` (help: «unknown option -- out-range=-d10») — опции winws2/Lua. P03 упал на hostlist (cygwin не открыл `@files/...`).
+- ФАКТ (протокол): SOCKS5-ответ CONNECT = 10 байт; читать только 4 нельзя — остатки портят TLS-поток (`WRONG_VERSION_NUMBER`). Полный дренаж — в `socks5_probe`. TLS-контекст пробы — `CERT_NONE`. Таймаут 5 с, `terminate()` в `finally`.
+- ПРЕДПОЛОЖЕНИЕ: ciadpi на Windows не десинхронит без raw-сокетов (README: «--fake нестабилен») — быстрый FAIL P07 (1.1 с) = ответ DPI, не баг probe.
+- Для рабочего профиля нужен: winws2 с WinDivert от администратора (профили P01–P05 прогонялись при admin=True — FAIL, требуется разбор фильтра/Lua) или DPI-специфичные стратегии — следующий этап.
