@@ -38,13 +38,13 @@ py_compile с workdir, Select-String по маркерам, `tests\test_fennotkv
 
 ## 7. Факты 03.12 (рубель и GUI)
 - ФАКТ: winws `--hostlist` — БЕЗ `@`; `-b` у ciadpi по умолчанию 16384; C02 + блок QUIC — OK оба узла за 2.5 с.
-- ФАКТ браузер (03.12): **победил W01** (winws + WinDivert + блок QUIC, прозрачный, без системного прокси). C02 (SOCKS5) — только консоль/проверки. `config.json`: active W01, fallback C02.
-- `STOP_ALL_NET.bat` — автономный рубильник без Python/ИИ: UAC, taskkill, WinDivert(14), сброс прокси+InternetSetOption(37/39), правило, flushdns, Restart-NetAdapter; `proxy_off.bat` — то же + restore из `proxy_backup.json`.
+- ФАКТ браузер (03.12): **победил W01** (winws + WinDivert + блок QUIC, прозрачный). C02 — резерв; active W01, fallback C02.
+- `STOP_ALL_NET.bat` — автономный рубильник без Python/ИИ: UAC, taskkill, WinDivert(14), сброс прокси+InternetSetOption(37/39), правило, flushdns, Restart-NetAdapter; `proxy_off.bat` — restore backup.
 - `fennotkvn_gui.py` (tkinter): СТАРТ/СТОП/СТОП ВСЁ/Автотест, живой лог, откат `atexit`/`WM_DELETE_WINDOW`; `start_kvn.bat` — `pythonw` без консоли, UAC `Hidden`, отказ → пользовательский режим.
-- ФАКТ (браузеры): `ProxyServer = socks=...` читается Chromium как SOCKS4 → ERR_CONNECTION_RESET; решение — PAC `http://127.0.0.1:1081/proxy.pac` → `SOCKS5 :1080`, backup/рубильник держат `AutoConfigURL`.
+- ФАКТ (браузеры): `ProxyServer = socks=...` читается Chromium как SOCKS4 → ERR_CONNECTION_RESET; решение — PAC `http://127.0.0.1:1081/proxy.pac` → `SOCKS5 :1080`; держит PAC.
 
 ## 8. Умный автотест (ФАКТ 03.12, нога qwen3.8)
-- ФАКТ: `attempt()` — wait 5 с (старт WinDivert), тестит оба узла youtube+i.ytimg; `direct_probe` принимает 200/301/302/404 (404 = достижимость, `HTTPError` ловить отдельно).
-- ФАКТ: автотест мягко останавливает движок и **ждёт выхода процесса** (иначе WinDivert занят, probe мерит базовую сеть); crash-retry GUI = 1/1, внешняя остановка движка = один перезапуск.
-- ФАКТ: при FAIL — цепочка W01→C02→C03→P01..P04, первый OK → `save_config()` как `active_profile`, GUI переключает выбор.
-- ФАКТ портативности: пути относительно `__file__`/`%~dp0`/`%~f0`; лог — `config.json` `log_path` с фолбэком `data\log`; `tests\test_fennotkvn.py` (4 сценария) — после любых правок Windows-модуля.
+- ФАКТ: `attempt()` — ciadpi wait 5 с; winws — прогрев 1.5 с + retry 2 (gap 0.5 с; без прогрева — ложный FAIL); узлы youtube+i.ytimg; `direct_probe`: 404 = достижимость (`HTTPError` отдельно).
+- ФАКТ: автотест мягко останавливает движок и **ждёт выхода процесса** (иначе WinDivert занят, probe мерит базовую сеть); crash-retry GUI = 1/1.
+- ФАКТ: `build_order` (admin) — сначала winws-группа (W01→P01..P05), C02 — крайний резерв ciadpi; первый OK → `save_config()` как `active_profile`, GUI переключает выбор; при winws PAC форс-OFF (плашка ВЫКЛ).
+- ФАКТ портативности: пути `__file__`/`%~dp0`/`%~f0`; лог `config.json` `log_path`; `tests\test_fennotkvn.py` — после правок Windows-модуля: 03.12 17:01 — 16/16 PASS (S2: W01 OK 2.0 с, плашка ВЫКЛ; S5: winws-первенство). Правка — с бэкапом `pre_`.
