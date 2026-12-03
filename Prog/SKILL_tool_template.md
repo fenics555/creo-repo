@@ -35,6 +35,10 @@ executor: Cline---
 GUI/демон: `start "" pythonw.exe "%~dp0script.py"` + `exit /b`; UAC — PowerShell `-WindowStyle Hidden`
 напрямую `pythonw.exe` с `-Verb RunAs` (сам .bat не перезапускать); subprocess — только
 `creationflags=subprocess.CREATE_NO_WINDOW`.
+ЗАПРЕЩЁН бесконечный слепой перезапуск движка в GUI: максимум 1 попытка через 2 с, при повторном
+падении — индикатор красный «Упал», откат прокси/фаервола, остановка цикла. Код выхода
+3221225786 (0xC000013A, STATUS_CONTROL_C_EXIT) = закрытие консольного окна консольного приложения —
+с `CREATE_NO_WINDOW` окно не создаётся и код не возникает.
 
 ## КАНОН САМОДОСТАТОЧНОГО ИНСТРУМЕНТА (Волна 0 плана, 09.10.2026 — эталон `cmnm_scan`)
 
