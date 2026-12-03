@@ -18,6 +18,8 @@ executor: Kilo
 - **Конфиг приложения:** `%LOCALAPPDATA%\Strata\app-settings.json`, `%APPDATA%\Strata\settings.json` (оба: data_dir = `D:\AI\Strata`).
 - **Профили запуска:** `%APPDATA%\Strata\profiles\app-1.json` (у десктопа `overrides.port = 18500`, `source_config` → native-instance).
 - **Native-instance (run config, содержит `api_key` и `port`):** `C:\Users\User\.strata\data\native-instances\<uuid>.json`.
+- **Реанимация стека (после перезагрузки):** `SKILL_strata_revive.md`
+
 - **Модель по умолчанию:** `qwen3.8-flash-next-iq2_xs` (pack `D:\AI\Strata\packs\iq2_xs`, контекст **204800**, `kv int8`, `--vision`).
 
 ## 2. Подключение клиента (Kilo Code / Cline) (ФАКТ)
