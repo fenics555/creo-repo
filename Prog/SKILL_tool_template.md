@@ -31,6 +31,11 @@ executor: Cline---
 ## Наследие дома (тоже обязательно)
 - Своя папка `D:\AI\tools\agent\<имя>\`: движок + `.bat` + `README.md` + подпапки `db\` (данные) и `settings\` (настройки).
 
+## Тихий запуск в Windows (03.12.2026) — стандарт `Python\SKILL_python_hidden_run.md`
+GUI/демон: `start "" pythonw.exe "%~dp0script.py"` + `exit /b`; UAC — PowerShell `-WindowStyle Hidden`
+напрямую `pythonw.exe` с `-Verb RunAs` (сам .bat не перезапускать); subprocess — только
+`creationflags=subprocess.CREATE_NO_WINDOW`.
+
 ## КАНОН САМОДОСТАТОЧНОГО ИНСТРУМЕНТА (Волна 0 плана, 09.10.2026 — эталон `cmnm_scan`)
 
 Одно тело правды о составе папки. Инструмент = папка, которая переживает копирование на другой ПК.
