@@ -16,4 +16,5 @@ Editor operation failed: No replacement performed: text not found in [FILE]
 1. Перед каждым вызовом editor — свежее чтение файла (read_files), чтобы old_text был актуальным.
 2. Для больших файлов — проверить наличие якоря (findstr/Select-String) до замены.
 3. Если расхождение держится — временный Python-скрипт с заменой по маркеру (Anchor Patch).
-ПОВТОРЫ: 1
+ПОВТОРЫ: 2
+ЖИВОЙ СЛУЧАЙ (03.12.2026, Kilo, тема llm_router): незафиксированная прежней ногой строка `edit-miss (повторов 2)` в `INBOX.md` закрыта при старте задачи (INBOX прочитан свежей цитатой, сверка с `messages.json` прежней ноги не проводилась — запись взята из самого INBOX). Фиксация + очистка INBOX; правило — `SKILL_crash_constitution.md` «Очистка INBOX».

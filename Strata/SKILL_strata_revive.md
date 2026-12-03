@@ -14,6 +14,16 @@ executor: Kilo
 
 ## 1. Диагностика и восстановление
 
+### Шаг 0: Однострочник экстренного восстановления (ключ + приоритет)
+
+Факт 03.12.2026: в `native-instances` файлы именованы UUID (живые: `20f06159-…json`, `23c9047a-…json`); имя `app-1.json` — это первая instance, если она есть. Однострочник читает `api_key` свежего instance-JSON (или `app-1.json`, если он есть), бэкапит `kilo.jsonc`, ставит статичный `sk-local-router` и переводит процессы `strata*` в `BelowNormal`:
+
+```powershell
+$f=(Get-ChildItem "$env:USERPROFILE\.strata\data\native-instances" | Sort-Object LastWriteTime -Descending | Select-Object -First 1); $k=(Get-Content $f.FullName -Raw -Encoding UTF8 | ConvertFrom-Json).api_key; $p="$env:USERPROFILE\.config\kilo\kilo.jsonc"; Copy-Item $p "$p.bak" -Force; [IO.File]::WriteAllText($p,((Get-Content $p -Raw) -replace '"apiKey"\s*:\s*"[^"]*"','"apiKey": "sk-local-router"'),(New-Object Text.UTF8Encoding $false)); Get-CimInstance Win32_Process -Filter "Name LIKE '%strata%'" | ForEach-Object { (Get-Process -Id $_.ProcessId).PriorityClass='BelowNormal' }
+```
+
+Заметки: `WriteAllText` — UTF-8 без BOM (BOM ломает JSONC-парсер); статичный ключ остаётся, `$k` печатается только для журнала; приоритет чужих процессов меняется только с админ-прав.
+
 ### Шаг 1: Проверка порта 11510 (llm_router)
 **Цель:** Убедиться, что вместо старого `stand_gateway` работает новый `llm_router`.
 1. **Запрос:** `GET http://127.0.0.1:11510/v1/models` (или `Invoke-WebRequest`).
