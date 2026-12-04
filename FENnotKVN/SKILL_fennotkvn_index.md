@@ -50,14 +50,16 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 - ФАКТ портативности: пути `__file__`/`%~dp0`; тесты обязательны после правок Windows-модуля, бэкап `pre_`.
 
 ## 9. Android-контур (03.12, этап 2)
-- Корень `android\`: CMake `byedpi/*.c` (минус `win_service.c`) + ndk-build → `hev-socks5-tunnel` (клон heiher); `cpp\byedpi` — pinned `078842` (v0.13).
-- `assets\strategies.json` — только ciadpi, C02/C03 первыми. Kotlin `byedpi\strategy\` (маркер `// fennotkvn`): Repo/Tester (404=дост.)/AutoSelector (ключ `active_strategy`), кнопка `strategy_check_button`. Gradle — по слову владельца.
+- Корень `android\`: CMake `byedpi/*.c` + ndk-build → `hev-socks5-tunnel` (клон heiher); `cpp\byedpi` — pinned `078842` (v0.13).
+- `assets\strategies.json` — только ciadpi, C02/C03 первыми. Kotlin `byedpi\strategy\` (маркер `// fennotkvn`): Repo/Tester/AutoSelector (`active_strategy`). Gradle — по слову владельца.
 - ФАКТ 04.12: AVD из агента при работающей LLM запрещён (OOM); владельцу — ручные bat; тесты `gradlew testDebugUnitTest` (jdk17); AEHD 2.2.
 - ФАКТ: APK `dist\` 8.18 МБ; тесты 9/9 PASS.
 - Грабли: Gradle 8.4 требует JDK ≤21 (`tools\jdk17`) — JBR 25 не тянет Kotlin-DSL; C-обвязка под byedpi **v0.13 (078842)**, не v0.17.3.
 
 ## 10. Эталон дизайна и Portable (04.12)
-- `LivingPlanetGalaxy` (`PROBA\demo_two_cosmic.py`, 180 кадров, `after(38)`), палитра `#050D1E/#FFFBEB/#D97706`, шаги с fade без секунд, клик по планете = старт/стоп.
-- GUI: Pillow guard + Canvas fallback, `iconbitmap` `fennotkvn.ico` (256/64/32/16), дефолт W01, toggle «Лог/Отладка», bat приоритет `runtime\pythonw.exe` (фолбэк системный).
-- Runtime: embeddable x64 3.14.10, Pillow 13.0.0, tkinter скопирован из системной установки (`tcl90`/`tcl9tk90`/`zlib1`/`_tkinter.pyd`/`tcl\`).
-- Приёмка: тесты 22/22 PASS через runtime\; крах (+1), INBOX чист.
+- `LivingPlanetGalaxy` (180 кадров, `after(38)`), палитра `#050D1E/#FFFBEB/#D97706`, шаги с fade без секунд, клик по планете = старт/стоп.
+- GUI: Pillow guard + Canvas fallback, `iconbitmap` `fennotkvn.ico` (256/64/32/16), дефолт W01, bat приоритет `runtime\pythonw.exe` (фолбэк системный).
+- Runtime: embeddable x64 3.14.10, Pillow 13.0.0, tkinter из системной установки (`tcl90`/`tcl9tk90`/`zlib1`/`_tkinter.pyd`/`tcl\`).
+- ФАКТ 04.12: GUI тень `135`; `AppUserModelID("FENnotKVN.Client.1")` до `tk.Tk()`; Android icon `#050D1E` + 3 орбиты, APK 7.06 МБ.
+- Portable `dist\FENnotKVN_Portable\`: 313, pre_*=0, `D:\AI`=0, `log_path`=`data/log`; ярлык `create_shortcut.vbs`.
+- Приёмка 04.12: тесты 21/21 PASS, repo clean.
