@@ -80,3 +80,6 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 
 ## 18. Профильный скилл T01 (04.12)
 - Выделен `FENnotKVN\SKILL_fennotkvn_t01.md`: туннель sing-box 1.14, DoH DNS через туннель (`detour`+`ipv4_only`), guard типа outbound, verified-источники, живой стенд `probe_ab_live.py` (rdns vs local DNS) и грабли/ступора ноги 11.
+
+## 19. Направление НЕ конечное — скилл продолжения (04.12)
+- `FENnotKVN\SKILL_fennotkvn_continuation.md`: статус этапов, разбор «почему локальная нога (qwen3.8) буксовала» (DNS-блок T01, парсер outbounds, слабые источники, AVD под LLM, tool-passthrough `llm_router`, преждевременные сборки), рабочий метод и порядок доведения.
