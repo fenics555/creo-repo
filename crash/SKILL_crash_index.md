@@ -153,4 +153,6 @@ executor: Cline
 *   `crash_bat_no_dry_run_flag` — лаунчер `.bat` запущен без ключа пробы и сразу выполнил необратимое действие.
 *   `crash_update-test-self-overwrite` — проверка обновления перезаписывает эталонный файл сама собой.
 
+*   `SKILL_crash_task_router_passthrough_empty_result` — субагент в `task` завершается `completed`, но `task_result` пуст при малой порции из-за бага tool-passthrough у llm_router; связан с `task-localmodel-empty-output`; ПОВТОРЫ: 1.
+
 === END ===
