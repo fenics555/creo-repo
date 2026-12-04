@@ -77,3 +77,6 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 - `OUTBOUND_TYPE_GUARD_20261204`: `validate_outbound_type()` — допустимы `wireguard/vless/trojan/shadowsocks`, иначе `ValueError` (защита от `unknown outbound type:`).
 - Решение 04.12: авто-парсинг нестабильных публичных подписок НЕ развиваем; опора на `verified`-источники (`0xRadikal`, `Au1rxx`, `barry-far`) + WARP/свой узел.
 - README: пути актуальны (`windows\fennotkvn_win.py`, `windows\files\`, `windows\settings\config.json`); `c03_portion16.*` не найдены; тесты 69/69 (`D:\AI\tmp\fennotkvn_tests.log`).
+
+## 18. Профильный скилл T01 (04.12)
+- Выделен `FENnotKVN\SKILL_fennotkvn_t01.md`: туннель sing-box 1.14, DoH DNS через туннель (`detour`+`ipv4_only`), guard типа outbound, verified-источники, живой стенд `probe_ab_live.py` (rdns vs local DNS) и грабли/ступора ноги 11.

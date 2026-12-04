@@ -52,3 +52,6 @@ executor: Kilo
 - `warp_gen.build_dns()`: remote DoH через туннель (`detour: warp`), `strategy: ipv4_only` (маркер `REMOTE_DOH_DNS_20261204`).
 - `warp_gen.validate_outbound_type()`: guard `wireguard/vless/trojan/shadowsocks` (маркер `OUTBOUND_TYPE_GUARD_20261204`).
 - Тесты Windows-модуля: 69/69 PASS (`D:\AI\tmp\fennotkvn_tests.log`).
+
+## 8. Профильный скилл T01
+- Туннельная логика, DoH DNS через туннель, guard типа outbound, живой стенд и ступора — `FENnotKVN\SKILL_fennotkvn_t01.md`.
