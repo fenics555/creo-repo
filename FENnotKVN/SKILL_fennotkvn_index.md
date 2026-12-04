@@ -23,7 +23,7 @@ executor: Kilo
 Профиль: `id`, `engine` (ciadpi|winws|winws2), `mode`, `priority` (1=первый), `args`.
 
 ## 4. Маркеры обновления
-- `update_core.py` — релизы GitHub API; маркеры ног — в §14–15.
+- `update_core.py` — релизы GitHub API; маркеры в §14–16.
 
 ## 5. Приёмка
 py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обязателен после правок Windows-модуля**.
@@ -33,15 +33,15 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 
 
 ## 7. Факты 03.12 (рубель и GUI)
-- ФАКТ: `--hostlist` без `@`; `-b` ciadpi 16384; C02+QUIC-блок OK.
+- `--hostlist` без `@`; `-b` ciadpi 16384; C02+QUIC-блок OK.
 - ФАКТ: победил **W01** (winws+WinDivert+QUIC, прозрачный); fallback C02.
 - `STOP_ALL_NET.bat` — рубильник (UAC, taskkill, сброс прокси).
 
 ## 8. Умный автотест (03.12)
-- ФАКТ `attempt()`: ciadpi wait 5 с; winws прогрев **2.8 с** + retry 2; probe: 404 = достижимость.
-- Автотест ждёт выхода процесса перед probe (WinDivert-хендл).
-- ФАКТ `build_order` (admin): W01(1)>W02(99)>C02(3); W02 = `fake,multisplit`+`seqovl=681`+`badseq`+`fake-tls` (@files).
-- ФАКТ портативности: `__file__`/`%~dp0`; тесты обязательны после правок, бэкап `pre_`.
+- ФАКТ `attempt()`: ciadpi 5 с; winws **2.8 с** + retry 2; 404 = достижимость.
+- Автотест: ждать выхода процесса перед probe (WinDivert-хендл).
+- `build_order` (admin): W01(1)>W02(99)>C02(3); W02 = `fake,multisplit`+`seqovl=681`+`badseq`+`fake-tls` (@files).
+- Портативность: `__file__`/`%~dp0`; тесты после правок, бэкап `pre_`.
 
 ## 9. Android-контур (03.12, этап 2)
 - `android\`: CMake+ndk-build → `hev-socks5-tunnel`; `cpp\byedpi` — pinned `078842` (v0.13).
@@ -52,18 +52,22 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 
 ## 11. T01 + bypass_ru (04.12, ноги 5–6)
 - `warp_gen.py`: wgcf-регистрация убрана (400 анти-абьюз); ключи base64 (hex→base64); get-pip.py — не в `windows\` (S1).
-- sing-box 1.14 (check): `listen`+`listen_port`; `action: bypass` (`.ru/.рф/.su` + приватные сети); wg-outbound (1.13) → `endpoints`+`peers`; `reality`/`utls` — в `tls`; `BYPASS_TOGGLE_20261204`.
+- sing-box 1.14 (check): `listen`+`listen_port`; `action: bypass` (`.ru/.рф/.su` + приватные); wg-outbound (1.13) → `endpoints`+`peers`; `reality`/`utls` — в `tls`; `BYPASS_TOGGLE_20261204`.
 
-## 12. Универсальный T01 (04.12, нога 6, тесты 41/41, маркер `T01_UNIVERSAL_20261204`)
-- `warp_gen.py`: `.conf` ([Interface]/[Peer]), `vless://`/`trojan://` (`pbk`/`sid`/`sni`), mock для S8, автоподбор из `settings/free_node_sources.json`.
+## 12. Универсальный T01 (04.12, нога 6, 41/41, маркер `T01_UNIVERSAL_20261204`)
+- `warp_gen.py`: `.conf` ([Interface]/[Peer]), `vless://`/`trojan://` (`pbk`/`sid`/`sni`), mock для S8, автоподбор из `free_node_sources.json`.
 - GUI кнопки `Ключ / Ссылка T01` + `Автоподбор`; S8 — 11 dry; `warp_profile.json`/`free_node_sources.json` — `.gitignore`.
-- `._pth`: `..` + gui `sys.path.insert(0, dirname(abspath(__file__)))`; `.`=cwd (isolated), старт из любого cwd, `S10_ForeignCwd_20261204`; S1 без `pre_*`.
-- Android `bypass_ru` (ВКЛ-дефолт): switch+`node_key`, `excludeRoute` подсети API 31+, hosts-whitelist `.ru` ASCII (IDN — sing-box).
+- `._pth`: `..` + gui `sys.path`=dirname; `.`=cwd (isolated), старт из любого cwd, `S10_ForeignCwd_20261204`; S1 без `pre_*`.
+- Android `bypass_ru` (по def.): switch+`node_key`, `excludeRoute` подсети API 31+, hosts-whitelist `.ru` ASCII (IDN — sing-box).
 
 ## 14. Нога 8
-- Combobox без фильтра (T01); старт T01 без профиля → fetch+hint `T01_START_AUTOFETCH_20261204`; TCP-пинг 2s `T01_PING2S_20261204`; sources только проверенные.
+- Combobox (T01); старт без профиля → fetch+hint `T01_START_AUTOFETCH_20261204`; пинг 2s `T01_PING2S_20261204`; sources проверенные.
 
-## 15. Нога 9: T01 прямой прокси + IG-проба + bat (56/56)
-- `T01_DIRECT_PROXY_20261204`: ProxyEnable=1, ProxyServer=127.0.0.1:1080, ProxyOverride `<local>;...192.168.*`; restore incl. override; STOP_ALL_NET — возврат из `proxy_backup.json` (`T01_PROXY_ROLLBACK_20261204`).
-- `fetch_free_tunnel_node`: C03-фолбэк списков (`T01_C03FALLBACK_20261204`), живой IG 200/301/302 через тестовый sing-box, ≤8 кандидатов, экземпляр стоп (`T01_IGCHECK_20261204`).
+## 15. Нога 9: прямой прокси + IG + bat (56/56)
+- `T01_DIRECT_PROXY_20261204`: ProxyEnable=1, ProxyServer=127.0.0.1:1080, ProxyOverride `<local>;...192.168.*`; restore+override; STOP_ALL_NET — из `proxy_backup.json` (`T01_PROXY_ROLLBACK_20261204`).
+- `fetch_free_tunnel_node`: C03-фолбэк списков (`T01_C03FALLBACK_20261204`), живой IG 200/301/302 через sing-box, ≤25 (§16), стоп экземпляра (`T01_IGCHECK_20261204`).
 - `start_FENnotKVN.bat` главный, `start_kvn.bat` обёртка (`T01_STARTBAT_20261204`); S12/S13 offline, fake winreg.
+
+## 16. Нога 10 (этап 2, 62/62)
+- `ANIM_STATES_20261204`: IDLE — кадр 0 `#94A3B8`; BUSY — `after(24)` мгновенно по кнопке; ACTIVE — `after(110)` `#4ADE80` «Защита активна • профиль <ID>».
+- X/Twitter: 6 домена в `list-youtube.txt` (W01); `T01_REALITY_PRIORITY_20261204`: reality-first, shuffle, `progress` → GUI `T01_PROGRESS_CALLBACK_20261204`.
