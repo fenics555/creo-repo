@@ -30,22 +30,22 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 
 ## 6. Факты 03.12
 - ФАКТ: C02/C03 OK (ciadpi); `--out-range`/`--lua-desync` — winws2.
-- ФАКТ: SOCKS5 — полный дренаж; TLS `CERT_NONE`, таймаут 5 с.
+- SOCKS5 дренаж; TLS `CERT_NONE`, таймаут 5 с.
 
 
 ## 7. Факты 03.12 (рубель и GUI)
-- ФАКТ: winws `--hostlist` без `@`; `-b` у ciadpi 16384; C02 + QUIC-блок — OK оба за 2.5 с.
+- ФАКТ: `--hostlist` без `@`; `-b` ciadpi 16384; C02+QUIC-блок OK.
 - ФАКТ: победил **W01** (winws+WinDivert+QUIC-блок, прозрачный); fallback C02.
 - `STOP_ALL_NET.bat` — рубильник (UAC, taskkill, сброс прокси).
 
 ## 8. Умный автотест (03.12)
 - ФАКТ `attempt()`: ciadpi wait 5 с; winws прогрев **2.8 с** + retry 2; probe: 404 = достижимость.
-- ФАКТ: автотест ждёт выхода процесса перед probe (WinDivert-хендл).
+- Автотест ждёт выхода процесса перед probe (WinDivert-хендл).
 - ФАКТ `build_order` (admin): W02(1)>W01(2)>C02(3); W02 = `fake,multisplit`+`seqovl=681`+`badseq`+`fake-tls` (@files), QUIC как W01.
 - ФАКТ портативности: `__file__`/`%~dp0`; тесты обязательны после правок, бэкап `pre_`.
 
 ## 9. Android-контур (03.12, этап 2)
-- Корень `android\`: CMake+ndk-build → `hev-socks5-tunnel`; `cpp\byedpi` — pinned `078842` (v0.13).
+- `android\`: CMake+ndk-build → `hev-socks5-tunnel`; `cpp\byedpi` — pinned `078842` (v0.13).
 - `assets\strategies.json` — только ciadpi, C02/C03 первыми. Kotlin `byedpi\strategy\`: Repo/Tester/AutoSelector. Gradle — по слову владельца.
 - ФАКТ: AVD из агента при LLM запрещён (OOM); тесты `testDebugUnitTest` (jdk17).
 - Грабли: Gradle 8.4 — JDK ≤21 (`tools\jdk17`), не JBR 25.
@@ -54,14 +54,16 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 - `LivingPlanetGalaxy`, палитра `#050D1E/#FFFBEB/#D97706`, шаги с fade без секунд, клик по планете = старт/стоп.
 - GUI: Pillow guard + Canvas fallback, `iconbitmap`; bat → `runtime\pythonw.exe`.
 - Runtime: embeddable x64 3.14.10, Pillow 13.0.0, tkinter (`tcl\`, `_tkinter.pyd`).
-- GUI тень мягкая, карточка `#0B1933/#CBD5E1`; `AppUserModelID("FENnotKVN.Client.1")` до `tk.Tk()`; Android icon `#050D1E`.
-- Portable: 313 файла, pre_*=0, `D:\AI`=0, `log_path`=`data/log`; ярлык vbs.
-- Приёмка 04.12: тесты 22/22 PASS; S0 — предпроверка чужого движка (`tasklist`), маркер `EXTERNAL ENGINE RUNNING`; repo clean.
+- GUI тень, карточка `#0B1933/#CBD5E1`; `AppUserModelID` до `tk.Tk()`; Android icon `#050D1E`.
+- Portable: 313 файла, pre_*=0, `D:\AI`=0, `log_path`=`data/log`.
+- Приёмка: S0 — предпроверка чужого движка (`EXTERNAL ENGINE RUNNING`).
 
 ## 11. T01 + bypass_ru (04.12, ноги 5–6)
-- `warp_gen.py`: регистрация wgcf убрана (DPI по SNI + 400 анти-абьюз, бинарников wgcf нет); ключи base64 (hex→base64), самописную математику НЕ писать; get-pip.py НЕ в `windows\` — ломает S1.
-- sing-box 1.14 ФАКТ (check): inbound `listen`+`listen_port`; правило action `bypass` (`.ru/.рф/.su` + приватные сети); wg-outbound удалён (1.13) → top-level `endpoints` + `peers`; `reality`, `utls` — в `tls`; `BYPASS_TOGGLE_20261204`; стоп `terminate()+wait`.
+- `warp_gen.py`: wgcf-регистрация убрана (400 анти-абьюз); ключи base64 (hex→base64); get-pip.py — не в `windows\` (S1).
+- sing-box 1.14 (check): `listen`+`listen_port`; `action: bypass` (`.ru/.рф/.su` + приватные сети); wg-outbound (1.13) → `endpoints`+`peers`; `reality`/`utls` — в `tls`; `BYPASS_TOGGLE_20261204`.
 
 ## 12. Универсальный T01 (04.12, нога 6, тесты 41/41, маркер `T01_UNIVERSAL_20261204`)
-- `warp_gen.py`: источники — `.conf` ([Interface]/[Peer]), `vless://`/`trojan://` (`pbk`/`sid`/`sni`), mock для S8, автоподбор из `settings/free_node_sources.json` (прямой/SOCKS :1080; URL-ы не хардкодятся).
-- GUI кнопки `Ключ / Ссылка T01` + `Автоподбор узла T01`; S8 — 11 dry-проверок; `**/warp_profile.json`, `**/free_node_sources.json` — `.gitignore`.
+- `warp_gen.py`: `.conf` ([Interface]/[Peer]), `vless://`/`trojan://` (`pbk`/`sid`/`sni`), mock для S8, автоподбор из `settings/free_node_sources.json`.
+- GUI кнопки `Ключ / Ссылка T01` + `Автоподбор`; S8 — 11 dry; `warp_profile.json`/`free_node_sources.json` — `.gitignore`.
+- `._pth`: строка `..` + gui `sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))`; `.`=cwd (isolated) — живой старт из любого cwd, маркер `S10_ForeignCwd_20261204`; тесты 44/44; S1-скан исключает `pre_*`.
+- Android `bypass_ru` (по умолчанию ВКЛ): switch+key `node_key` (`vless://`/`trojan://`/`.conf` base64), `excludeRoute` подсети 10/172.16/192.168 (API 31+, `Build.VERSION_CODES.S`), hosts-whitelist `.ru` ASCII (IDN — только sing-box).
