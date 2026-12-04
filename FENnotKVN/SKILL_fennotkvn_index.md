@@ -24,7 +24,7 @@ executor: Kilo
 
 ## 4. Маркеры обновления
 - `NEED_ENGINE_UPDATE` — ни один профиль не дал OK контрольному HTTPS → движок устарел; пишется в лог (`config.json` `log_path`).
-- `update_core.py` — проверка релизов GitHub API, бэкап перед `versions.json`.
+- `update_core.py` — проверка релизов GitHub API.
 
 ## 5. Приёмка
 py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обязателен после правок Windows-модуля**; отчёт в `log\reports\`.
@@ -39,7 +39,7 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 ## 7. Факты 03.12 (рубель и GUI)
 - ФАКТ: winws `--hostlist` без `@`; `-b` у ciadpi 16384; C02 + QUIC-блок — OK оба за 2.5 с.
 - ФАКТ: победил **W01** (winws+WinDivert+QUIC-блок, прозрачный); fallback C02.
-- `STOP_ALL_NET.bat` — рубильник (UAC, taskkill, WinDivert(14), сброс прокси, flushdns); `proxy_off.bat` — restore.
+- `STOP_ALL_NET.bat` — рубильник (UAC, taskkill, WinDivert(14), сброс прокси); `proxy_off.bat` — restore.
 - `fennotkvn_gui.py` (tkinter): СТАРТ/СТОП/Автотест, `atexit` (дизайн — §10).
 - ФАКТ: `socks=` → Chromium как SOCKS4; PAC `127.0.0.1:1081/proxy.pac`.
 
@@ -52,14 +52,14 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 ## 9. Android-контур (03.12, этап 2)
 - Корень `android\`: CMake `byedpi/*.c` + ndk-build → `hev-socks5-tunnel` (клон heiher); `cpp\byedpi` — pinned `078842` (v0.13).
 - `assets\strategies.json` — только ciadpi, C02/C03 первыми. Kotlin `byedpi\strategy\` (маркер `// fennotkvn`): Repo/Tester/AutoSelector (`active_strategy`). Gradle — по слову владельца.
-- ФАКТ 04.12: AVD из агента при работающей LLM запрещён (OOM); владельцу — ручные bat; тесты `gradlew testDebugUnitTest` (jdk17); AEHD 2.2.
+- ФАКТ 04.12: AVD из агента при работающей LLM запрещён (OOM); владельцу — ручные bat; тесты `gradlew testDebugUnitTest` (jdk17).
 - ФАКТ: APK `dist\` 8.18 МБ; тесты 9/9 PASS.
-- Грабли: Gradle 8.4 требует JDK ≤21 (`tools\jdk17`) — JBR 25 не тянет Kotlin-DSL; C-обвязка под byedpi **v0.13 (078842)**, не v0.17.3.
+- Грабли: Gradle 8.4 требует JDK ≤21 (`tools\jdk17`) — JBR 25 не тянет Kotlin-DSL; C-обвязка под byedpi **v0.13 (078842)**.
 
 ## 10. Эталон дизайна и Portable (04.12)
-- `LivingPlanetGalaxy` (180 кадров, `after(38)`), палитра `#050D1E/#FFFBEB/#D97706`, шаги с fade без секунд, клик по планете = старт/стоп.
-- GUI: Pillow guard + Canvas fallback, `iconbitmap` `fennotkvn.ico` (256/64/32/16), дефолт W01, bat приоритет `runtime\pythonw.exe` (фолбэк системный).
+- `LivingPlanetGalaxy`, палитра `#050D1E/#FFFBEB/#D97706`, шаги с fade без секунд, клик по планете = старт/стоп.
+- GUI: Pillow guard + Canvas fallback, `iconbitmap` `fennotkvn.ico` (256/64/32/16), bat приоритет `runtime\pythonw.exe` (фолбэк системный).
 - Runtime: embeddable x64 3.14.10, Pillow 13.0.0, tkinter из системной установки (`tcl90`/`tcl9tk90`/`zlib1`/`_tkinter.pyd`/`tcl\`).
 - ФАКТ 04.12: GUI тень `135`; `AppUserModelID("FENnotKVN.Client.1")` до `tk.Tk()`; Android icon `#050D1E` + 3 орбиты, APK 7.06 МБ.
-- Portable `dist\FENnotKVN_Portable\`: 313, pre_*=0, `D:\AI`=0, `log_path`=`data/log`; ярлык `create_shortcut.vbs`.
-- Приёмка 04.12: тесты 21/21 PASS, repo clean.
+- Portable `dist\FENnotKVN_Portable\`: 313, pre_*=0, `D:\AI`=0, `log_path`=`data/log`; ярлык vbs.
+- Приёмка 04.12: тесты 22/22 PASS; S0 — предпроверка чужого движка (`tasklist`), маркер `EXTERNAL ENGINE RUNNING`; хендл WinDivert — одиночный; repo clean.
