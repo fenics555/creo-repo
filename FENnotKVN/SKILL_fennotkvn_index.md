@@ -71,3 +71,9 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 ## 16. Нога 10 (этап 2, 62/62)
 - `ANIM_STATES_20261204`: IDLE — кадр 0 `#94A3B8`; BUSY — `after(24)` мгновенно по кнопке; ACTIVE — `after(110)` `#4ADE80` «Защита активна • профиль <ID>».
 - X/Twitter: 6 домена в `list-youtube.txt` (W01); `T01_REALITY_PRIORITY_20261204`: reality-first, shuffle, `progress` → GUI `T01_PROGRESS_CALLBACK_20261204`.
+
+## 17. Нога 11 (этап 2, 69/69)
+- `REMOTE_DOH_DNS_20261204`: `build_dns()` — remote DoH через туннель (`detour: warp`), `strategy: ipv4_only`, RU/private → local.
+- `OUTBOUND_TYPE_GUARD_20261204`: `validate_outbound_type()` — допустимы `wireguard/vless/trojan/shadowsocks`, иначе `ValueError` (защита от `unknown outbound type:`).
+- Решение 04.12: авто-парсинг нестабильных публичных подписок НЕ развиваем; опора на `verified`-источники (`0xRadikal`, `Au1rxx`, `barry-far`) + WARP/свой узел.
+- README: пути актуальны (`windows\fennotkvn_win.py`, `windows\files\`, `windows\settings\config.json`); `c03_portion16.*` не найдены; тесты 69/69 (`D:\AI\tmp\fennotkvn_tests.log`).
