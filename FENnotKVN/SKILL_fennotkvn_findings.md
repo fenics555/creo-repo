@@ -55,3 +55,10 @@ executor: Kilo
 
 ## 8. Профильный скилл T01
 - Туннельная логика, DoH DNS через туннель, guard типа outbound, живой стенд и ступора — `FENnotKVN\SKILL_fennotkvn_t01.md`.
+
+## 9. Баги и реальность узлов (04.12, нога 11, живой аудит)
+- **GUI-баг (исправлен):** `t01_auto`/`start` брали прокси `127.0.0.1:1080` при ЛЮБОМ запущенном движке; W01 (winws) — прозрачный, SOCKS :1080 нет → скачивание источников падало → «no sources or no network». Фикс: `_fetch_proxy()` — прокси только для `ciadpi`/`sing-box` (`T01_FETCHPROXY_20261204`).
+- **Баг выборки (исправлен):** `fetch_free_tunnel_node` собирал всего `MAX_CANDIDATES=25` сырых узлов из ~3200. Фикс: `COLLECT_CAP=5000` + параллельный TCP-префильтр по ВСЕМ reality/rest (`T01_TCP_PREFILTER_20261204`), затем ≤25 живых.
+- **Баг парсинга fp (исправлен):** VLESS-ссылки несут `fp`, а парсер читал `fingerprint` → Reality без uTLS. Фикс: `params.get("fp", params.get("fingerprint",""))` (vless+trojan).
+- **Mock (исправлен):** `main`/`ensure_warp` сохраняли mock-профиль (127.0.0.1:51820) как боевой → блокировал переподбор. Фикс: mock не сохраняется; `has_real_node()` (`T01_REALNODE_GUARD_20261204`).
+- **РЕАЛЬНОСТЬ УЗЛОВ (ФАКТ 04.12):** контроль (direct) `example.com` = HTTP 200 (0.13s) — стенд/линия живы. Но по свободным узлам **0/24** (`reality 6`, `vless_tls 6`, `trojan 6`, `ss 6`) открыли `example.com`; production-автоподбор — 0/25 reality. Порт TCP открыт (375 reality «alive»), но туннель не поднимается. Вывод: свободные публичные узлы на линии сейчас НЕ работают (мертвы или DPI режет proxy-хендшейк). Для Instagram нужен свой ключ (`vless://`/`trojan://`) через «Ключ / Ссылка T01».
