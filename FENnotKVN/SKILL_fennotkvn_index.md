@@ -17,7 +17,7 @@ executor: Kilo
 ## 2. Два движка — выбор по правам (нюансы, 03.12.2026)
 - **winws / winws2 (zapret-win-bundle)**: WinDivert64.sys → **админ-права обязательны**.
 - **ciadpi (hufrea/byedpi)**: SOCKS :1080, пользовательский уровень. Windows-дельта: нет `-D/-F/-S/-Y`; `--fake` нестабилен.
-- Перебор: сначала ciadpi (без прав), WinDivert второй эшелон.
+
 
 ## 3. Формат strategies.json
 Профиль: `id`, `engine` (ciadpi|winws|winws2), `mode`, `priority` (1=первый), `args`.
@@ -35,13 +35,13 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 
 ## 7. Факты 03.12 (рубель и GUI)
 - ФАКТ: `--hostlist` без `@`; `-b` ciadpi 16384; C02+QUIC-блок OK.
-- ФАКТ: победил **W01** (winws+WinDivert+QUIC-блок, прозрачный); fallback C02.
+- ФАКТ: победил **W01** (winws+WinDivert+QUIC, прозрачный); fallback C02.
 - `STOP_ALL_NET.bat` — рубильник (UAC, taskkill, сброс прокси).
 
 ## 8. Умный автотест (03.12)
 - ФАКТ `attempt()`: ciadpi wait 5 с; winws прогрев **2.8 с** + retry 2; probe: 404 = достижимость.
 - Автотест ждёт выхода процесса перед probe (WinDivert-хендл).
-- ФАКТ `build_order` (admin): W02(1)>W01(2)>C02(3); W02 = `fake,multisplit`+`seqovl=681`+`badseq`+`fake-tls` (@files), QUIC как W01.
+- ФАКТ `build_order` (admin): W01(1)>W02(99)>C02(3); W02 = `fake,multisplit`+`seqovl=681`+`badseq`+`fake-tls` (@files).
 - ФАКТ портативности: `__file__`/`%~dp0`; тесты обязательны после правок, бэкап `pre_`.
 
 ## 9. Android-контур (03.12, этап 2)
@@ -65,5 +65,8 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 ## 12. Универсальный T01 (04.12, нога 6, тесты 41/41, маркер `T01_UNIVERSAL_20261204`)
 - `warp_gen.py`: `.conf` ([Interface]/[Peer]), `vless://`/`trojan://` (`pbk`/`sid`/`sni`), mock для S8, автоподбор из `settings/free_node_sources.json`.
 - GUI кнопки `Ключ / Ссылка T01` + `Автоподбор`; S8 — 11 dry; `warp_profile.json`/`free_node_sources.json` — `.gitignore`.
-- `._pth`: строка `..` + gui `sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))`; `.`=cwd (isolated) — живой старт из любого cwd, маркер `S10_ForeignCwd_20261204`; тесты 44/44; S1-скан исключает `pre_*`.
-- Android `bypass_ru` (по умолчанию ВКЛ): switch+key `node_key` (`vless://`/`trojan://`/`.conf` base64), `excludeRoute` подсети 10/172.16/192.168 (API 31+, `Build.VERSION_CODES.S`), hosts-whitelist `.ru` ASCII (IDN — только sing-box).
+- `._pth`: `..` + gui `sys.path.insert(0, dirname(abspath(__file__)))`; `.`=cwd (isolated), старт из любого cwd, `S10_ForeignCwd_20261204`; S1 без `pre_*`.
+- Android `bypass_ru` (ВКЛ-дефолт): switch+`node_key`, `excludeRoute` подсети API 31+, hosts-whitelist `.ru` ASCII (IDN — sing-box).
+
+## 14. Нога 8
+- Combobox без фильтра (T01); старт T01 без профиля → fetch+hint `T01_START_AUTOFETCH_20261204`; TCP-пинг 2s `T01_PING2S_20261204`; W01=1/W02=99; тесты 45/45; sources только проверенные.
