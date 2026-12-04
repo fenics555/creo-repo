@@ -23,14 +23,13 @@ executor: Kilo
 Профиль: `id`, `engine` (ciadpi|winws|winws2), `mode`, `priority` (1=первый), `args`.
 
 ## 4. Маркеры обновления
-- `update_core.py` — релизы GitHub API.
+- `update_core.py` — релизы GitHub API; маркеры ног — в §14–15.
 
 ## 5. Приёмка
 py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обязателен после правок Windows-модуля**.
 
 ## 6. Факты 03.12
 - ФАКТ: C02/C03 OK (ciadpi); `--out-range`/`--lua-desync` — winws2.
-- SOCKS5 дренаж; TLS `CERT_NONE`, таймаут 5 с.
 
 
 ## 7. Факты 03.12 (рубель и GUI)
@@ -46,17 +45,10 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 
 ## 9. Android-контур (03.12, этап 2)
 - `android\`: CMake+ndk-build → `hev-socks5-tunnel`; `cpp\byedpi` — pinned `078842` (v0.13).
-- `assets\strategies.json` — только ciadpi, C02/C03 первыми. Kotlin `byedpi\strategy\`: Repo/Tester/AutoSelector. Gradle — по слову владельца.
-- ФАКТ: AVD из агента при LLM запрещён (OOM); тесты `testDebugUnitTest` (jdk17).
-- Грабли: Gradle 8.4 — JDK ≤21 (`tools\jdk17`), не JBR 25.
 
 ## 10. Эталон дизайна и Portable (04.12)
-- `LivingPlanetGalaxy`, палитра `#050D1E/#FFFBEB/#D97706`, шаги с fade без секунд, клик по планете = старт/стоп.
-- GUI: Pillow guard + Canvas fallback, `iconbitmap`; bat → `runtime\pythonw.exe`.
+- `LivingPlanetGalaxy`, палитра `#050D1E/#FFFBEB/#D97706`, клик по планете = старт/стоп; Pillow guard + Canvas fallback; bat → `runtime\pythonw.exe`.
 - Runtime: embeddable x64 3.14.10, Pillow 13.0.0, tkinter (`tcl\`, `_tkinter.pyd`).
-- GUI тень, карточка `#0B1933/#CBD5E1`; `AppUserModelID` до `tk.Tk()`; Android icon `#050D1E`.
-- Portable: 313 файла, pre_*=0, `D:\AI`=0, `log_path`=`data/log`.
-- Приёмка: S0 — предпроверка чужого движка (`EXTERNAL ENGINE RUNNING`).
 
 ## 11. T01 + bypass_ru (04.12, ноги 5–6)
 - `warp_gen.py`: wgcf-регистрация убрана (400 анти-абьюз); ключи base64 (hex→base64); get-pip.py — не в `windows\` (S1).
@@ -69,4 +61,9 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 - Android `bypass_ru` (ВКЛ-дефолт): switch+`node_key`, `excludeRoute` подсети API 31+, hosts-whitelist `.ru` ASCII (IDN — sing-box).
 
 ## 14. Нога 8
-- Combobox без фильтра (T01); старт T01 без профиля → fetch+hint `T01_START_AUTOFETCH_20261204`; TCP-пинг 2s `T01_PING2S_20261204`; W01=1/W02=99; тесты 45/45; sources только проверенные.
+- Combobox без фильтра (T01); старт T01 без профиля → fetch+hint `T01_START_AUTOFETCH_20261204`; TCP-пинг 2s `T01_PING2S_20261204`; sources только проверенные.
+
+## 15. Нога 9: T01 прямой прокси + IG-проба + bat (56/56)
+- `T01_DIRECT_PROXY_20261204`: ProxyEnable=1, ProxyServer=127.0.0.1:1080, ProxyOverride `<local>;...192.168.*`; restore incl. override; STOP_ALL_NET — возврат из `proxy_backup.json` (`T01_PROXY_ROLLBACK_20261204`).
+- `fetch_free_tunnel_node`: C03-фолбэк списков (`T01_C03FALLBACK_20261204`), живой IG 200/301/302 через тестовый sing-box, ≤8 кандидатов, экземпляр стоп (`T01_IGCHECK_20261204`).
+- `start_FENnotKVN.bat` главный, `start_kvn.bat` обёртка (`T01_STARTBAT_20261204`); S12/S13 offline, fake winreg.
