@@ -1,0 +1,57 @@
+---
+name: fennotkvn-findings
+system: FENnotKVN
+description: Use when: FENnotKVN — находки живой разведки свободных туннелей (VLESS+Reality/Trojan/SS/Hysteria2), блокировки линии, аудит проекта.
+when: FENnotKVN, T01, free_node_sources, sing-box, hysteria2, reality, VLESS, аудит, probe_ab_live, DNS-блок
+priority: medium
+date: 04.12.2026
+executor: Kilo
+---
+# FENnotKVN — находки (разведка + живой опыт + аудит)
+
+> Закон `.clinerules`; карта `FENnotKVN\SKILL_fennotkvn_index.md`; разведка `SKILL_recon.md`. Дата: 04.12.2026.
+
+## 1. Свободные источники узлов (ФАКТ, GitHub API 04.12)
+- `0xRadikal/Free-v2ray-Configs` — `verified/configs.txt`, `top100.txt`, `protocols/{vless,trojan,shadowsocks,hysteria2}.txt`.
+- `Au1rxx/free-vpn-subscriptions` — `output/v2ray-base64.txt` (verified ~2000; mix: vless 908, hy2 182, tuic 20).
+- `MahanKenway/Freedom-V2Ray` — `configs/{vless,trojan,ss}.txt`.
+- `barry-far/V2ray-Config` — `Splitted-By-Protocol/{vless,trojan}.txt` (уже в проекте).
+- Прямой `raw.githubusercontent.com` с линии — OK 200 (скачивание без C03).
+
+## 2. Движок sing-box 1.14.7 (ФАКТ, `bin\sing-box.exe`)
+- Теги: `with_quic`, `with_utls`, `with_wireguard` → поддержаны hysteria2/tuic/reality/utls/wireguard.
+- Hysteria2 outbound: `obfs` salamander/gecko, `realm`, `disable_chrome_parrot`, `up/down_mbps`, `hop_interval`.
+- AmneziaWG в mainline НЕ поддержан (форки: LxBox/Mihomo; клиенты wgtunnel).
+- Схема проекта (`warp_gen.build_singbox`): `endpoints`+`peers` (wg 1.13+), `action: bypass`, `tls.reality`/`tls.utls`; inbound mixed 1080.
+
+## 3. Поведение линии (ФАКТ, живой опыт 04.12)
+- `www.instagram.com` НЕ резолвится (DNS-блок); `example.com` — OK.
+- Прямой TCP до свободных узлов: A (vless/trojan/ss) ~142/548 (26%) достижимы; B (hysteria2) ~10/344 (3%) порт открыт (UDP не измерялся).
+- Контроль (sing-box `direct` + SOCKS5-проба) верен: `example.com` HTTP/1.1 200 за 0.18 с.
+
+## 4. Грабли живого стенда (`D:\AI\tmp\probe_ab_live.py`)
+- `unknown outbound type:` = в `outbounds` попал полный конфиг вместо outbound (строить outbound, не config).
+- `probe()` обязан ловить исключения (SOCKS5Error), иначе падает весь прогон.
+- TCP-скан параллелить (ThreadPool, 64 воркера) — 548 узлов за ~18 с; последовательно — минуты.
+- Брать `verified/` (непроверенные `all/` почти мертвы).
+
+## 5. Аудит проекта (ФАКТ 04.12)
+- `README.md`: пути актуализированы (`windows\fennotkvn_win.py`, `windows\files\`, `windows\settings\config.json`) — stale `shared\lists\`/`engine\` убраны (04.12, рабочая копия).
+- `ios\`, `shared\`, верхний `settings\` — ПУСТЫ; списки в `windows\files\list-youtube.txt`.
+- `c03_portion16.*` не найдены в `D:\AI\tools\FENnotKVN` (чистка не требуется); множество `pre_*` (gitignore).
+- git tools: M gui/warp_gen/config/test/list-youtube/.gitignore; ?? probes_top.json (2), test_x25519.py — не закоммичено.
+- `dist\`: `FENnotKVN-debug.apk` 8204371 + `pre_` 7063191 (gitignore). Индекс §16: ANIM_STATES (IDLE/BUSY/ACTIVE), reality-first — нога 10 завершена.
+
+## 6. Выводы
+- Свободные публичные узлы на линии: большинство TCP-блок → для T01 опираться на `verified` списки + WARP/свой узел.
+- Hysteria2 (UDP) — риск блокировки UDP; нужен отдельный UDP-тест.
+- Живой стенд довести (фикс outbound) для честной проверки tunnels.
+
+## 7. Решение 04.12 (этап 2, нога 11, 69/69)
+- Авто-парсинг нестабильных публичных подписок НЕ развиваем: экономим время; опора на `verified`-источники (`0xRadikal`, `Au1rxx`, `barry-far`) + WARP/свой узел.
+- `warp_gen.build_dns()`: remote DoH через туннель (`detour: warp`), `strategy: ipv4_only` (маркер `REMOTE_DOH_DNS_20261204`).
+- `warp_gen.validate_outbound_type()`: guard `wireguard/vless/trojan/shadowsocks` (маркер `OUTBOUND_TYPE_GUARD_20261204`).
+- Тесты Windows-модуля: 69/69 PASS (`D:\AI\tmp\fennotkvn_tests.log`).
+
+## 8. Профильный скилл T01
+- Туннельная логика, DoH DNS через туннель, guard типа outbound, живой стенд и ступора — `FENnotKVN\SKILL_fennotkvn_t01.md`.

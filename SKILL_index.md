@@ -82,6 +82,7 @@ date: 30.11.2026
 - `Prog\SKILL_calc_script_architecture.md` (архитектура расчетных скриптов).
 - **Указатели в `Prog\` (1 строка):** `Prog\SKILL_agent_protocol.md`, `Prog\SKILL_editor_too_large.md`, `Prog\SKILL_prog_local_agent_cline.md`.
 - **Команды запуска и консоли:** `Powershell\SKILL_powershell_index.md` (`SKILL_ps51_gotchas`, `SKILL_plm_reader_sync`), `Python\SKILL_python_index.md` (`SKILL_plm_reader_commands`).
+- `SKILL_PLAN_AUTO.md` (исполнение утверждённого плана: baseline + CR, паспорт пункта, маршрутизатор ошибок, антипетля, развилки А/Б, ревью кода, релизный чек-лист с evidence; дополнение к SKILL_handover.md.)
 
 ---
 
@@ -106,7 +107,7 @@ date: 30.11.2026
 - **Трейлы (`Трейлы\`):** `Трейлы\SKILL_trails_index.md` (журнал сессий Creo `TRAIL_JOURNAL.md`).
 - **Локальные модели (`OLAMA\`):** `OLAMA\SKILL_ollama_index.md` (**critical**, раннер Ollama), `OLAMA\SKILL_llm_answer_measurement.md`, `OLAMA\SKILL_answer_vs_thinking.md`, `OLAMA\SKILL_num_predict_for_reasoning_models.md`.
 - **Проектирование промптов (`PROMPT\`):** `PROMPT\SKILL_prompt_index.md` (указатель правил проектирования промптов).
-- **DPI-обход (`FENnotKVN\`):** `FENnotKVN\SKILL_fennotkvn_index.md` (архитектура 3 ОС, движки ciadpi/winws, формат strategies.json, маркер NEED_ENGINE_UPDATE).
+- **DPI-обход (`FENnotKVN\`):** `FENnotKVN\SKILL_fennotkvn_index.md` (архитектура 3 ОС, движки ciadpi/winws, формат strategies.json, маркер NEED_ENGINE_UPDATE); находки — `FENnotKVN\SKILL_fennotkvn_findings.md` (свободные туннели, поведение линии, аудит).
 
 ---
 
