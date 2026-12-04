@@ -23,24 +23,23 @@ executor: Kilo
 Профиль: `id`, `engine` (ciadpi|winws|winws2), `mode`, `priority` (1=первый), `args`.
 
 ## 4. Маркеры обновления
-- `update_core.py` — проверка релизов GitHub API.
+- `update_core.py` — релизы GitHub API.
 
 ## 5. Приёмка
-py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обязателен после правок Windows-модуля**; отчёт в `log\reports\`.
+py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обязателен после правок Windows-модуля**.
 
 ## 6. Факты 03.12
-- ФАКТ (v2): C02/C03 OK (ciadpi); C01 FAIL — `--fake` не работает.
-- ФАКТ: `--out-range`/`--lua-desync` — winws2, не `winws.exe`.
+- ФАКТ: C02/C03 OK (ciadpi); `--out-range`/`--lua-desync` — winws2.
 - ФАКТ: SOCKS5 — полный дренаж; TLS `CERT_NONE`, таймаут 5 с.
 
 
 ## 7. Факты 03.12 (рубель и GUI)
 - ФАКТ: winws `--hostlist` без `@`; `-b` у ciadpi 16384; C02 + QUIC-блок — OK оба за 2.5 с.
 - ФАКТ: победил **W01** (winws+WinDivert+QUIC-блок, прозрачный); fallback C02.
-- `STOP_ALL_NET.bat` — рубильник (UAC, taskkill, сброс прокси); `proxy_off.bat` — restore.
+- `STOP_ALL_NET.bat` — рубильник (UAC, taskkill, сброс прокси).
 
 ## 8. Умный автотест (03.12)
-- ФАКТ `attempt()`: ciadpi wait 5 с; winws прогрев **2.8 с** + retry 2; `direct_probe`: 404 = дост; узлы `CTRL_HOST`/`CTRL_HOST2`/`REDIR_HOST` (`redirector.googlevideo.com`).
+- ФАКТ `attempt()`: ciadpi wait 5 с; winws прогрев **2.8 с** + retry 2; probe: 404 = достижимость.
 - ФАКТ: автотест ждёт выхода процесса перед probe (WinDivert-хендл).
 - ФАКТ `build_order` (admin): W02(1)>W01(2)>C02(3); W02 = `fake,multisplit`+`seqovl=681`+`badseq`+`fake-tls` (@files), QUIC как W01.
 - ФАКТ портативности: `__file__`/`%~dp0`; тесты обязательны после правок, бэкап `pre_`.
@@ -48,7 +47,7 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 ## 9. Android-контур (03.12, этап 2)
 - Корень `android\`: CMake+ndk-build → `hev-socks5-tunnel`; `cpp\byedpi` — pinned `078842` (v0.13).
 - `assets\strategies.json` — только ciadpi, C02/C03 первыми. Kotlin `byedpi\strategy\`: Repo/Tester/AutoSelector. Gradle — по слову владельца.
-- ФАКТ: AVD из агента при LLM запрещён (OOM); владельцу — ручные bat; тесты `testDebugUnitTest` (jdk17).
+- ФАКТ: AVD из агента при LLM запрещён (OOM); тесты `testDebugUnitTest` (jdk17).
 - Грабли: Gradle 8.4 — JDK ≤21 (`tools\jdk17`), не JBR 25.
 
 ## 10. Эталон дизайна и Portable (04.12)
@@ -59,7 +58,10 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 - Portable: 313 файла, pre_*=0, `D:\AI`=0, `log_path`=`data/log`; ярлык vbs.
 - Приёмка 04.12: тесты 22/22 PASS; S0 — предпроверка чужого движка (`tasklist`), маркер `EXTERNAL ENGINE RUNNING`; repo clean.
 
-## 11. T01 + bypass_ru (04.12, нога 5)
-- `warp_gen.py`: cryptography X25519 (`public_key().public_bytes(Raw)`), ladder удалена (графля p=29); pip в runtime через get-pip; get-pip.py НЕ в `windows\` — ломает S1.
-- T01 sing-box 1.14: mixed inbound :1080 + wg outbound; `bypass_ru` (default True): route direct `.ru/.рф/.su` + RU-домены + `ip_is_private`; False → у W01/W02 снимаются `--hostlist`; GUI маркер `BYPASS_TOGGLE_20261204`; стоп sing-box — `terminate()+wait`.
-- ФАКТ 04.12: прямая регистрация `api.cloudflareclient.com/v0a2158/reg` — DPI рвёт handshake по SNI; через W01/C03 — 400 `Invalid registration request` (анти-абьюз wgcf); wgcf без релизов-бинарников (404). S8 — до слова владельца. Тесты: 40/37 PASS, S9 offline — зелёная.
+## 11. T01 + bypass_ru (04.12, ноги 5–6)
+- `warp_gen.py`: регистрация wgcf убрана (DPI по SNI + 400 анти-абьюз, бинарников wgcf нет); ключи base64 (hex→base64), самописную математику НЕ писать; get-pip.py НЕ в `windows\` — ломает S1.
+- sing-box 1.14 ФАКТ (check): inbound `listen`+`listen_port`; правило action `bypass` (`.ru/.рф/.su` + приватные сети); wg-outbound удалён (1.13) → top-level `endpoints` + `peers`; `reality`, `utls` — в `tls`; `BYPASS_TOGGLE_20261204`; стоп `terminate()+wait`.
+
+## 12. Универсальный T01 (04.12, нога 6, тесты 41/41, маркер `T01_UNIVERSAL_20261204`)
+- `warp_gen.py`: источники — `.conf` ([Interface]/[Peer]), `vless://`/`trojan://` (`pbk`/`sid`/`sni`), mock для S8, автоподбор из `settings/free_node_sources.json` (прямой/SOCKS :1080; URL-ы не хардкодятся).
+- GUI кнопки `Ключ / Ссылка T01` + `Автоподбор узла T01`; S8 — 11 dry-проверок; `**/warp_profile.json`, `**/free_node_sources.json` — `.gitignore`.
