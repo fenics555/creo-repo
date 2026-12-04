@@ -44,14 +44,14 @@ py_compile с workdir, Select-String по маркерам, `tests\test_fennotkv
 - ФАКТ: `socks=` → Chromium как SOCKS4 (RESET); решение PAC `127.0.0.1:1081/proxy.pac`.
 
 ## 8. Умный автотест (ФАКТ 03.12, нога qwen3.8)
-- ФАКТ `attempt()`: ciadpi wait 5 с; winws прогрев 1.5 с + retry 2 (без прогрева — ложный FAIL); `direct_probe`: 404 = достижимость.
+- ФАКТ `attempt()`: ciadpi wait 5 с; winws прогрев 1.5 с + retry 2 (без прогрева — ложный FAIL); `direct_probe`: 404 = дост.
 - ФАКТ: автотест ждёт выхода процесса перед probe (WinDivert-хендл).
 - ФАКТ `build_order` (admin): W01→P01..P05, C02 — резерв; первый OK → `active_profile`.
 - ФАКТ портативности: пути `__file__`/`%~dp0`; `tests\test_fennotkvn.py` обязателен после правок Windows-модуля (03.12 17:01 — 16/16 PASS). Правка — с бэкапом `pre_`.
 
 ## 9. Android-контур (03.12, этап 2)
-- Корень `android\`: CMake `byedpi/*.c` (минус `win_service.c`) + ndk-build `jni\Android.mk` → `hev-socks5-tunnel` (клон heiher, submodule init); `cpp\byedpi` — pinned commit `078842` (v0.13).
-- `assets\strategies.json` — только ciadpi, C02/C03 первыми. Kotlin `byedpi\strategy\` (маркер `// fennotkvn`): StrategyRepository (org.json), StrategyTester (probe i.ytimg, 404=дост.), StrategyAutoSelector (`byedpi_cmd_args`, ServiceManager, ключ `active_strategy`), кнопка `strategy_check_button`. Gradle — по слову владельца.
-- ФАКТ 04.12: при запущенной локальной LLM графический AVD-эмулятор запрещён — OOM-зависание ПК; проверка Android-кода — юнит-тесты `gradlew.bat testDebugUnitTest` (`JAVA_HOME=D:\AI\tools\jdk17`); `emulator-check.exe accel` = 0, AEHD 2.2 исправен.
-- ФАКТ 04.12: `dist\FENnotKVN-debug.apk` — 8.18 МБ; юнит-тесты 9/9 PASS.
+- Корень `android\`: CMake `byedpi/*.c` (минус `win_service.c`) + ndk-build `jni\Android.mk` → `hev-socks5-tunnel` (клон heiher); `cpp\byedpi` — pinned commit `078842` (v0.13).
+- `assets\strategies.json` — только ciadpi, C02/C03 первыми. Kotlin `byedpi\strategy\` (маркер `// fennotkvn`): StrategyRepository, StrategyTester (i.ytimg, 404=дост.), StrategyAutoSelector (ключ `active_strategy`), кнопка `strategy_check_button`. Gradle — по слову владельца.
+- ФАКТ 04.12: AVD из агента при работающей LLM запрещён (OOM-зависание; грабль: boot>90с, offline, лог-лок (2 писателя)); владельцу — ручной `start_android_emu.bat` (-memory 2048 -gpu swiftshader_indirect) + `install_apk_to_emu.bat`; тесты gradlew testDebugUnitTest (jdk17); AEHD 2.2.
+- ФАКТ: APK `dist\` 8.18 МБ; тесты 9/9 PASS.
 - Грабли: Gradle 8.4 требует JDK ≤21 (`tools\jdk17`) — на JBR 25 падает Kotlin-DSL; C-обвязка совместима с byedpi **v0.13 (078842)**, не с v0.17.3.
