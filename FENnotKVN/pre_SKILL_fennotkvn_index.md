@@ -80,3 +80,20 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 
 ## 18. Профильный скилл T01 (04.12)
 - Выделен `FENnotKVN\SKILL_fennotkvn_t01.md`: туннель sing-box 1.14, DoH DNS через туннель (`detour`+`ipv4_only`), guard типа outbound, verified-источники, живой стенд `probe_ab_live.py` (rdns vs local DNS) и грабли/ступора ноги 11.
+
+## 19. Направление НЕ конечное — скилл продолжения (04.12)
+- `FENnotKVN\SKILL_fennotkvn_continuation.md`: статус этапов, разбор «почему локальная нога (qwen3.8) буксовала» (DNS-блок T01, парсер outbounds, слабые источники, AVD под LLM, tool-passthrough `llm_router`, преждевременные сборки), рабочий метод и порядок доведения.
+
+## 20. Чистая архитектура T01 (05.12, нога 12)
+- WARP-авторегистрация: `warp_gen.register_warp()` — эндпоинт `/v0a2483/reg` через C03 (SNI `api.cloudflareclient.com` режется DPI, обход через ciadpi SOCKS5); маркер `WARP_REG_20261205`; кнопка «Сгенерировать WARP» в GUI.
+- T01 без ключа: `start()` НЕ сканирует публичные списки — сразу диалог вставки личного `vless://`/`trojan://`/`.conf` (`T01_KEY_IMPORT_20261205`).
+- Единый стандарт анимации: `IDLE` → «Выключено» (кадр 0, статика); `BUSY` → плавный fade in/out (`_build_fade`, `after(90)`); `ACTIVE` → вращение планеты и спутников (`after(110)`) + подпись «РЕЖИМ: <ID>».
+- Android: каркас встроенного sing-box — `app/libs/README_libbox.md` + условная зависимость `libbox.aar` (`LIBBOX_T01_20261205`); кнопка экспорта ссылки (`EXPORT_LINK_20261205`, буфер + Intent); планета-вращение + «РЕЖИМ: …».
+- iOS: каркас `ios\FENnotKVN\` (SwiftUI планета 3 состояния, тумблер `bypass_ru`, `PacketTunnelProvider` + `TunnelManager` под `Libbox.xcframework`, диплинк-экспорт `DEEPLINK_EXPORT_20261205`, копия `probes_top.json`).
+- Тесты Windows: 71/71 PASS. Сборка APK/Portable/iOS и push — НЕ выполнялись (по слову владельца).
+
+## 21. Комфорт (05.12, нога 13)
+- Умное разделение `T01` (`tunnel_only_ip_blocked`, по умолчанию True, хранится в `config.json`): при True через туннель идут только домены класса T01 из `files\probes_top.json` (Instagram/Facebook/Threads/LinkedIn/TikTok/WhatsApp/Zoom/…), остальное напрямую; при False — весь зарубеж через туннель. Реализация: `load_t01_domains()`, `route.final="direct"` + правило T01→warp + outbound `direct`; маркер `TUNNEL_ONLY_IP_BLOCKED_20261205`; чекбокс в GUI.
+- Замер задержки при импорте ключа: `probe_instagram_rtt()` (`T01_KEY_RTT_20261205`) — отклик `https://www.instagram.com/` через временный порт 1082 → «Узел готов • N мс»; кнопка «Проверить ключ T01», авто-замер после импорта.
+- Трей Windows: `pystray` 0.19.5 (установлен в `runtime\`) — меню Открыть/Старт/Стоп/Выход; сворачивание в трей. Автозапуск: `schtasks /Create /TN FENnotKVN_AutoStart /SC ONLOGON /RL HIGHEST /TR start_FENnotKVN.bat`, удаление при снятии галочки.
+- Тесты Windows: **77/77 PASS**. Сборка APK/Portable/iOS и push — НЕ выполнялись (по слову владельца).
