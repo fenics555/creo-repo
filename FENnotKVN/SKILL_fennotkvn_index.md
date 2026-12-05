@@ -97,3 +97,10 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 - Замер задержки при импорте ключа: `probe_instagram_rtt()` (`T01_KEY_RTT_20261205`) — отклик `https://www.instagram.com/` через временный порт 1082 → «Узел готов • N мс»; кнопка «Проверить ключ T01», авто-замер после импорта.
 - Трей Windows: `pystray` 0.19.5 (установлен в `runtime\`) — меню Открыть/Старт/Стоп/Выход; сворачивание в трей. Автозапуск: `schtasks /Create /TN FENnotKVN_AutoStart /SC ONLOGON /RL HIGHEST /TR start_FENnotKVN.bat`, удаление при снятии галочки.
 - Тесты Windows: **77/77 PASS**. Сборка APK/Portable/iOS и push — НЕ выполнялись (по слову владельца).
+
+## 22. Гибридный AUTO + постоянная шпаргалка (05.12, нога 14)
+- Профиль `AUTO` (`engine: hybrid`, `priority: 0`) — дефолт: `active_profile="AUTO"` в `config.json` + `load_config()` `setdefault("active_profile", "AUTO")`. Маркер `HYBRID_AUTO_20261205`.
+- `fennotkvn_win.start_hybrid()`: всегда поднимает W01 (`winws.exe`, прозрачный DPI) и, при валидном `settings\warp_profile.json`, — `sing-box.exe` в `tunnel_only` + PAC (`start_t01_pac_server`) с маршрутизацией в SOCKS5 `127.0.0.1:1080` ТОЛЬКО доменов `load_t01_domains()` (Instagram/FB/Threads/LinkedIn/TikTok/…); YouTube/X/РФ — DIRECT. Без ключа — только W01, без ошибок. `attempt()` тестирует AUTO как W01.
+- СТОП / `STOP_ALL_NET` глушат оба процесса (`winws.exe` + `sing-box.exe`) и восстанавливают реестр прокси.
+- GUI: постоянная карточка-легенда `legend_lbl` (`#0B1933`/`#CBD5E1`) — `AUTO (Гибрид)` / `W01 (Быстрый DPI)` / `T01 (Туннель)`; ниже отдельная строка статуса («Готово» / «YouTube и X активны; для Instagram вставьте ключ T01» / «Гибрид активен: DPI + Туннель T01»). Легенда не перезатирается.
+- Тесты Windows: **81/81 PASS**. Сборка — по слову владельца.

@@ -59,3 +59,4 @@ T01 = туннель `sing-box 1.14` для IP-блокируемых площа
 - **Стандарт анимации** (Windows/Android/iOS): `Выключено` (статика) / `Подключение` (fade + шаги) / `Активно` (вращение + «РЕЖИМ: <ID>»).
 - Android/iOS: каркас встроенного sing-box (`libbox.aar` / `Libbox.xcframework`) + диплинк-экспорт ссылки.
 - Умное разделение (`tunnel_only_ip_blocked`, True по умолчанию): в туннель только домены класса T01 (`load_t01_domains` из `probes_top.json`), остальное напрямую; `route.final="direct"` + outbound `direct`. RTT-замер `probe_instagram_rtt` → «Узел готов • N мс». Трей `pystray` + автозапуск `schtasks`.
+- Гибрид `AUTO` (`start_hybrid`): W01 (DPI) всегда + `sing-box` `tunnel_only` при ключе + PAC по доменам T01 (`start_t01_pac_server`); стоп глушит оба процесса.
