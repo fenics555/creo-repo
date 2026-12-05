@@ -104,3 +104,9 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 - СТОП / `STOP_ALL_NET` глушат оба процесса (`winws.exe` + `sing-box.exe`) и восстанавливают реестр прокси.
 - GUI: постоянная карточка-легенда `legend_lbl` (`#0B1933`/`#CBD5E1`) — `AUTO (Гибрид)` / `W01 (Быстрый DPI)` / `T01 (Туннель)`; ниже отдельная строка статуса («Готово» / «YouTube и X активны; для Instagram вставьте ключ T01» / «Гибрид активен: DPI + Туннель T01»). Легенда не перезатирается.
 - Тесты Windows: **81/81 PASS**. Сборка — по слову владельца.
+
+## 23. Релиз v1.0.0 (05.12.2026)
+- Версия `1.0.0`: `windows\versions.json` (`app_version`), заголовок GUI `FENnotKVN v1.0.0`, `android\app\build.gradle.kts` `versionName="1.0.0"`, `ios\FENnotKVN\Info.plist` `CFBundleShortVersionString`, `README.md`.
+- Архитектура: гибрид `AUTO` (W01 + sing-box `tunnel_only` + PAC по T01), быстрый DPI `W01`, туннель `T01` по ключу; `bypass_ru` + экономия трафика; трей/автозапуск; Android (ciadpi + задел libbox) и iOS (SwiftUI-каркас).
+- **Грабли проекта — `FENnotKVN\SKILL_fennotkvn_grabli.md`.**
+- Релизы `dist\`: `FENnotKVN-debug.apk`, `FENnotKVN_Portable\`, `FENnotKVN_iOS_src.zip`; тесты 81/81 PASS.

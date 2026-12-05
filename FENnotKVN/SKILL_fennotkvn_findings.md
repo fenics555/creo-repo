@@ -56,6 +56,11 @@ executor: Kilo
 ## 8. Профильный скилл T01
 - Туннельная логика, DoH DNS через туннель, guard типа outbound, живой стенд и ступора — `FENnotKVN\SKILL_fennotkvn_t01.md`.
 
+## 10. Релиз v1.0.0 (05.12.2026)
+- Единая версия `1.0.0` (versions.json, GUI-заголовок, Android versionName, iOS Info.plist, README).
+- Сборка 3 релизов `dist\` (Portable, APK, iOS-src.zip); тесты 81/81 PASS; выгрузка `PRIVAT_FENnotKVN.git` (subtree `fennotkvn-export`).
+- Сводка граблей проекта — `FENnotKVN\SKILL_fennotkvn_grabli.md`.
+
 ## 9. Баги и реальность узлов (04.12, нога 11, живой аудит)
 - **GUI-баг (исправлен):** `t01_auto`/`start` брали прокси `127.0.0.1:1080` при ЛЮБОМ запущенном движке; W01 (winws) — прозрачный, SOCKS :1080 нет → скачивание источников падало → «no sources or no network». Фикс: `_fetch_proxy()` — прокси только для `ciadpi`/`sing-box` (`T01_FETCHPROXY_20261204`).
 - **Баг выборки (исправлен):** `fetch_free_tunnel_node` собирал всего `MAX_CANDIDATES=25` сырых узлов из ~3200. Фикс: `COLLECT_CAP=5000` + параллельный TCP-префильтр по ВСЕМ reality/rest (`T01_TCP_PREFILTER_20261204`), затем ≤25 живых.
