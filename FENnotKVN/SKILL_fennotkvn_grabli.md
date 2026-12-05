@@ -47,3 +47,12 @@ executor: Kilo
 - **Запрет промежуточных сборок:** APK/Portable/`subtree split` — один раз в финале по таблице evidence (~20 мин на цикл).
 - **git subtree:** экспорт `git subtree split --prefix=FENnotKVN`, не трогая общий `origin` (`D:\AI\tools`).
 - **Массовая правка:** dry-run + `git diff`.
+
+## 7. Патч v1.0.1 (05.12.2026) — что стоило ходов
+- **Android «NPE» на старте — не про `!!`.** В `MainActivity.kt` нет `!!`, ID биндинга совпадают с `activity_main.xml`; падают НЕ они, а негарантированные вызовы `onCreate`/`onResume`: `MainSettingsFragment.setTheme()` бросает `IllegalStateException` на невалидном `app_theme`, а `Mode.fromString` бросал `IllegalArgumentException` на неизвестном режиме. Лечение: `runCatching` вокруг инициализации темы/стратегий, `updateStatus` через обёртку с `try/catch`+лог, `Mode.fromString(name: String?): else -> VPN` (без throw), `if (::binding.isInitialized)` в `stopPulse`/`stopPlanet`/`renderProbesHint`/`onDestroy`.
+- **`java.util.Base64` = API 26+** (minSdk 21) → `NoClassDefFoundError` на старых устройствах. Только `android.util.Base64`.
+- **`app_name`** в `res\values\strings.xml` был `ByeDPI` (папок `values-*` нет) — бренд `FENnotKVN`.
+- **Windows GUI: дёрганье анимации при СТАРТ.** `start()`→`_start_with_node`/`_start_auto` шли в главном потоке: Popen + прогрев 2.8 с + `netsh fw_add` + PAC замораживали `root.after(...)` → fade и планета рвутся. Лечение: тяжёлое (прогрев, netsh, PAC) — в `Thread(daemon=True)`; переход в ACTIVE — только `self.root.after(0, ...)`; `after` в фоне оборачивать `try/except` (в тестах нет mainloop → `RuntimeError: main thread is not in main loop`).
+- **`netsh show rule` в `update_indicators` каждые 300 мс** — отдельная причина рывков. Статус QUIC-правила вынесен в фоновый поллер `_poll_fw_rule` (кэш `self._fw_rule_on`).
+- **Тесты жёстко завязаны на код:** S0 аварийно выходит, если жив чужой движок (`winws`/`ciadpi`) — перед прогоном гасить живой Portable/движок **по PID**; S7 ищет литерал `else 2.8` — сохранять его (константа `WARMUP_S` — отдельно, для GUI); S2 читает `app.proc` сразу после `app.start()` — Popen оставлять синхронным, в фон уводить только прогрев/netsh/PAC.
+- **Чистый Portable:** пересборка `robocopy windows → dist\FENnotKVN_Portable /MIR /XF pre_* /XD tests backup __pycache__ settings`; проверки `pre_*=0`, `warp_profile.json=0`, `D:\AI\=0` (правка README: путь лога — относительный `data\log\`).

@@ -107,6 +107,7 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 
 ## 23. Релиз v1.0.0 (05.12.2026)
 - Версия `1.0.0`: `windows\versions.json` (`app_version`), заголовок GUI `FENnotKVN v1.0.0`, `android\app\build.gradle.kts` `versionName="1.0.0"`, `ios\FENnotKVN\Info.plist` `CFBundleShortVersionString`, `README.md`.
+- **v1.0.1 (патч, 05.12.2026):** Android `app_name`=FENnotKVN, `versionCode=2`/`versionName="1.0.1"`; GUI-заголовок `v1.0.1`; `versions.json` `app_version=1.0.1`/`update_version=2`; iOS `1.0.1`/bundle `2`; null-safe `MainActivity` (`runCatching`, `android.util.Base64`, `Mode.fromString` без throw); Windows GUI — async-старт (движок синхронно, прогрев 2.8 с + `netsh` + PAC в `Thread`, UI через `root.after(0,...)`), статус `netsh` вынесен в `_poll_fw_rule`. Урок — `SKILL_fennotkvn_grabli.md` §7.
 - Архитектура: гибрид `AUTO` (W01 + sing-box `tunnel_only` + PAC по T01), быстрый DPI `W01`, туннель `T01` по ключу; `bypass_ru` + экономия трафика; трей/автозапуск; Android (ciadpi + задел libbox) и iOS (SwiftUI-каркас).
 - **Грабли проекта — `FENnotKVN\SKILL_fennotkvn_grabli.md`.**
 - Релизы `dist\`: `FENnotKVN-debug.apk`, `FENnotKVN_Portable\`, `FENnotKVN_iOS_src.zip`; тесты 81/81 PASS.

@@ -58,6 +58,7 @@ executor: Kilo
 
 ## 10. Релиз v1.0.0 (05.12.2026)
 - Единая версия `1.0.0` (versions.json, GUI-заголовок, Android versionName, iOS Info.plist, README).
+- **v1.0.1 (патч):** единая `1.0.1` (versions.json/`update_version=2`, GUI-заголовок, Android `versionCode=2`, iOS bundle `2`); Android-бренд `app_name`=FENnotKVN; устранён краш запуска (null-safe `MainActivity`); Windows — плавная анимация СТАРТ (фоновый запуск+прогрев). Детали и грабли — `SKILL_fennotkvn_grabli.md` §7.
 - Сборка 3 релизов `dist\` (Portable, APK, iOS-src.zip); тесты 81/81 PASS; выгрузка `PRIVAT_FENnotKVN.git` (subtree `fennotkvn-export`).
 - Сводка граблей проекта — `FENnotKVN\SKILL_fennotkvn_grabli.md`.
 
