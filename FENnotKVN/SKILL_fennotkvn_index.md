@@ -91,3 +91,9 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 - Android: каркас встроенного sing-box — `app/libs/README_libbox.md` + условная зависимость `libbox.aar` (`LIBBOX_T01_20261205`); кнопка экспорта ссылки (`EXPORT_LINK_20261205`, буфер + Intent); планета-вращение + «РЕЖИМ: …».
 - iOS: каркас `ios\FENnotKVN\` (SwiftUI планета 3 состояния, тумблер `bypass_ru`, `PacketTunnelProvider` + `TunnelManager` под `Libbox.xcframework`, диплинк-экспорт `DEEPLINK_EXPORT_20261205`, копия `probes_top.json`).
 - Тесты Windows: 71/71 PASS. Сборка APK/Portable/iOS и push — НЕ выполнялись (по слову владельца).
+
+## 21. Комфорт (05.12, нога 13)
+- Умное разделение `T01` (`tunnel_only_ip_blocked`, по умолчанию True, хранится в `config.json`): при True через туннель идут только домены класса T01 из `files\probes_top.json` (Instagram/Facebook/Threads/LinkedIn/TikTok/WhatsApp/Zoom/…), остальное напрямую; при False — весь зарубеж через туннель. Реализация: `load_t01_domains()`, `route.final="direct"` + правило T01→warp + outbound `direct`; маркер `TUNNEL_ONLY_IP_BLOCKED_20261205`; чекбокс в GUI.
+- Замер задержки при импорте ключа: `probe_instagram_rtt()` (`T01_KEY_RTT_20261205`) — отклик `https://www.instagram.com/` через временный порт 1082 → «Узел готов • N мс»; кнопка «Проверить ключ T01», авто-замер после импорта.
+- Трей Windows: `pystray` 0.19.5 (установлен в `runtime\`) — меню Открыть/Старт/Стоп/Выход; сворачивание в трей. Автозапуск: `schtasks /Create /TN FENnotKVN_AutoStart /SC ONLOGON /RL HIGHEST /TR start_FENnotKVN.bat`, удаление при снятии галочки.
+- Тесты Windows: **77/77 PASS**. Сборка APK/Portable/iOS и push — НЕ выполнялись (по слову владельца).

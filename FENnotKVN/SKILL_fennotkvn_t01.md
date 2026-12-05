@@ -58,3 +58,4 @@ T01 = туннель `sing-box 1.14` для IP-блокируемых площа
 - **Импорт ключа мгновенный** (`T01_KEY_IMPORT_20261205`): `start()` T01 без ключа открывает диалог `vless://`/`trojan://`/`.conf`; медленное сканирование списков не запускается.
 - **Стандарт анимации** (Windows/Android/iOS): `Выключено` (статика) / `Подключение` (fade + шаги) / `Активно` (вращение + «РЕЖИМ: <ID>»).
 - Android/iOS: каркас встроенного sing-box (`libbox.aar` / `Libbox.xcframework`) + диплинк-экспорт ссылки.
+- Умное разделение (`tunnel_only_ip_blocked`, True по умолчанию): в туннель только домены класса T01 (`load_t01_domains` из `probes_top.json`), остальное напрямую; `route.final="direct"` + outbound `direct`. RTT-замер `probe_instagram_rtt` → «Узел готов • N мс». Трей `pystray` + автозапуск `schtasks`.
