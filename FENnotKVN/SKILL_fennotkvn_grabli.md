@@ -70,6 +70,6 @@ executor: Kilo
 Задача: второй туннель, чтобы **не портить рабочий T01** (для сервисов, видящих страну узла — Gemini/OpenRouter).
 - **`strategies.json`:** профиль `{"id":"T02","engine":"sing-box","args":["run","-c","settings/t02_config.json"],...}`.
 - **`fennotkvn_win.py launch()`:** для sing-box нельзя всегда звать `ensure_warp()` — у T02 свой конфиг. Разбор `-c <path>` из args: если `warp_config.json` → `ensure_warp()`, иначе проверять существование файла.
-- **GUI:** `_node_ready(p)` разводит готовность (T02 → `settings/t02_config.json`; иначе `wg.has_real_node()`); кнопка «Ключ / Ссылка T02» + `t02_save/t02_import` (конфиг `build_singbox(profile, bypass, tunnel_only=False)` → **полный туннель**); при старте T02 — системный прокси `127.0.0.1:1080` (весь трафик через узел), а не PAC как у T01.
+- **GUI:** `_node_ready(p)` разводит готовность (T02 → `settings/t02_config.json`; иначе `wg.has_real_node()`); кнопка «Ключ / Ссылка T02» + `t02_save/t02_import` (конфиг `build_singbox(profile, bypass, tunnel_only=False)` → **полный туннель**); кнопка «Автоподбор узла T02» (`t02_auto` → `wg.fetch_free_tunnel_node`, как у T01); при старте T02 — системный прокси `127.0.0.1:1080` (весь трафик через узел), а не PAC как у T01.
 - **Грабля:** ряд кнопок GUI переполняется — новую кнопку класть **отдельной строкой** (`tk.Frame(root)`), иначе уезжает за край.
 - Оговорка: туннель меняет только **IP**; регион аккаунта сервиса и блокировка датацентр-IP остаются на стороне сервиса.
