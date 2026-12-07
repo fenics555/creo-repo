@@ -12,9 +12,9 @@ date: 23.09.2026
 ## 1. ОДНОЙ СХЕМОЙ
 ```
 agent.py  (тонкий вход: pid, 3 потока — HTTP 8765, ночь, сторож)
-   ├─ http_handlers.py  (тело HTTP: маршруты, витрина ui/, токены, щит согласования)
+   ├─ http_handlers.py  (тонкий фасад) → web\registry.py (реестр-контракт: путь → уровень+владелец, gate ДО обработчика)
    │      └─ loop.py    (голова: системный промпт, ходовый цикл, протокол [TOOL]/[ANSWER])
-   │             ├─ tools_registry.py  ← автоподключение всех *_tools.py (42 блока, 147 инструментов)
+   │             ├─ tools_registry.py  ← автоподключение всех *_tools.py (49 блоков по счётчику; число инструментов — требует пересчёта)
    │             ├─ core.post → Ollama 11434 (/api/chat)
    │             ├─ users.py (профили, роли, токены)  ·  vision_tools.py (картинки)
    │             └─ инструменты: creo_tools/creo_ops_tools (CREOSON 8080), pdf_tools, rename/copy,…
@@ -48,16 +48,16 @@ agent.py  (тонкий вход: pid, 3 потока — HTTP 8765, ночь, �
 | `backup.py` | двухуровневые бэкапы SQLite: каждые 6 ч в `data\backups\`, ротация по `retention` |
 | `panel.py`, `ui\` | витрина: `index.html`, `app.js` (31 КБ), `index_rename.html`, `graph.html`, `map.html` |
 | `vision_tools.py`, `vision_audit.py` | вложения-картинки и зрительный аудит |
-| `ctl.py` | идемпотентный подъём стека (`up/down/restart/status/--watch`), дедупликация агентов по pid-файлу |
+| `ctl.py` | идемпотентный подъём стека (`up/down/restart/status/--watch`), дедупликация агентов по pid-файлу; UP-011: `up/down/status` — сервисный слой портов/pid, `restart` = down+up (`ctl.py:413`); data-команды `diag`/`checks`/`reports`/`selfcheck` — только через реестр-контракт (`cli_call`, УР-012 `body is not None`) |
 | `excel\excel_export.py`, `excel_import.py` | выгрузка/загрузка Excel (BOM и данные) |
 | `qa\qa_run.py`, `mission_test.py`, `run_behavior.py` | приёмка и миссионные тесты; `qa_results.json` |
 | `dev\` | `doctor.py` (диагностика), `skills_check.py` (проверка скиллов, зовётся ночью), `ui_check.py`, `ui_probe.py`, `perf_probe.py`, `netdiag.ps1`, `make_spec_one.py` |
 | `log_clean.py`, `house_state.py`, `clean_skill.py`, `index_repo.py` | уборка логов по retention, состояние дома на старте, чистка скиллов, индексация репо |
 | `data\*` | `agent.sqlite`, `harvest.db`, `config.json`, `users.json`, `secrets.json` (НЕ читать/не выводить), `chains.jsonl`, `harvest_settings.json`, `last_harvest.json`, `pdf_refresh_settings.json`, `skills_check_baseline.txt` |
 
-## 3. ИНСТРУМЕНТЫ: 44 БЛОКА / 145 ИНСТРУМЕНТОВ (живой реестр)
-Разбор исходников даёт 42 файла-блока и 147 имён (`*_tools.py`), живой реестр на 23.09.2026 — **44 блока
-и 145 инструментов** (часть инструментов добавляется условиями, плюс модуль `vision_audit`).
+## 3. ИНСТРУМЕНТЫ: 49 БЛОКОВ (живой реестр; число инструментов — требует пересчёта)
+Разбор исходников даёт 48 файла-блока в корне + `dev\audit_tools.py` = **49 блоков** (`*_tools.py`, замер
+07.12.2026); число инструментов — требует пересчёта (часть инструментов добавляется условиями, плюс модуль `vision_audit`).
 Новые блоки этой ноги: **`creo_pdf_tools`** (2 инструмента — `creo_pdf_scan`, `creo_pdf_export`).
 | Блок | Инстр. | Блок | Инстр. |
 |---|---|---|---|
@@ -135,21 +135,16 @@ agent.py  (тонкий вход: pid, 3 потока — HTTP 8765, ночь, �
 - **Бэкапы:** `backup.py` каждые 6 ч (SQLite `.backup()`), ротация по `retention`.
 
 ## 7. HTTP-МАРШРУТЫ (`http_handlers.py`)
-**GET:** `/status` (host, model, blocks, tools, mode, up_ollama/up_creoson/up_agent — **без токена**) ·
-`/health` (по токену) · `/children`, `/graph`, `/graph/data`, `/map`, `/map/data` · `/panel` (витрина-панель) ·
-`/log`, `/settings`, `/livetoks`, `/livethink`, `/livesteps` (живой ход) · `/fleet/info` ·
-`/pdfpages`, `/pdfstatus`, `/pdfregistry`, `/pdfthumb`, `/pdfimg` (мир PDF) · `/ui/app.js` · всё прочее → `ui/`.
-**POST (нужен вход):** `/login`, `/register` · **`/ask`**, **`/ask_stream`** (SSE токенов) · **`/approve`** (щит) ·
-`/wiz_preview`, `/wiz_rename_preview`, `/wiz_pdf_preview`, `/wiz_pdf_execute`, `/wiz_pdfrefresh_preview`,
-`/wiz_pdfrefresh_execute`, `/wiz_purge_preview`, `/wiz_purge_execute` (мастера с превью) ·
-`/setmodel`, `/setauto`, `/setcfg`, `/setname`, `/setpw`, `/profile`, `/feedback` ·
-`/scan`, `/rescan`, `/snap` · `/chat/send`, `/chat/poll` (внутренний чат) · `/admin/users` (list/role/add/delete/resetpw).
+**Реестр-контракт** (`web\registry.py`): **35 GET / 43 POST**; уровни GET public 20/token 9/admin 6/role 0, POST public 1/token 19/admin 14/role 9; `gate()` исполняется **до** обработчика (GATE_BEFORE_HANDLER); `/health` (по токену) имеет алиас реестра `/api/health` → единый обработчик `web\health.py`; вне реестра → 404 «нет в реестре» (catch-all снят, plm:228); статика `/ui/*` — serve-слой вне API (`web\serve_static.py`, `index.html`).
+**GET:** `/status` (host, model, blocks, tools, mode, up_ollama/up_creoson/up_agent — **без токена**) · `/contract`, `/checks`, `/checks/reports` · `/panel`, `/graph`, `/map`, `/log`, `/settings`, `/fleet/info` · мир PDF (`/pdfpages`, `/pdfstatus`, `/pdfregistry`, `/pdfimg`; `/pdfthumb` — нет в реестре) · полная таблица `ROUTES_GET`.
+**POST:** `ROUTES_POST` (`registry.py`): вход (`/login`) + data-команды (`/ask`, `/approve`, мастера, настройки/profile, чат, admin) — полная таблица; УР-012: при POST проверять `body is not None`.
 
 ## 8. ТОЧКИ РАСШИРЕНИЯ (как принято в доме)
 | Что добавить | Как |
 |---|---|
 | **Инструмент** | в любом `*_tools.py` добавить в список `TOOLS` запись `{"name","desc","params","approval","fn"}` — реестр подхватит сам |
 | **Новый блок** | создать файл `<тема>_tools.py` с `TOOLS = [...]` (автоподключение в `tools_registry.load_all`) |
+| **HTTP-маршрут** | запись в `ROUTES_GET`/`ROUTES_POST` (`web\registry.py`: уровень, владелец); `gate()` исполняется до обработчика (GATE_BEFORE_HANDLER); статика — serve-слой вне API |
 | **Настройка** | строка в `settings.REGISTRY` (пространство, ключ, тип, дефолт, описание, показывать-в-UI) → появится в `/settings` и витрине |
 | **Ночная задача** | ветка в `agent_sched._scheduler` + имя в `night_tasks` |
 | **Страница витрины** | файл в `ui\`; после правок прогнать `dev\ui_check.py` и `dev\ui_probe.py` |

@@ -26,7 +26,7 @@ executor: Cline
 > - `D:\AI\tools\agent\purge_versions\purge_versions_api.py` + `purge_versions_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/preview/execute/log_list/log_tail; очистка версий: `preview` read, `execute` write+apply+перенос в backup_dir) — десятый носитель, класс Р.
 > - `D:\AI\tools\agent\navigator\navigator_api.py` + `navigator_api_adapter.py` (v1, **9 команд**: status/settings_get/settings_set/find/find_words/bom/path/log_list/log_tail; навигация по базам: поиск/деталировка/пути, всё read-only) — одиннадцатый носитель, класс Р.
 > - `D:\AI\tools\agent\rules\rules_api.py` + `rules_api_adapter.py` (v1, **9 команд**: status/settings_get/settings_set/rules_get/rules_stats/rules_text/rules_check/log_list/log_tail; правила дома read-only) — двенадцатый носитель, класс Р. **Особенность:** движок ВНЕ папки (`..\rules_engine.py`), адаптер грузит из родительской папки; у rules нет settings-файла.
-> - `D:\AI\tools\agent\checks\checks_api.py` + `checks_api_adapter.py` (v1, **5 команд**: status/registry/run/log_list/log_tail; ЕДИНЫЙ ПРОГОН проверок дома, read-only) — тринадцатый носитель, класс Р. **Особенность:** движок В КОРНЕ агента (`..\checks.py`); нет settings.
+> - `D:\AI\tools\agent\checks\checks_api.py` + `checks_api_adapter.py` (v1, **5 команд**: status/registry/run/log_list/log_tail; ЕДИНЫЙ ПРОГОН проверок дома, read-only) — тринадцатый носитель, класс Р. **Особенность:** движок В КОРНЕ агента (`..\checks.py`); нет settings. **Pass-through (UP-014):** адаптер делегирует движку `{'ok': True, **res}` (`checks_api_adapter.py:79`); критерий UP-018 — ключевой набор 9/9 + равенство стабильных значений, volatile `secs` исключён. Единый источник отчётного каталога — движок `checks.py:35` `REPORT_DIR`; обёртка `checks_tools.py` удалена; ответы — прямые `auth.json_response` (`auth.json(` = 0).
 > - `D:\AI\tools\agent\excel\excel_api.py` + `excel_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/read/build/log_list/log_tail; XLSX: `read` read, `build` write+apply) — четырнадцатый носитель, класс Р.
 > - `D:\AI\tools\agent\db_profile\db_profile_api.py` + `db_profile_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/profile/run/log_list/log_tail; профиль баз read-only) — пятнадцатый носитель, **класс B (нет окна → батник-сервер `db_profile_api.bat`)**.
 > - `D:\AI\tools\agent\services_live\services_live_api.py` + `services_live_api_adapter.py` (v1, **6 команд**: status/settings_get/settings_set/check/log_list/log_tail; проверка портов read-only) — шестнадцатый носитель, **класс B (батник `services_live_api.bat`)**.
@@ -168,7 +168,7 @@ executor: Cline
 `Prog\SKILL_python_fileexchange.md`.** Здесь — только **частный контракт** API-слоя дома:
 
 - **Маска:** каркас берёт **строго `*.json`** (`f.endswith('.json')`) — временные файлы вне выборки.
-- **Имена команд:** клиент `api_tools` — `agent%06d.json` (уникальные внутри процесса).
+- **Имена команд:** имя файла возвращает `send()` — у `api_tools` `agent%06d.json` (уникальные внутри процесса), у checks монотонный `c%06d.json` (`checks_api.py:255`). **Контракт потребителя:** клиент обязан вызвать `api.start()` перед `send(cmd, **params)` (`checks_api.py:94`); `send` возвращает имя файла, `receive(name)` ждёт ответ (`checks_api.py:251/262`).
 - **Порядок:** `poll_once` → `exec` → `_answer` → `_unlink` (удаление **после** обработки).
 - **Чистка:** `in` — файл удаляется после обработки + `_purge_stale_in(600)`; `out` — ротор `keep_out=200` (см. «ЗАКОН ПИСАРЯ»).
 - **TODO (решение владельца, 30.11.2026):** атомарная запись `tmp`+`os.replace` с повтором — **в обе стороны**;
@@ -241,7 +241,7 @@ executor: Cline
   - `D:\AI\PROBA\agent_api_probe\_probe_pv_live.py` — purge_versions (7 команд, класс Р, **с `clean_api()`**, фикстура: model.prt.1/2/3; проверка preview read + execute apply+бэкап) → `PROBE_PV_LIVE OK (12/12)`.
   - `D:\AI\PROBA\agent_api_probe\_probe_nv_live.py` — navigator (9 команд, класс Р, **с `clean_api()`**, поиск на реальных базах дома) → `PROBE_NV_LIVE OK (13/13)`.
   - `D:\AI\PROBA\agent_api_probe\_probe_rl_live.py` — rules (9 команд, класс Р, **с `clean_api()`**, читает реальный rules.json) → `PROBE_RL_LIVE OK (11/11)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_chk_live.py` — checks (5 команд, класс Р, **с `clean_api()`**, прогон `scope=house` → 10 проверок) → `PROBE_CHK_LIVE OK (8/8)`.
+  - `D:\AI\PROBA\agent_api_probe\_probe_chk_live.py` — checks (5 команд, класс Р, **с `clean_api()`**, прогон `scope=house` — число проверок не фиксировать, требовать свежей пробы по UP-018) → `PROBE_CHK_LIVE OK`.
   - `_probe_ex_live.py` — excel (7, класс Р, цикл build→read XLSX) → 9/9.
   - `_probe_dbp_live.py` — db_profile (7, класс B, профиль реальных баз) → 9/9.
   - `_probe_svc_live.py` — services_live (6, класс B, проверка портов) → 8/8.
