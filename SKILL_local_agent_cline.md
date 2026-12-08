@@ -137,6 +137,8 @@ $d = Get-Content "$($s.FullName)\$($s.Name).messages.json" -Raw | ConvertFrom-Js
 ```
 
 **Формула:** заполнение = `inputTokens` последнего ответа; `% = inputTokens / contextWindow`; стоп-порог = MAX × 0.70.
+
+**Kilo Code (одна строка):** `kilo.db` (mode=ro, корневая сессия `parent_id IS NULL`, последний `step-finish`): `% = (tokens.input + tokens.cache.read) / limit.context`; пороги 70% — downshift, >80% — стоп; знаменатель — `limit` из `kilo.jsonc` (для страта прописан 262144; fallback 200k).
 **🔴 Знаменатель ≠ база:** для `provider=ollama` окно = **контекст модели** (`/api/ps` → `context_length`, напр. `262144`); для облачных — `contextWindow`; `DEFAULT_MAX_CTX = 131072` — только крайний fallback, НЕ подставлять вместо реального окна.
 
 **Правила:**
