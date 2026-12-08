@@ -83,19 +83,21 @@ executor: Cline
 |---|---|---|
 | **A. Жизнь** | состояние, версия | `ping`, `schema`, `status` |
 | **B. Настройки** | чтение/запись реестра настроек | `settings_get/spec` (read), `settings_set/reset` (write, бэкап `.pre_`) |
-| **C. База** | статистика, SELECT, обслуживание | `db_info/stats/tables/query/doctor` (read), `db_backup/repair` (write) |
+| **C. База** | статистика, SELECT, обслуживание | по эталону `frame_reference.json`: `db_info/stats/view/query` (read), `db_export/backup/doctor` (write) — 27/27, нога 16 |
 | **D. Логи/окно** | журналы, снимок состояния | `log_list/log_tail`, `window_state` |
 | **E. Операции** | запуск движка | `op_where/tree/changes/check` (read), `scan_start` (write, фоном) |
 
 ### Ручки реестра run/apply (UP-017.3, нога 12, код `web\registry.py:140–141,323–352`)
 
 - POST `/api/subprograms/<id>/run|apply` — уровень admin, gate до обработчика; обработчик пишет JSON-команду в `api\in` программы (маска `*.json`), сам движки не исполняет; обязательный `apply: true` (`:338–339`); без каркаса — честный 400 «каркас api\ не объявлен» (`:342`); UR-012 `body is not None` — до обработчика (`:325–326`).
+- Реестровая ручка `GET /api/subprograms/<id>/db` (`registry.py:308–317`): корень папки программы **и** подпапка `db\`, расширения `.sqlite`/`.db` (UP-017.16, применено ногой 16); честный 404 при отсутствии БД.
 
 ## БЕЗОПАСНОСТЬ (обязательные правила)
 
 - **read** — свободно; **write** (`read=False`) — **только** с флагом `"apply": true` в JSON-команде.
 - Настройки — **только** через реестр программы (напр. `plm_settings.SETTINGS_SPEC`), с **бэкапом** перед записью.
 - База — **только** через модуль-владелец схемы (напр. `plm_database`); `db_query` — **только SELECT**.
+- **Группы B/C по общим базам дома** — строгий ro (`uri=True` + `?mode=ro`); путь — только из settings, ключ `dbs` (именованные роли, UP-017.17); общие файлы — системный exception (план §1 п.4, зафиксирован ногой 16). skills_index — модель через штатный шлюз 11510 (ключ `gateway`, UP-017.15, хардкод 11434 снят).
 - **`Z:` (шара) и UNC — только чтение.** Запись в сетевой путь запрещена (проверка `_is_writable`).
 - Файлы Creo (`*.prt/.asm/.drw`) читает **только** штатный сканер (напр. `plm_scanner.py`), API их не парсит.
 - API обёрнут в `try/except` — сбой API **не должен ронять окно** программы.
