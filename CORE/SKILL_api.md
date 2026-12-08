@@ -34,6 +34,7 @@ executor: Cline
 > - `D:\AI\tools\agent\plan_run\plan_run_api.py` + `plan_run_api_adapter.py` (v1, **6 команд**: status/validate/from_bp/run/log_list/log_tail; `validate`/`from_bp` read, `run` write+Creo) — восемнадцатый носитель, класс Ж.
 > - `D:\AI\tools\agent\postregen_clean\postregen_clean_api.py` + `postregen_clean_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/plan/apply/log_list/log_tail; `plan`/`apply` требуют Creoson при моделях) — девятнадцатый носитель, класс Ж.
 > Эталон-первоисточник: `D:\AI\AGENT_SETTINGS\checks\stand_gui_v2.py` (методы `_api_*`, строки ~2546–2760).
+> Эталонный каркас темы UP-017 (факт 27/27): `D:\AI\tools\agent\frame_reference.json` (v1, 07.12.2026).
 > Дорожная карта и эстафета темы: `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_API.md`, `ESTAFETA_AGENT_API.md`.
 
 ## СУТЬ (одной фразой)
@@ -86,6 +87,10 @@ executor: Cline
 | **D. Логи/окно** | журналы, снимок состояния | `log_list/log_tail`, `window_state` |
 | **E. Операции** | запуск движка | `op_where/tree/changes/check` (read), `scan_start` (write, фоном) |
 
+### Ручки реестра run/apply (UP-017.3, нога 12, код `web\registry.py:140–141,323–352`)
+
+- POST `/api/subprograms/<id>/run|apply` — уровень admin, gate до обработчика; обработчик пишет JSON-команду в `api\in` программы (маска `*.json`), сам движки не исполняет; обязательный `apply: true` (`:338–339`); без каркаса — честный 400 «каркас api\ не объявлен» (`:342`); UR-012 `body is not None` — до обработчика (`:325–326`).
+
 ## БЕЗОПАСНОСТЬ (обязательные правила)
 
 - **read** — свободно; **write** (`read=False`) — **только** с флагом `"apply": true` в JSON-команде.
@@ -94,6 +99,7 @@ executor: Cline
 - **`Z:` (шара) и UNC — только чтение.** Запись в сетевой путь запрещена (проверка `_is_writable`).
 - Файлы Creo (`*.prt/.asm/.drw`) читает **только** штатный сканер (напр. `plm_scanner.py`), API их не парсит.
 - API обёрнут в `try/except` — сбой API **не должен ронять окно** программы.
+- Статусы отказов — честные (не 200): `gate()` до обработчика — 401 (`registry.py:148,153`), 403 не-admin (`:156`), 404 «нет в реестре», 400 UR-012; UI-слой статусы не переписывает (`app.js:50`).
 
 ## ПЕРЕНОСИМОСТЬ (миграция на другой ПК)
 
@@ -300,10 +306,15 @@ README подпрограммы вставляется блок из **двух 
 **Правило:** блок обязателен в README **каждой** программы класса Р; в старых README — дописать при
 первом касании. Проверка «у кого есть API» — быстрый обход папок агента (искать `*_api.py`).
 
+## CLI-МОСТ ПОДПРОГРАММ (UP-017.3, нога 12)
+
+Data-команды CLI — только через реестр-контракт `cli_call` (`ctl.py:264`), диспетчер `sub` (`ctl.py:345–381`); прямые вызовы `*_tools.py` запрещены; `up/down/status` — сервисный слой портов/pid (UP-011). Ручки: ping/status/settings_get/settings_set/settings_export/db_view/db_export/log_tail/run/apply по `frame_reference.json`.
+
 ## РОДСТВЕННЫЕ СКИЛЛЫ
 
 - **`SKILL_edit_gotchas.md`** — правка файлов дома (якоря, лимиты 5 КБ, кодировки). НЕ про архитектуру API.
 - **`AUDIT\SKILL_audit_program.md`** — аудит программ дома (одна база, одни настройки). API — механизм, аудит — проверка.
 - **`PROGRAM_REGISTRY.md`** (`tools\agent\dev\`) — паспорт класса Р (своя папка, логи, переносимость).
 - **`ОКНА\SKILL_WINDOWS_GUI.md`** — каркас tkinter, вкладки, `root.after` (для вкладки «API»).
+- **`Python\SKILL_python_hidden_run.md`** — стандарт тихого запуска; проверка `checks.py:105–110` (прогон по 27 папкам, нарушения — `log\reports\REPORT_checks_run_*.md`).
 
