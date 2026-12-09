@@ -1,1 +1,0 @@
-Закон живёт в D:\AI\repo\crash\SKILL_crash_plan-loop-replan-no-exec.md; этот файл — указатель, дублирование закона запрещено

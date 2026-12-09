@@ -9,7 +9,7 @@ executor: Kilo
 ---
 # FENnotKVN — находки (разведка + живой опыт + аудит)
 
-> Закон `.clinerules`; карта `FENnotKVN\SKILL_fennotkvn_index.md`; разведка `SKILL_recon.md`. Дата: 04.12.2026.
+> Закон `.clinerules`; карта `FENnotKVN\SKILL_fennotkvn_index.md`; разведка `CORE\SKILL_core_recon.md`. Дата: 04.12.2026.
 
 ## 1. Свободные источники узлов (ФАКТ, GitHub API 04.12)
 - `0xRadikal/Free-v2ray-Configs` — `verified/configs.txt`, `top100.txt`, `protocols/{vless,trojan,shadowsocks,hysteria2}.txt`.

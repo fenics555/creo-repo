@@ -12,7 +12,7 @@ executor: Cline
 
 Цель: baseline + CR · паспорт пункта · маршрутизатор ошибок · антипетля · развилки · ревью · evidence · UPGRADE · чистое vs костыль.
 Когда читать: после утверждения плана; при сбое; ревью; релизе; передаче ноги; при виде более чистого решения, чем в плане.
-Предусловия: `SKILL_ide_handover.md` · `SKILL_anti_hallucination.md` · `SKILL_edit_gotchas.md` · `.clinerules` §4.7 · §5.1 · §4.10 · §3.2 · §1.7.
+Предусловия: `SKILL_ide_handover.md` · `CORE\SKILL_core_anti_hallucination.md` · `CORE\SKILL_core_edit_gotchas.md` · `.clinerules` §4.7 · §5.1 · §4.10 · §3.2 · §1.7.
 
 ## 1. ДОМЕН
 
@@ -149,7 +149,7 @@ Baseline без CR · CR без утверждения · любой сбой в
 
 ## 3. ИНСТРУМЕНТЫ
 
-Чтение плана/эстафеты (разведка) · паспорт пункта · `editor` по `SKILL_edit_gotchas.md` · `Select-String` для маркеров · git по `SKILL_parallel_legs.md` · счётчики с диска.
+Чтение плана/эстафеты (разведка) · паспорт пункта · `editor` по `CORE\SKILL_core_edit_gotchas.md` · `Select-String` для маркеров · git по `CORE\SKILL_core_parallel_legs.md` · счётчики с диска.
 Запрет: считать «глазами» · утверждать без цитаты · имитировать проверку.
 
 ## 4. КРАХ-ПРОТОКОЛ
@@ -192,10 +192,10 @@ Baseline без CR · CR без утверждения · любой сбой в
 |---|---|
 | `SKILL_ide_handover.md` | адреса `PLAN_*`/`ESTAFETA_*`, 11 разделов эстафеты |
 | `SKILL_ide_handover.md` §3 п.3, п.6 | место пометки «Старый механизм — требует правки» |
-| `SKILL_anti_hallucination.md` | утверждение без источника → ФАКТ/ПРЕДПОЛОЖЕНИЕ/НЕТ ДАННЫХ |
-| `SKILL_edit_gotchas.md` | правка файлов; правка временного механизма в рабочем коде |
+| `CORE\SKILL_core_anti_hallucination.md` | утверждение без источника → ФАКТ/ПРЕДПОЛОЖЕНИЕ/НЕТ ДАННЫХ |
+| `CORE\SKILL_core_edit_gotchas.md` | правка файлов; правка временного механизма в рабочем коде |
 | `SKILL_ide_noga_health.md` | деградация ноги → эстафета |
-| `SKILL_parallel_legs.md` | фиксация в общем репозитории |
+| `CORE\SKILL_core_parallel_legs.md` | фиксация в общем репозитории |
 | `crash\SKILL_crash_constitution.md` | инфраструктурный крах |
 | `agents\SKILL_authoring_standard.md` | UPGRADE касается нового скилла |
 | `CORE\CULTURE_files.md` §3 | UPGRADE требует нового адреса (только по слову владельца) |

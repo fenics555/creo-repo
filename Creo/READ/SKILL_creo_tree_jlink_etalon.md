@@ -2192,7 +2192,7 @@ MASS [кг] = VOLUME [мм³] × 1e-6        (плотность материа�
 D:\AI\repo\Creo\STANDARDS\CARDS\MATERIALS_INDEX.md        <- КАРТОЧКИ материалов (+ PTC_MASS_DENSITY)
 D:\AI\repo\Creo\STANDARDS\SKILL_creo_material_parameters.md    <- словарь параметров материалов
 D:\AI\repo\Creo\READ\SKILL_creo_read_mass_double.md       <- 🔴 ЗДЕСЬ РЕШЕНА МАССА (приёмка 6/6!)
-D:\AI\repo\Инженерные\SKILL_materials_reference.md
+D:\AI\repo\Инженерные\SKILL_engineering_materials_reference.md
 ```
 
 #### ❌ МОЯ ОШИБКА ЭТОГО ДНЯ (найдена сверкой со скиллом)

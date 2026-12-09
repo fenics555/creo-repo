@@ -1,4 +1,4 @@
-> **ВАЖНО ПЕРЕД КОДОМ:** При написании или правке парсеров > 5 КБ сначала прочитай D:\AI\repo\CORE\SKILL_edit_gotchas.md (9  сборка через части и copy /b, запрет old_text > 6 КБ).
+> **ВАЖНО ПЕРЕД КОДОМ:** При написании или правке парсеров > 5 КБ сначала прочитай D:\AI\repo\CORE\SKILL_core_edit_gotchas.md (9  сборка через части и copy /b, запрет old_text > 6 КБ).
 
 ---
 name: creo-index
@@ -97,7 +97,7 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davyd
 
 | Тема | Где | Суть |
 |---|---|---|
-| **Грабли (General)** | `SKILL_grabli_general.md` | общие инженерные грабли агента |
+| **Грабли (General)** | `CORE\SKILL_core_grabli_general.md` | общие инженерные грабли агента |
 | **Грабли PLM** | `Creo\PLM\SKILL_creo_plm_grabli.md` | грабли и догмы PLM Reader |
 | **Грабли Creo** | `Creo\SKILL_creo_grabli.md` | грабли и открытия формата Creo |
 | **🔴 КАРТ `#UGC_TOC` — ОТ 2 ДО 3 у каждого файла** | `SKILL_GRABLI.md` **§152** | парсить РАЗДЕЛЬНО; адрес `< размера файла`; **ДЕДУП по (имя, offset)** — иначе `SldRegenRevInfo` считается дважды |
@@ -145,7 +145,7 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davyd
 | **Карточка материала В ДЕТАЛИ** | `READ\SKILL_creo_tree_jlink_etalon.md` | 30+ полей: `PTC_MASS_DENSITY`, `_YOUNG_MODULUS`, `_POISSON_RATIO`, `_HARDNESS`, `_CONDITION=STEEL`, `_MATERIAL_SOURCE`, `_MATERIAL_ID`, `PTC_UNITS_*` |
 | **Наследование материала** | там же | каналы `PTC_MASTER_MATERIAL` / `_REPORTED_` / `_ASSIGNED_` ⇒ у потомка (`ctkd.prt`) карточки НЕТ — брать у родителя |
 | **Имя материала** | там же | `\xe3\x33 <строка>` → `V-CH_50` (русский алиас `ВЧ-СБ-50` — отображение Creo) |
-| **Грабли (General)** | `SKILL_grabli_general.md` | общие инженерные грабли агента |
+| **Грабли (General)** | `CORE\SKILL_core_grabli_general.md` | общие инженерные грабли агента |
 | **Грабли PLM** | `Creo\PLM\SKILL_creo_plm_grabli.md` | грабли и догмы PLM Reader |
 | **Грабли Creo** | `Creo\SKILL_creo_grabli.md` | грабли и открытия формата Creo |
 | **ПОКРЫТИЕ ПАРСЕРА** | `READ\SKILL_creo_tree_jlink_etalon.md` | папка Электон: **324 файла → читаются 302 (93 %)**; **21 «нулевых» — ВСЕ с суффиксом `_z`/`-z`** = заготовки без дерева (парсер прав) |
@@ -153,14 +153,14 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davyd
 | **`names_table` — ПОЛЕ ВНУТРИ `MdlStatus`** | там же | в TOC секции `names_table` **НЕТ**; есть `MdlStatus` ⇒ это поле схемы. **Мой парсер и `feat_records.py` читали одни байты** |
 | **`feat_records.py` — под ДРУГУЮ версию Creo** | `TOOLS\ftype_probe\feat_records.py` | требует `featssrf`/`cutextrude` — в файлах Электона **0 вхождений** ⇒ **0 записей**. Адаптировать под маркер `\xf6` |
 | **АРТЕФАКТ `\xe3` → ведущая `3`** | `READ\SKILL_creo_tree_jlink_etalon.md` | `'3M16x1.5'`=`M16x1.5` · `'3PRO_MP_CSYS'`=`PRO_MP_CSYS` · `'3GEOMETRY'`=`GEOMETRY` — потерянные имена `.prt` |
-| **Грабли (General)** | `SKILL_grabli_general.md` | общие инженерные грабли агента |
+| **Грабли (General)** | `CORE\SKILL_core_grabli_general.md` | общие инженерные грабли агента |
 | **Грабли PLM** | `Creo\PLM\SKILL_creo_plm_grabli.md` | грабли и догмы PLM Reader |
 | **Грабли Creo** | `Creo\SKILL_creo_grabli.md` | грабли и открытия формата Creo |
 | `DAVYDOVKA\` | `SKILL_creo_davydovka_creoson_map.md` (карта Давыдовка ↔ CREOSON) |
 | `INFRA\` | `SKILL_creo_creostart_fleet.md` (флот, старт машин), `SKILL_creo_object_creoson_tests-01_asm.md` (объектные пробы) |
 | корень | этот индекс + `cards\` (карты моделей, сырые близнецы) + `SKILL_creo_file_reading.md` (чтение файлов «в лоб»: история, упакованные числа, оглавление, параметры и отношения; §8.70–8.81 от 28–29.09.2026; инструмент `plm_reader` V24) + `CREO_MAP.md`, `SKILLS_MAP.md` |
 | проверка хозяйства | **спека прогона — `D:\AI\СПЕКИ\СПЕКА_ПРОВЕРКИ_CREO.md`** (установка/настройки `CREO-START`, библиотеки `Libraries`, склад `Work`, тормоза, ошибки, предложения). Читается целиком до первого действия; живые файлы Creo не менять |
-| **СТОРОННИЕ ПЛАГИНЫ** | **отдельная папка-направление `D:\AI\repo\B&W\`** (03.10.2026, Cline): набор B&W Plugins Suite — 15 модулей SMART\* от B&W Software GmbH, канал `protkdat` (как VERICUT), лицензия FlexNet:6501. Вход: `B&W\README.md`, конспект `B&W\STUDY_NOTES.md`, скилл-заготовка `B&W\SKILL_BW_PLUGINS.md`. **Ничего не установлено.** Под CREO13 есть только 3 модуля из 15: SMARTHolechart 19.4.1.0 (работает с `.hol` — прямо в тему конспекта «Таблица отверстий»), SmartMBDTools 13.0.5.0, SmartOptics 13.0.0.0 (⚠️ ломает mapkey). Ключевое: **52 проверки модели вендора** (SMARTUpdate) — готовый перечень «что контролировать» для нашего движка правил (`B&W\15_КАТАЛОГ_ПРОВЕРОК_SMARTUPDATE.md`); карта файлов распакованных тел — `B&W\14_КАРТА_ФАЙЛОВ_ПРАВИЛО.md`; что в агенте лучше — `B&W\16_ЧТО_В_АГЕНТЕ_ЛУЧШЕ.md`. Подробности про канал — `API\SKILL_creo_api_ecosystem.md` § «СТОРОННИЕ ПЛАГИНЫ» |
+| **СТОРОННИЕ ПЛАГИНЫ** | **отдельная папка-направление `D:\AI\repo\B&W\`** (03.10.2026, Cline): набор B&W Plugins Suite — 15 модулей SMART\* от B&W Software GmbH, канал `protkdat` (как VERICUT), лицензия FlexNet:6501. Вход: `B&W\README.md`, конспект `B&W\STUDY_NOTES.md`, скилл-заготовка `B&W\SKILL_bw_plugins.md`. **Ничего не установлено.** Под CREO13 есть только 3 модуля из 15: SMARTHolechart 19.4.1.0 (работает с `.hol` — прямо в тему конспекта «Таблица отверстий»), SmartMBDTools 13.0.5.0, SmartOptics 13.0.0.0 (⚠️ ломает mapkey). Ключевое: **52 проверки модели вендора** (SMARTUpdate) — готовый перечень «что контролировать» для нашего движка правил (`B&W\15_КАТАЛОГ_ПРОВЕРОК_SMARTUPDATE.md`); карта файлов распакованных тел — `B&W\14_КАРТА_ФАЙЛОВ_ПРАВИЛО.md`; что в агенте лучше — `B&W\16_ЧТО_В_АГЕНТЕ_ЛУЧШЕ.md`. Подробности про канал — `API\SKILL_creo_api_ecosystem.md` § «СТОРОННИЕ ПЛАГИНЫ» |
 
 ## КАК ИИ НАХОДИТ СКИЛЛ (правило поиска)
 1. Вход — корневой `SKILL_index.md` (домен Creo) → **этот файл**.

@@ -9,7 +9,7 @@ executor: Kilo
 ---
 # FENnotKVN — T01 (туннельный режим) и живой стенд
 
-> Закон `.clinerules`; карта направления `FENnotKVN\SKILL_fennotkvn_index.md`; находки `FENnotKVN\SKILL_fennotkvn_findings.md`; разведка `SKILL_recon.md`, правка `SKILL_edit_gotchas.md` §0.
+> Закон `.clinerules`; карта направления `FENnotKVN\SKILL_fennotkvn_index.md`; находки `FENnotKVN\SKILL_fennotkvn_findings.md`; разведка `CORE\SKILL_core_recon.md`, правка `CORE\SKILL_core_edit_gotchas.md` §0.
 
 ## 1. Домен
 T01 = туннель `sing-box 1.14` для IP-блокируемых площадок (Instagram, Facebook, Threads, LinkedIn). Генератор профиля — `windows\warp_gen.py` → `settings\warp_config.json` + `settings\warp_profile.json`. Вход: `.conf` (WireGuard), `vless://`/`trojan://` (Reality/TLS), либо автоподбор из `settings\free_node_sources.json`.
@@ -44,7 +44,7 @@ T01 = туннель `sing-box 1.14` для IP-блокируемых площа
 2. **Устаревший аудит — не факт.** findings §5 («README устарел / мусор `c03_portion16.*`») оказался СТАРЫМ: README уже исправлен, `c03_portion16.*` в проекте нет. Перед действием по аудиту — свежая разведка диска (`.clinerules` §3.2).
 3. **Тест, привязанный к точному числу источников, ломается при росте списка.** S8 ждал «ровно 2 URL barry-far» → FAIL при 5. Ассерт — по наличию обязательных репозиториев, а не по количеству.
 4. **`python -c` в консоли запрещён** (`.clinerules` §4.5) — проверку импорта `socks` делать скриптом-файлом.
-5. **Общий `SKILL_index.md` может иметь чужую незакоммиченную правку** — не подметать (`SKILL_parallel_legs.md`).
+5. **Общий `SKILL_index.md` может иметь чужую незакоммиченную правку** — не подметать (`CORE\SKILL_core_parallel_legs.md`).
 
 ## 8. Проба
 - `windows\tests\test_fennotkvn.py` (S8): dry `sing-box check`, проверка DNS `ipv4_only`+`detour`, guard outbound, offline-safe fetch. Эталон: 69/69 PASS (`D:\AI\tmp\fennotkvn_tests.log`).

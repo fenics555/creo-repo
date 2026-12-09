@@ -37,7 +37,7 @@ executor: Kilo
 5. ФИНАЛ (один раз, по слову): сборка APK, Portable, `subtree split`/push.
 
 ## 5. Открытые пункты
-- Глобальный `repo\SKILL_index.md` содержит чужую незакоммиченную правку (`SKILL_ide_PLAN_AUTO.md`) — не подметать (`SKILL_parallel_legs.md`).
+- Глобальный `repo\SKILL_index.md` содержит чужую незакоммиченную правку (`SKILL_ide_PLAN_AUTO.md`) — не подметать (`CORE\SKILL_core_parallel_legs.md`).
 - `tools\FENnotKVN` — незакоммиченные правки (gui/warp_gen/test/config/README/.gitignore) + untracked `probes_top.json` (2), `test_x25519.py`.
 
 ## 6. Связи

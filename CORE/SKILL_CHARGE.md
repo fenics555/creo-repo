@@ -3,27 +3,24 @@ name: CHARGE
 system: ЗНАНИЯ
 description: Use when: карта скиллов репо — что есть и когда брать (сборка dev\skills_charge.py)
 when: карта скиллов, заряд знаний, какие скиллы есть, индекс скиллов
-date: 09.12.2026 14:08
+date: 09.12.2026 14:23
 ---
 
 # ЗАРЯД ЗНАНИЙ АГЕНТА (карта скиллов репо)
 
-**Собрано:** 09.12.2026 14:08 · скиллов: 379
+**Собрано:** 09.12.2026 14:23 · скиллов: 284
 
 **Как этим пользоваться (агенту).** Это КАРТА: здесь каждый скилл одной строкой — «что это и когда брать».
 Тела скиллов в промпт не грузятся: нужный открывается `search_kb` (поиск) или `read_file` (по пути).
 Начинать любую задачу Creo — со стартового набора `SKILL_CHARGE_START.md` (он уже в промпте).
 Главное направление дома — **Creo/CREOSON**.
 
-## Creo (166)
+## Creo (117)
 - `Creo\API\_INDEX.md` — Use when: подраздел API темы Creo — указатель на скиллы · когда: creo, каналы API, pfc, creojs, otk, jlink, vbapi, weblink
 - `Creo\API\SKILL_creo_api_ecosystem.md` — Use when: разбор API Creo — один объектный слой pfc* у Creo.JS, Object TOOLKIT (C++/Java), VB API, Web.Link… · когда: OTK, Object TOOLKIT, JLINK, pfc, creojs, vbapi, weblink, otk_methods, jlinkexam…
 - `Creo\API\SKILL_creo_creojs_api.md` — Use when: работа с родным API Creo (Creo.JS / pfc*), сверка с CREOSON, разбор механизмов Давыдовки · когда: Creo.JS, creojs, pfc, pfcSession, API, Давыдовка, ListItems, GetParam, ListRows…
 - `Creo\API\SKILL_creo_jlink_direct.md` — Use when: нужно УПРАВЛЯТЬ Creo напрямую из программы (Java/JLINK, pfc*), без CREOSON — подключиться к Creo, п… · когда: jlink, j-link, java, pfcasync, pfc, otk_java_free, прямое управление, программк…
-- `Creo\API\SKILL_creojs_api.md` — (без описания)
 - `Creo\COPY\_INDEX.md` — Use when: подраздел COPY темы Creo — указатель на скиллы · когда: creo, копия, переименование, семейства, mfg, проект
-- `Creo\COPY\SKILL_copy_assembly_project.md` — (без описания)
-- `Creo\COPY\SKILL_copy_rename.md` — (без описания)
 - `Creo\COPY\SKILL_creo_copy_assembly_project.md` — Use when: умная копия проекта/сборки через CREOSON (сборка+детали+одноимённые чертежи+спутники _mfg/_wp+экзем… · когда: копия сборки, копия проекта, умная копия, family, семейства, mfg, спутники, tem…
 - `Creo\COPY\SKILL_creo_copy_rename.md` — Use when: копия или переименование модели, семейства, сборки (временная папка, Backup, порядок операций) · когда: копия, переименование, Backup, временная папка, семейство, чертёж, mfg, заготов…
 - `Creo\CREOSON\_INDEX.md` — (без описания)
@@ -36,25 +33,14 @@ date: 09.12.2026 14:08
 - `Creo\CREOSON\SKILL_creo_creoson_sessions_workdirs.md` — Use when: старт Creo и CREOSON, сессии (сколько их, какую открыл, как переключаться), рабочие директории, пои… · когда: сессия, session, connect, disconnect, старт Creo, start_creo, рабочий каталог…
 - `Creo\CREOSON\SKILL_creo_creoson_workflow.md` — Use when: практическая работа в CREOSON от начала до конца — подключение, рабочие папки и ПЕРЕКЛЮЧЕНИЕ, откры… · когда: creoson, workflow, connect, sessionId, creo:pwd, creo:cd, file:open, file:erase…
 - `Creo\CREOSON\SKILL_creo_creoson_write_rules.md` — Use when: пишущие операции через CREOSON (backup, rename, копия моделей) · когда: creoson, backup, rename, копия, async
-- `Creo\CREOSON\SKILL_creoson_complete.md` — (без описания)
-- `Creo\CREOSON\SKILL_creoson_pfc_map.md` — (без описания)
-- `Creo\CREOSON\SKILL_creoson_probe_method.md` — (без описания)
-- `Creo\CREOSON\SKILL_creoson_rename_mechanism.md` — (без описания)
-- `Creo\CREOSON\SKILL_creoson_routine.md` — (без описания)
-- `Creo\CREOSON\SKILL_creoson_sessions_workdirs.md` — (без описания)
-- `Creo\CREOSON\SKILL_creoson_workflow.md` — (без описания)
-- `Creo\CREOSON\SKILL_creoson_write_rules.md` — (без описания)
 - `Creo\DAVYDOVKA\_INDEX.md` — Use when: подраздел DAVYDOVKA темы Creo — указатель на скиллы · когда: creo, давыдовка, creojs-приложение, копия сборки, семейства
 - `Creo\DAVYDOVKA\SKILL_creo_davydovka_creoson_map.md` — Use when: перенос операций Давыдовки (переименование, копия сборки, семейства, граф) на CREOSON · когда: Давыдовка, копия сборки, семейства, граф, перенос, bom, familytable, drawing, m…
-- `Creo\DAVYDOVKA\SKILL_davydovka_creoson_map.md` — (без описания)
 - `Creo\DOCS\_INDEX.md` — Use when: подраздел DOCS темы Creo — указатель на скиллы · когда: creo, документация, справка, help, pdf
 - `Creo\DOCS\SKILL_creo_docs_map.md` — Use when: нужна справка/документация Creo — где лежат хелпы, PDF и API-руководства в установке и в доме · когда: документация, справка, help, хелп, PDF, Toolkit, OTK, VB API, Web.Link, Creo.JS…
 - `Creo\INFRA\_INDEX.md` — Use when: подраздел INFRA темы Creo — указатель на скиллы · когда: creo, флот, старт машин, логи, объектные пробы
 - `Creo\INFRA\SKILL_creo_creostart_fleet.md` — Use when: вопросы про старт машин КБ, CREO-START, логи, трейлы, сетевую диагностику, локальные и сетевые папк… · когда: CREO-START, флот, трейлы, netdiag, логи, creoson, лицензия, config.pro
 - `Creo\INFRA\SKILL_creo_object_creoson_tests-01_asm.md` — Use when: вопросы об объекте creoson_tests-01.asm и создание похожих · когда: вопросы об объекте creoson_tests-01.asm и создание похожих
 - `Creo\INFRA\SKILL_creo_z_drive.md` — ПОЛНАЯ КАРТА ДИСКА Z:\PTC (только чтение) — состав, объёмы, настройки, ошибки config.pro, база ПЛМ, библиотеки · когда: диск Z, инвентаризация Z:\PTC, что где лежит, config.pro, ошибки конфигурации…
-- `Creo\INFRA\SKILL_creostart_fleet.md` — (без описания)
-- `Creo\INFRA\SKILL_object_creoson_tests-01_asm.md` — (без описания)
 - `Creo\LIT\_index.md` — (без описания)
 - `Creo\LIT\SKILL_creo_lit_analysis_patterns.md` — Шаблоны и best practices для Relations в Creo Parametric при литье. Содержит проверенные алгоритмы расчета st… · когда: relations, liatie, hts, shrinkage, weiver, pattern, черновик, оптимизация
 - `Creo\LIT\SKILL_creo_lit_hts_aws.md` — SKILL_lit_hts_aws - Методология HTS для американских литей (AWS D10.1) · когда: hts, литьё, hts, aws
@@ -63,13 +49,6 @@ date: 09.12.2026 14:08
 - `Creo\LIT\SKILL_creo_lit_hts_patents_summary_ru.md` — Япония, Италия, Франция, Китай, США Свод патентов HTS по странам · когда: hts, литьё, hts, patents, summary, ru
 - `Creo\LIT\SKILL_creo_lit_hts_turkey.md` — SKILL_lit_hts_turkey - Методология HTS для турецких литей · когда: hts, литьё, hts, turkey
 - `Creo\LIT\SKILL_creo_lit_troubleshooting.md` — Справочник по диагностике и устранению типичных ошибок при работе с Relations в Creo Parametric для литья. Со… · когда: relations, liatie, hts, ошибки, крахи, отладка, debug
-- `Creo\LIT\SKILL_lit_analysis_patterns.md` — (без описания)
-- `Creo\LIT\SKILL_lit_hts_aws.md` — (без описания)
-- `Creo\LIT\SKILL_lit_hts_china.md` — (без описания)
-- `Creo\LIT\SKILL_lit_hts_en.md` — (без описания)
-- `Creo\LIT\SKILL_lit_hts_patents_summary_ru.md` — (без описания)
-- `Creo\LIT\SKILL_lit_hts_turkey.md` — (без описания)
-- `Creo\LIT\SKILL_lit_troubleshooting.md` — (без описания)
 - `Creo\PLM\SKILL_creo_plm_archives.md` — Use when: архивы склада \\Backup\Public\АРХИВЫ, чтение старых срезов Creo, восстановление истории правок, кто… · когда: архив, АРХИВЫ, старые срезы склада, что было до, история изделий по датам, свер…
 - `Creo\PLM\SKILL_creo_plm_core.md` — (без описания)
 - `Creo\PLM\SKILL_creo_plm_grabli.md` — (без описания)
@@ -131,29 +110,10 @@ date: 09.12.2026 14:08
 - `Creo\RELATIONS\SKILL_creo_relations_examples.md` — ПРАКТИЧЕСКИЕ ПРИМЕРЫ ОТНОШЕНИЙ (НАШИ ДЕТАЛИ) · когда: примеры отношений, масса на чертеж, обозначение, параметры сборки
 - `Creo\RELATIONS\SKILL_creo_spring_compression_generator.md` — ГЕНЕРАТОР КОДА — Пружина сжатия (Creo Relations) · когда: пружина сжатия, сжатие, compression spring, relations, код пружины
 - `Creo\RELATIONS\SKILL_creo_spring_tension_master.md` — ЭТАЛОН: Пружина растяжения (Tension Spring). ГОСТ 13766. · когда: пружина растяжения, крючки, начальное натяжение, tension
-- `Creo\RELATIONS\SKILL_curves_examples.md` — (без описания)
-- `Creo\RELATIONS\SKILL_curves_from_equation.md` — (без описания)
-- `Creo\RELATIONS\SKILL_relations_basics.md` — (без описания)
-- `Creo\RELATIONS\SKILL_relations_constitution.md` — (без описания)
-- `Creo\RELATIONS\SKILL_relations_examples.md` — (без описания)
-- `Creo\RELATIONS\SKILL_spring_compression_generator.md` — (без описания)
-- `Creo\RELATIONS\SKILL_spring_tension_master.md` — (без описания)
-- `Creo\SKILL_company_config.md` — (без описания)
-- `Creo\SKILL_creo_bit_level_anatomy.md` — (без описания)
-- `Creo\SKILL_creo_dependency_graph.md` — (без описания)
-- `Creo\SKILL_creo_directions_mfg_gdt.md` — (без описания)
-- `Creo\SKILL_creo_entity_role_identification.md` — (без описания)
 - `Creo\SKILL_creo_grabli.md` — (без описания)
 - `Creo\SKILL_creo_index.md` — Use when: задача с темой Creo · когда: creo, creoson, parametric, assembly, part, drawing
-- `Creo\SKILL_creo_jlink_direct.md` — (без описания)
-- `Creo\SKILL_creo_plmreader.md` — (без описания)
-- `Creo\SKILL_creo_reverse_engineering_toolkit.md` — (без описания)
-- `Creo\SKILL_materials_creo_detailed.md` — (без описания)
-- `Creo\SKILL_mfg_parameter_blocks.md` — (без описания)
-- `Creo\SKILL_parameter_graph_navigation.md` — (без описания)
 - `Creo\STANDARDS\_INDEX.md` — Use when: подраздел STANDARDS темы Creo — указатель на скиллы · когда: creo, стандарты КБ, имена, шаблоны, чертежи, параметры, карточки
 - `Creo\STANDARDS\CARDS\GOST\_INDEX.md` — (без описания)
-- `Creo\STANDARDS\SKILL_company_config.md` — (без описания)
 - `Creo\STANDARDS\SKILL_creo_cards.md` — Use when: карточка модели Creo (D:\AI\repo\Creo\cards) — аудит отношений, параметры, massprops, сырой близнец · когда: карточка, cards, аудит, liteika, параметры модели, сырай близнец, crc32, masspr…
 - `Creo\STANDARDS\SKILL_creo_cards_audit_2026-10-21.md` — (без описания)
 - `Creo\STANDARDS\SKILL_creo_company.md` — Паспорт компании для Creo: единицы mmks, шаблоны, шифры, обязательные параметры, чертежи ЕСКД, массовые MP_ · когда: единицы, mmks, шаблоны, шифр, обязательные параметры, rel_model_name, МАТ_MARK…
@@ -172,15 +132,6 @@ date: 09.12.2026 14:08
 - `Creo\STANDARDS\SKILL_creo_parameters_guide.md` — (без описания)
 - `Creo\STANDARDS\SKILL_creo_reference_limits.md` — CREO REFERENCE — ЛИМИТЫ, СИНТАКСИС, ФУНКЦИИ (Help 12.4.2.0, выверено) · когда: лимиты, длина имени, степень, ROUND, синтаксис IF
 - `Creo\STANDARDS\SKILL_creo_templates.md` — Канон-шаблоны моделей: свидетельство о рождении TPL_SOURCE, отношения-минимум, секции спецификации · когда: шаблон, новая модель, канон, TPL_SOURCE, начать модель, секция спецификации, св…
-- `Creo\STANDARDS\SKILL_drawings_eskd.md` — (без описания)
-- `Creo\STANDARDS\SKILL_material_parameters.md` — (без описания)
-- `Creo\STANDARDS\SKILL_materials_creo_detailed.md` — (без описания)
-- `Creo\STANDARDS\SKILL_mfg_parameter_blocks.md` — (без описания)
-- `Creo\STANDARDS\SKILL_naming_spec.md` — (без описания)
-- `Creo\STANDARDS\SKILL_parameter_graph_navigation.md` — (без описания)
-- `Creo\STANDARDS\SKILL_parameters.md` — (без описания)
-- `Creo\STANDARDS\SKILL_parameters_guide.md` — (без описания)
-- `Creo\STANDARDS\SKILL_reference_limits.md` — (без описания)
 - `Creo\TOOLS\ftype_probe\_INDEX.md` — (без описания) · когда: creo-tools-ftype
 
 ## LLM (9)
@@ -194,8 +145,7 @@ date: 09.12.2026 14:08
 - `LLM\SKILL_llm_strata_index.md` — Всё про локальный сервер Strata (модели Qwen3.8/Qwen3.6, порт 18500, ключ sk-strata, подключение Kilo Code/Cl… · когда: strata, страта, qwen3.8, qwen3.6, 18500, sk-strata, missing or wrong API key, s…
 - `LLM\SKILL_llm_strata_revive.md` — Алгоритм реанимации стека (llm_router + Strata) после перезагрузки системы или сбоя сервисов. · когда: после перезагрузки, не цепляются модели, stand_gateway, ключ Strata, 401, llm_r…
 
-## IDE (19)
-- `IDE\SKILL_handover.md` — (без описания)
+## IDE (12)
 - `IDE\SKILL_ide_cline_cleanup_maintenance.md` — Схема хранения истории Cline и безопасная ротация/очистка по окну N дней. Папки sessions\<id>\, SQLite-индекс… · когда: чистка истории cline, ротация сессий cline, sessions.db, session-search.db, WAL…
 - `IDE\SKILL_ide_cline_context_mechanism.md` — Как Cline грузит ПРАВИЛА и СКИЛЛЫ в контекст модели (раскопано в extension.js 4.1.24). Нужно для своего механ… · когда: механизм правил, подгрузка скиллов, как клин читает rules, use_skill, контекст…
 - `IDE\SKILL_ide_cline_index.md` — Вход направления Cline (VS Code / claude-dev) — как Cline грузит правила и скиллы, шаблон промпта, выживание… · когда: cline, клайн, механизм правил cline, шаблон промпта cline, {{CLINE_RULES}}, схе…
@@ -208,44 +158,26 @@ date: 09.12.2026 14:08
 - `IDE\SKILL_ide_start_prompt.md` — Use when: «дай промт», «нужен промт», «сделай промт», «составь/напиши промпт», «промпт на новое окно/для ново… · когда: дай промт, нужен промт, сделай промт, составь промпт, напиши промпт, дай промпт…
 - `IDE\SKILL_ide_subagent_orchestration.md` — Use when: диспетчер вызывает субагентов (spawn_agent) на локальной модели — предполётный аудит, бюджет окна с… · когда: spawn_agent, диспетчер, субагент, оркестрация, предполётный аудит, бюджет окна…
 - `IDE\SKILL_ide_window_measure.md` — Use when: замер заполнения окна ноги любой IDE-среды. ЕДИНСТВЕННАЯ точка формулы замера для ветки IDE\ (Cline… · когда: замер окна, inputTokens, contextWindow, num_ctx, kilo.db, step-finish, MAX_CTX…
-- `IDE\SKILL_local_agent_cline.md` — (без описания)
-- `IDE\SKILL_noga_health.md` — (без описания)
-- `IDE\SKILL_PLAN_AUTO.md` — (без описания)
-- `IDE\SKILL_start_prompt.md` — (без описания)
-- `IDE\SKILL_subagent_orchestration.md` — (без описания)
-- `IDE\SKILL_window_measure.md` — (без описания)
 
 ## CORE (6)
-- `CORE\SKILL_anti_hallucination.md` — Use when: утверждение содержит номер ГОСТ/ТУ/патента, путь к файлу/функции, имя переменной, имя стандарта БЕЗ… · когда: галлюцинация, выдумка, нет данных, ФАКТ, ПРЕДПОЛОЖЕНИЕ, ГОСТ, ТУ, патент, путь…
-- `CORE\SKILL_api.md` — Use when: всё про API дома — API-слой подпрограмм (управление без вспомогательных скриптов через файловые JSO… · когда: API, API дома, API подпрограммы, program_api, plm_api, config_audit_api, dup_sc…
-- `CORE\SKILL_edit_gotchas.md` — Use when: правишь файлы (editor/write_file), пишешь команды PowerShell с кавычками, запускаешь .ps1 с кирилли… · когда: editor, write_file, old_text, якорь, кавычки, BOM, кириллица, ps1, PowerShell…
-- `CORE\SKILL_grabli_general.md` — (без описания)
-- `CORE\SKILL_parallel_legs.md` — Use when: в репозитории идёт чужая работа (параллельная нога) — перед git commit/push/rebase. Запрет коммита… · когда: git, commit, push, rebase, stash, staged, параллельная нога, чужая нога, чужие…
-- `CORE\SKILL_recon.md` — Use when: перед чтением файла или обходом папки — СНАЧАЛА разведка (размер в байтах/строки, число детей и глу… · когда: прочитать файл, прочитать папку, обход папок, листинг, размер файла, сколько ст…
+- `CORE\SKILL_core_anti_hallucination.md` — Use when: утверждение содержит номер ГОСТ/ТУ/патента, путь к файлу/функции, имя переменной, имя стандарта БЕЗ… · когда: галлюцинация, выдумка, нет данных, ФАКТ, ПРЕДПОЛОЖЕНИЕ, ГОСТ, ТУ, патент, путь…
+- `CORE\SKILL_core_api.md` — Use when: всё про API дома — API-слой подпрограмм (управление без вспомогательных скриптов через файловые JSO… · когда: API, API дома, API подпрограммы, program_api, plm_api, config_audit_api, dup_sc…
+- `CORE\SKILL_core_edit_gotchas.md` — Use when: правишь файлы (editor/write_file), пишешь команды PowerShell с кавычками, запускаешь .ps1 с кирилли… · когда: editor, write_file, old_text, якорь, кавычки, BOM, кириллица, ps1, PowerShell…
+- `CORE\SKILL_core_grabli_general.md` — (без описания)
+- `CORE\SKILL_core_parallel_legs.md` — Use when: в репозитории идёт чужая работа (параллельная нога) — перед git commit/push/rebase. Запрет коммита… · когда: git, commit, push, rebase, stash, staged, параллельная нога, чужая нога, чужие…
+- `CORE\SKILL_core_recon.md` — Use when: перед чтением файла или обходом папки — СНАЧАЛА разведка (размер в байтах/строки, число детей и глу… · когда: прочитать файл, прочитать папку, обход папок, листинг, размер файла, сколько ст…
 
-## Python (4)
-- `Python\SKILL_plm_reader_commands.md` — (без описания)
+## Python (3)
 - `Python\SKILL_python_hidden_run.md` — Use when: GUI/демон на pythonw, запуск через .bat, subprocess на Windows — висящие или мигающие чёрные окна к… · когда: pythonw, bat, start, cmd.exe окно, мигает, консоль, CREATE_NO_WINDOW, RunAs, UA…
 - `Python\SKILL_python_index.md` — Use when: задача про запуск/python-команды инструментов дома (запуск, самопроверка, манифест версии) · когда: python, запуск скрипта, smoke, самопроверка, make_version_json, манифест версии…
 - `Python\SKILL_python_plm_reader_commands.md` — Use when: работа с PLM Reader (D:\AI\tools\agent\plm_reader): запуск, самопроверка, выпуск версии, CLI движка… · когда: plm_reader, smoke, самопроверка, make_version_json, version.json, выпуск версии…
 
-## Powershell (5)
-- `Powershell\SKILL_plm_reader_sync.md` — (без описания)
+## Powershell (3)
 - `Powershell\SKILL_powershell_index.md` — Use when: задача про PowerShell-команды/скрипты дома (.ps1, синхронизация, шара, ExecutionPolicy) · когда: powershell, ps1, .ps1, ExecutionPolicy, Bypass, NoProfile, синхронизация, шара…
 - `Powershell\SKILL_powershell_plm_reader_sync.md` — Use when: PLM Reader и шара Z: — КТО имеет право трогать шару (закон владельца 14.10.2026) · когда: plm_reader, шара, Z:, CREO-START, sync_to_share, sync_check, синхронизация на ш…
 - `Powershell\SKILL_powershell_ps51_gotchas.md` — Use when: PowerShell-скрипт падает с ошибкой парсинга, не запускается или ломается на кириллице · когда: powershell, ps1, кириллица, UTF-8, encoding, кодировка, ExecutionPolicy, Bypass…
-- `Powershell\SKILL_ps51_gotchas.md` — (без описания)
 
-## Prog (34)
-- `Prog\SKILL_agent_memory.md` — (без описания)
-- `Prog\SKILL_agent_protocol.md` — (без описания)
-- `Prog\SKILL_automated_validation.md` — (без описания)
-- `Prog\SKILL_calc_script_architecture.md` — (без описания)
-- `Prog\SKILL_code_parsing.md` — (без описания)
-- `Prog\SKILL_count_files_template.md` — (без описания)
-- `Prog\SKILL_cursor_rules_format.md` — (без описания)
-- `Prog\SKILL_diff_and_apply.md` — (без описания)
-- `Prog\SKILL_editor_too_large.md` — (без описания)
+## Prog (16)
 - `Prog\SKILL_prog_agent_memory.md` — ## КОНЦЕПЦИЯ · когда: memory, context, long-term, agent, state, management, letta, memgpt, stateful
 - `Prog\SKILL_prog_agent_protocol.md` — Протокол инженера-напарника для агента: роль, русский язык, формат один блок [TOOL]/[ANSWER], против выдумыва… · когда: протокол агента, напарник, [ANSWER], [TOOL], формат ответа, агент Ollama
 - `Prog\SKILL_prog_automated_validation.md` — ## КОНЦЕПЦИЯ · когда: lint, format, check, validate, verify, clean, type-check, static-analysis, pre…
@@ -254,7 +186,6 @@ date: 09.12.2026 14:08
 - `Prog\SKILL_prog_count_files_template.md` — Use when: «сколько файлов», «посчитай файлы», «найди и посчитай по маске», «Сколько X в папке Y». Даёт ЕДИНСТ… · когда: посчитать файлы, сколько файлов, количество файлов, count, Count, Measure-Objec…
 - `Prog\SKILL_prog_cursor_rules_format.md` — ## КОНЦЕПЦИЯ · когда: cursor, rules, mdc, format, guidelines, awesome, .mdc
 - `Prog\SKILL_prog_diff_and_apply.md` — ## КОНЦЕПЦИЯ · когда: diff, patch, apply, edit, update, unified-diff, hunk, context, precision, robus…
-- `Prog\SKILL_prog_local_agent_cline.md` — (без описания)
 - `Prog\SKILL_prog_python_fileexchange.md` — Use when: файловый обмен между процессами/программами дома (папка in/out, JSON-команды, poll, события каталог… · когда: файловый обмен, api in out, гонка файлов, атомарная запись, os.replace, tmp-фай…
 - `Prog\SKILL_prog_python_standard.md` — Стандарт расчётных python-скриптов: блочная архитектура, имена с единицами, защита операций, аудит A1-A15, ли… · когда: python, стандарт, расчёт, скрипт, блоки, суффиксы, аудит, префиксы, архитектура…
 - `Prog\SKILL_prog_repo_mapping.md` — ## КОНЦЕПЦИЯ · когда: repo_map, structure, skeleton, map, codebase, hierarchy, grep_ast, overview
@@ -263,14 +194,6 @@ date: 09.12.2026 14:08
 - `Prog\SKILL_prog_tool_routing.md` — Маршрутизация инструментов агента по намерениям: карта по намерениям, безопасный выбор, антипримеры · когда: Всегда перед выбором инструмента. При любом запросе пользователя.
 - `Prog\SKILL_prog_tool_template.md` — Use when: создаётся или правится программа-инструмент дома — обязательный состав и вид окна · когда: новый инструмент, окно, ридми, кнопка ридми, лог, время работы, настройки, слои…
 - `Prog\SKILL_prog_unit_testing.md` — ## КОНЦЕПЦИЯ · когда: test, jest, unit-test, coverage, mock, matcher, assertion, suite, describe, bef…
-- `Prog\SKILL_python_fileexchange.md` — (без описания)
-- `Prog\SKILL_python_standard.md` — (без описания)
-- `Prog\SKILL_repo_mapping.md` — (без описания)
-- `Prog\SKILL_settings_audit.md` — (без описания)
-- `Prog\SKILL_test_first_rule.md` — (без описания)
-- `Prog\SKILL_tool_routing.md` — (без описания)
-- `Prog\SKILL_tool_template.md` — (без описания)
-- `Prog\SKILL_unit_testing.md` — (без описания)
 
 ## PDF (3)
 - `PDF\SKILL_pdf_control.md` — Use when: нужно проверить PDF-хозяйство — дубли PDF, PDF не рядом со своим чертежом, PDF без модели (документ… · когда: дубли pdf, не рядом, pdf без модели, документация, корзина инструмента, пары, c…
@@ -282,12 +205,12 @@ date: 09.12.2026 14:08
 - `Web\SKILL_web_vision_limits.md` — Что WEB (чтение сайтов) и ВИЗИЯ (чтение картинок) умеют и НЕ умеют — чтобы не выдумывать содержимое · когда: web, сайт, ссылка, читать страницу, скриншот, картинка, визия, изображение, web…
 
 ## Инженерные (6)
-- `Инженерные\SKILL_casting_hts_master.md` — Блочный мастер расчёта литья в ХТС: ЛПС, прибыли, холодильники, ТО, экономика; сценарные ключи и паспорт спла… · когда: литьё, ХТС, отливка, стояк, шлакоуловитель, питатель, прибыль, Чворинов, усадка…
+- `Инженерные\SKILL_engineering_casting_hts_master.md` — Блочный мастер расчёта литья в ХТС: ЛПС, прибыли, холодильники, ТО, экономика; сценарные ключи и паспорт спла… · когда: литьё, ХТС, отливка, стояк, шлакоуловитель, питатель, прибыль, Чворинов, усадка…
+- `Инженерные\SKILL_engineering_heat_hydraulics.md` — Теплопередача, гидравлика, пневматика: конвекция, излучение, охлаждение, расход, цилиндры, подбор насосов · когда: тепло, температура, нагрев, охлаждение, конвекция, излучение, тепловой поток, д…
 - `Инженерные\SKILL_engineering_index.md` — Use when: задача с темой Инженерные · когда: engineering, materials, mechanics, hydraulics, casting
+- `Инженерные\SKILL_engineering_materials_reference.md` — Справочник материалов: стали пружинные/конструкционные/нерж., чугуны, алюминий, бронзы, пластики · когда: материал, сталь, чугун, алюминий, бронза, плотность, модуль упругости, предел п…
 - `Инженерные\SKILL_engineering_mechanics.md` — Сопромат, динамика, усталость: изгиб, кручение, устойчивость, контактные напряжения, критические частоты · когда: изгиб, кручение, прогиб, момент инерции, устойчивость, Эйлер, запас прочности…
-- `Инженерные\SKILL_heat_hydraulics.md` — Теплопередача, гидравлика, пневматика: конвекция, излучение, охлаждение, расход, цилиндры, подбор насосов · когда: тепло, температура, нагрев, охлаждение, конвекция, излучение, тепловой поток, д…
-- `Инженерные\SKILL_materials_reference.md` — Справочник материалов: стали пружинные/конструкционные/нерж., чугуны, алюминий, бронзы, пластики · когда: материал, сталь, чугун, алюминий, бронза, плотность, модуль упругости, предел п…
-- `Инженерные\SKILL_production_mirror.md` — Производственный контур из срезов 1С: склад, входящие, запуск, отгрузки, составы; якорь и время цикла · когда: где деталь, склад, входящие, запуск, этап, отгрузки, кто заказывал, сколько изг…
+- `Инженерные\SKILL_engineering_production_mirror.md` — Производственный контур из срезов 1С: склад, входящие, запуск, отгрузки, составы; якорь и время цикла · когда: где деталь, склад, входящие, запуск, этап, отгрузки, кто заказывал, сколько изг…
 
 ## Трейлы (1)
 - `Трейлы\SKILL_trails_index.md` — Use when: задача о трейлах — журнал сессий, кто работал, болезни, прогнозы · когда: трейл, журнал, сессия, кто открывал
@@ -297,9 +220,9 @@ date: 09.12.2026 14:08
 - `Ошибки\ERR_260902_web_fetch.md` — (без описания)
 - `Ошибки\ERR_creoson.md` — Use when: ошибка, ERR, Traceback, «не удалось», сбой Creo/CREOSON/агента — поиск причины и проверенного лечен… · когда: ошибка error err traceback сбой лечение неисправность rename backup
 - `Ошибки\ERR_creoson_write_ops.md` — Use when: пишущая операция CREOSON упала — backup без target_dir, rename General Error · когда: backup, target_dir, rename, General Error, CREOSON, запись, async
-- `Ошибки\SKILL_errors.md` — Use when: ошибка, сбой, ERR, Traceback, «не работает» — карта базы ошибок и правила добавления · когда: ошибка error err traceback сбой лечение неисправность
+- `Ошибки\SKILL_errors_index.md` — Use when: ошибка, сбой, ERR, Traceback, «не работает» — карта базы ошибок и правила добавления · когда: ошибка error err traceback сбой лечение неисправность
 
-## crash (84)
+## crash (83)
 - `crash\crash_appjs-syntaxerror-no-uicheck.md` — Use when: правка app.js/index.html ушла без пробы консоли — синтаксическая ошибка живёт до первой проверки · когда: appjs, syntaxerror, ui_check, console, javascript
 - `crash\crash_bat_no_dry_run_flag.md` — Use when: .bat запустили «просто глянуть» (--help) и он пошёл выполнять работу — таймаут команды убил прогон · когда: bat, cmd, --help, таймаут, RUN_p18_probe, приёмка, архивный бат
 - `crash\crash_command_timeout_kills_process_tree.md` — Use when: команда истекла по таймауту 30 с и вместе с ней убито дерево процессов детача (батарея, ночной прог… · когда: timeout, 30s, run_commands, детач, PID, ночной оптимизатор, Start-Process
@@ -364,7 +287,6 @@ date: 09.12.2026 14:08
 - `crash\SKILL_crash_python_mass-script-drops-def-headers.md` — Use when: массовый скрипт правки по def-блокам пишет только тело функции, теряя строку def — файл падает с In… · когда: mass script, def header, IndentationError, dry-run pairs, reindent, block rewri…
 - `crash\SKILL_crash_quoted-escape-parse-failure.md` — ParseException «Отсутствует имя типа после знака "["» на \" внутри массива run_commands · когда: run_commands, quoted, escape, parse-failure
 - `crash\SKILL_crash_readfiles_outdated_loop.md` — Use when: `read_files` в цикле возвращает `[outdated - see the latest file content]` · когда: readfiles, outdated, loop, tool-loop
-- `crash\SKILL_crash_reasoning-loop.md` — (без описания)
 - `crash\SKILL_crash_regex_extraction_triple_quote_loop.md` — Use when: бесконечный цикл при regex-извлечении блоков кода в тройных кавычках (agent.py) · когда: regex, extraction, loop, triple_quote, regex_extraction
 - `crash\SKILL_crash_runcommands-copy-race-fake-parameter.md` — Use when: после Copy-Item мгновенный Get-Content падает PathNotFound (гонка · когда: после Copy-Item мгновенный Get-Content падает PathNotFound (гонка
 - `crash\SKILL_crash_runcommands_gitpush_post_no_response.md` — Use when: git push висит до таймаута («сеть легла») — СНАЧАЛА проверь размер объектов в origin/master..master… · когда: git push, hang, timeout, git-receive-pack, large file, >100MB, rar, object size…
@@ -397,7 +319,7 @@ date: 09.12.2026 14:08
 
 ## PROMPT (2)
 - `PROMPT\SKILL_prompt_index.md` — Указатель направления PROMPT (живёт в AGENT_SETTINGS) — проектирование и диагностика промптов для локальных м… · когда: правка правил дома, проектирование структуры промпта, диагностика «модель потер…
-- `PROMPT\SKILL_rules_edit_loop_ai.md` — ЛОГИКА (не автоматизация) поиска правок правил дома: диагноз узла → ОДНА гипотеза → локальный прогон целевой… · когда: улучшение .clinerules; провал узла в прогоне; «как искать правки правил»; цикл…
+- `PROMPT\SKILL_prompt_rules_edit_loop_ai.md` — ЛОГИКА (не автоматизация) поиска правок правил дома: диагноз узла → ОДНА гипотеза → локальный прогон целевой… · когда: улучшение .clinerules; провал узла в прогоне; «как искать правки правил»; цикл…
 
 ## FENnotKVN (5)
 - `FENnotKVN\SKILL_fennotkvn_continuation.md` — Use when: продолжение направления FENnotKVN — почему локальная нога буксовала, что помогло, порядок доведения… · когда: FENnotKVN, продолжение, локальная модель, qwen3.8, нога, handover, T01, AVD, ll…
@@ -412,26 +334,5 @@ date: 09.12.2026 14:08
 - `Ветерок\SKILL_veterok_postregen.md` — Use when: снятие уравнений пострегенерации в сборках Creo — что читается, что не пишется на диск, куда копать · когда: пострегенерация, postregen, post_regen, DeletePostRegenerationRelations, уравне…
 - `Ветерок\SKILL_veterok_program.md` — Use when: задача про инструмент postregen_clean — что умеет, что работает, что нет, как чинить · когда: postregen_clean, очистка сборок, программа очистки, отдельное окно
 
-## ОКНА (1)
-- `ОКНА\SKILL_WINDOWS_GUI.md` — Use when: строим или правим окно программы дома (tkinter) — каркас, дизайн-константы, потоки, README/СТОП, пр… · когда: окно, gui, tkinter, ttk, Treeview, LabelFrame, README-кнопка, СТОП, minsize, ge…
-
-## B&W (1)
-- `B&W\SKILL_BW_PLUGINS.md` — Use when: разговор о наборах сторонних плагинов B&W (SMART-*) к Creo — что это, как ставится через protkdat… · когда: B&W, SMART, SMARTHolechart, SMARTHolechart, SmartOptics, SmartMBDTools, SmartAn…
-
-## Прочее (16)
-- `SKILL_agent_protocol.md` — (без описания)
-- `SKILL_anti_hallucination.md` — (без описания)
-- `SKILL_cline_context_mechanism.md` — (без описания)
-- `SKILL_creo_raw_extraction.md` — (без описания)
-- `SKILL_creo_reverse_engineering_knowledge.md` — (без описания)
-- `SKILL_edit_gotchas.md` — (без описания)
-- `SKILL_grabli_general.md` — (без описания)
-- `SKILL_handover.md` — (без описания)
+## Прочее (1)
 - `SKILL_index.md` — Карта всех скиллов репо по доменам: что где лежит и куда смотреть · когда: навигация, где что, карта скиллов, список скиллов, какой скилл, домены
-- `SKILL_local_agent_cline.md` — (без описания)
-- `SKILL_noga_health.md` — (без описания)
-- `SKILL_parallel_legs.md` — (без описания)
-- `SKILL_PLAN_AUTO.md` — (без описания)
-- `SKILL_production_mirror.md` — (без описания)
-- `SKILL_recon.md` — (без описания)
-- `SKILL_start_prompt.md` — (без описания)

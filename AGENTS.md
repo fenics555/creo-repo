@@ -8,9 +8,9 @@
 | Что | Где (внутри этого репозитория) |
 |---|---|
 | Карта скиллов (что искать) | `SKILL_index.md` |
-| Разведка перед чтением | `SKILL_recon.md` |
-| Правила правки файлов/команд | `SKILL_edit_gotchas.md` (§0 — маршрут) |
-| Анти-галлюцинации (факт = свежая цитата) | `SKILL_anti_hallucination.md` |
+| Разведка перед чтением | `CORE\SKILL_core_recon.md` |
+| Правила правки файлов/команд | `CORE\SKILL_core_edit_gotchas.md` (§0 — маршрут) |
+| Анти-галлюцинации (факт = свежая цитата) | `CORE\SKILL_core_anti_hallucination.md` |
 | Здоровье ноги / эстафета | `SKILL_ide_noga_health.md`, `SKILL_ide_handover.md` |
 | Крахи | `crash\SKILL_crash_index.md` |
 | Домены | `Creo\`, `CORE\`, `Prog\`, `OLAMA\`, `PDF\`, `Powershell\`, `agents\` |

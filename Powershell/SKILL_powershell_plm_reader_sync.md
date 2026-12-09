@@ -17,7 +17,7 @@ executor: Cline---
 - **`sync_to_share.ps1` / `sync_check.ps1` агенту запускать ЗАПРЕЩЕНО** — это инструменты владельца.
   Исключение — прямое слово владельца в тексте задачи («запусти sync_to_share»).
 - Релиз агента: `APP_VERSION` → `python make_version_json.py "<notes>"` → адресный git push
-  с `version.json` (git — по `SKILL_parallel_legs.md`). На этом **СТОП** — шага
+  с `version.json` (git — по `CORE\SKILL_core_parallel_legs.md`). На этом **СТОП** — шага
   «синхронизация на шару» в релизе **НЕТ**.
 - Приёмка: `python _smoke_v87.py` → последняя строка `SMOKE OK`.
 - Живой инцидент 14.10.2026: V88 уехала на шару ручным запуском `sync_to_share` «по регламенту»

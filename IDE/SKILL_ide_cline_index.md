@@ -25,7 +25,7 @@ executor: Cline
 | `..\SKILL_ide_subagent_orchestration.md` (**critical**) | **ОРКЕСТРАЦИЯ ДИСПЕТЧЕРА перед `spawn_agent`**: предполётный аудит (модель субагента, скилл движка, замер объёма счётчиком), бюджет окна субагента `SUBAGENT_TARGET_CTX=150000`, строгая очередь (1 за ход на локальной модели; параллель — облако/слово владельца), входная пачка 150–200 vs выход ≤100 строк, накопительный файл, алгоритм при пустом `task_result` | старт диспетчера, перед `spawn_agent`, пустой вывод субагента |
 | `..\SKILL_ide_window_measure.md` | **ЗАМЕР ОКНА НОГИ** (единая точка ветки IDE): Cline — `.cline\sessions` + `globalState.json`; Kilo Code — `kilo.db` mode=ro `step-finish` | старт ноги, футер `[НОГА: …]`, downshift/СТОП |
 | `..\crash\SKILL_crash_cline_longsession_context_death.md` | крах: окно Cline молча обрывается на длинной сессии | обрыв длинной сессии |
-| `..\Prog\SKILL_prog_local_agent_cline.md` | указатель (1 строка) | — |
+| `..\IDE\SKILL_ide_local_agent_cline.md` | указатель (1 строка) | — |
 | `AGENT_SETTINGS\checks\agentic\SKILL_cline_scheme.md` | «работаем по схеме Cline»: где искать в `extension.js`, лимиты 48 000 | работа со стендом по схеме Cline |
 
 ## ГЛАВНЫЕ ФАКТЫ (схема Cline — эталон стенда)

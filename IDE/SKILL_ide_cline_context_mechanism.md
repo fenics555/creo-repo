@@ -130,7 +130,7 @@ return p.replace("{{PLATFORM_NAME}}",i).replace("{{CWD}}",d).replace("{{CURRENT_
 |---|---|---|
 | 1 | режим 2 = «собеседник» | «Ты — собеседник и помощник по любым темам… нет доступа к Creo, файлам и базам» |
 | 2 | **ПРАВИЛА в промпт** | `load_skill("D:\AI\repo\IDE\SKILL_ide_noga_health.md") + SKILL_prog_agent_protocol.md` |
-| 3 | заряд знаний | `SKILL_CHARGE.md` (карта скиллов) + `SKILL_CHARGE_START.md` (Creo-старт) |
+| 3 | заряд знаний | `CORE\SKILL_CHARGE.md` (карта скиллов) + `CORE\SKILL_CHARGE_START.md` (Creo-старт) |
 | 4 | **ИНСТРУМЕНТЫ в промпт** | `TR.TOOLS` → `--- ТВОИ ИНСТРУМЕНТЫ ---` + `--- ПРОЧИЕ ИНСТРУМЕНТЫ ---` |
 | 5 | размышления | `think_mode` 0 (запрещены) / 1 (4 строки) / 2 (полно, до N строк) |
 | 6 | **ЖЁСТКИЕ ПРАВИЛА** | «1) ЯЗЫК только рус … 4) НЕ ХВАТАЕТ ДАННЫХ: назови, чего не хватает … не выдумывай» |
@@ -141,7 +141,7 @@ return p.replace("{{PLATFORM_NAME}}",i).replace("{{CWD}}",d).replace("{{CURRENT_
 | правила в промпт | ✅ `{{CLINE_RULES}}` | ✅ MANIFEST + протокол | ✅ (подстановка) |
 | служебная роль | ✅ «You are Cline…» | ✅ «Ты — собеседник…» (mode 2) | ✅ (добавлено 15.10) |
 | обряд «собери контекст → дай план» | ✅ явно | ⚠️ частично (`think_rule` требует 4 пункта) | ✅ (добавлено) |
-| карта скиллов в промпт | ❌ | ✅ `SKILL_CHARGE.md` | ❌ |
+| карта скиллов в промпт | ❌ | ✅ `CORE\SKILL_CHARGE.md` | ❌ |
 | инструменты в промпт | ✅ | ✅ `TR.TOOLS` | ✅ (tools API) |
 | «не выдумывай» | ✅ | ✅ п.4 | ✅ |
 | лимит размышлений | ❌ | ✅ `think_lines_max` | ⚠️ NumPredict 400 |
@@ -280,7 +280,7 @@ D:\AI\                                   <- РАБОЧАЯ ПАПКА Cline (о�
 - Заменить все ссылки `D:\AI\repo\INDEX\find_skill.ps1` -> `tools\agent\skills_index\skills_index.py`.
 - Удалить `D:\AI\repo\INDEX\` целиком (PowerShell-референс; в `repo` не должно быть исполняющих).
 - СДЕЛАНО 15.10.2026: ссылки в `checks\README.md`, `README.md`, `SKILL_stand_single_and_seed.md`,
-  `PROMPT\SKILL_rules_edit_loop_ai.md`, `SKILL_ide_cline_context_mechanism.md` -> заменены.
+  `PROMPT\SKILL_prompt_rules_edit_loop_ai.md`, `SKILL_ide_cline_context_mechanism.md` -> заменены.
 - ОСТАЛОСЬ: `check_3_skills.ps1:90`, `SUITE.md:50,304,312`, `config\paths.ps1:13`,
   `laws\law_04.md:36` (закон — правка ТОЛЬКО с разрешения владельца), `tmp\scripts\_gen_variants.ps1:16`.
 

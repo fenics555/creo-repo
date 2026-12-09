@@ -9,7 +9,7 @@ executor: Kilo
 ---
 # FENnotKVN — карта направления
 
-> Ссылки на закон (`.clinerules` §0); разведка `SKILL_recon.md`, правка `SKILL_edit_gotchas.md` §0.
+> Ссылки на закон (`.clinerules` §0); разведка `CORE\SKILL_core_recon.md`, правка `CORE\SKILL_core_edit_gotchas.md` §0.
 
 ## 1. Домен
 Инструмент обхода DPI. Три ОС-ветки: `windows\|android\|ios\`; списки `shared\lists\`, настройки `settings\`.

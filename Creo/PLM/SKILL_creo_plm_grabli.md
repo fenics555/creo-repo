@@ -3878,7 +3878,7 @@ srf_array (байты файла):  feat_id = 0x63 (99)
 
 
 
-### 📌 ГРАБЛИ №13–№16 (записать в `SKILL_edit_gotchas.md`)
+### 📌 ГРАБЛИ №13–№16 (записать в `CORE\SKILL_core_edit_gotchas.md`)
 
 | # | Симптом | Лечение |
 

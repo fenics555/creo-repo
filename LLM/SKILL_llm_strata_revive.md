@@ -36,7 +36,7 @@ $f=(Get-ChildItem "$env:USERPROFILE\.strata\data\native-instances" | Sort-Object
 2. **Если не отвечает или ошибка:**
    - Проверь процесс: `Get-NetTCPConnection -LocalPort 11510`. Если PID указывает на старый `stand_gateway.py`, убей его.
    - Проверь автозагрузку: `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\stand_gateway.vbs`.
-   - Если файл старый или отсутствует, перепиши его (см. `SKILL_edit_gotchas.md`) для запуска:
+   - Если файл старый или отсутствует, перепиши его (см. `CORE\SKILL_core_edit_gotchas.md`) для запуска:
      `pythonw.exe -X utf8 D:\AI\tools\llm_router\llm_router.py`
    - Запусти `D:\AI\tools\agent\loop_watch\loop_watch_hide.bat` для активации сторожа.
 3. **Результат:** Ответ `200 OK` с JSON-списком моделей.

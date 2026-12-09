@@ -17,7 +17,7 @@ executor: Агент
 ## 1. С ЧЕГО НАЧАТЬ (3 действия)
 
 ```
-ШАГ-1. read_file('D:\AI\repo\CORE\SKILL_anti_hallucination.md')   ← ЛЁГКОЕ + ПОЛЕЗНОЕ
+ШАГ-1. read_file('D:\AI\repo\CORE\SKILL_core_anti_hallucination.md')   ← ЛЁГКОЕ + ПОЛЕЗНОЕ
         (нет источника — нет утверждения; ФАКТ / ПРЕДПОЛОЖЕНИЕ / НЕТ ДАННЫХ; запрет имитации проверки)
 ШАГ-2. shell Select-String -Path 'D:\AI\repo\SKILL_index.md' -Pattern '<ключ задачи>'
         ← НАВИГАЦИЯ ПОИСКОМ (карта 28 КБ — НЕ читать целиком!)
@@ -30,9 +30,9 @@ executor: Агент
 
 | ситуация | файл | цена |
 |---|---|---|
-| **всегда (старт)** | `SKILL_anti_hallucination.md` | ~3 300 ток |
-| **перед правкой `.ps1`** | `SKILL_edit_gotchas.md` (грабли: BOM, кавычки, `;`) | ~2 600 ток |
-| **перед git** | `SKILL_parallel_legs.md` (pathspec, чужой staged) | ~1 500 ток |
+| **всегда (старт)** | `CORE\SKILL_core_anti_hallucination.md` | ~3 300 ток |
+| **перед правкой `.ps1`** | `CORE\SKILL_core_edit_gotchas.md` (грабли: BOM, кавычки, `;`) | ~2 600 ток |
+| **перед git** | `CORE\SKILL_core_parallel_legs.md` (pathspec, чужой staged) | ~1 500 ток |
 | **считаешь файлы** | `Prog\SKILL_prog_count_files_template.md` | ~1 200 ток |
 | **Creo-задача** | `Creo\SKILL_creo_index.md` → подпапка `_INDEX.md` | ~2 500 ток |
 | **карта дома целиком** | ❌ **НЕ читать** — только `Select-String` | 7 160 ток |
@@ -51,7 +51,7 @@ executor: Агент
 ## 4. КУДА СМОТРЕТЬ ДАЛЬШЕ
 
 - **Полная карта** (все домены): `SKILL_index.md` — только `Select-String`.
-- **Заряд знаний** (что обязательно читать): `SKILL_CHARGE.md` / `SKILL_CHARGE_START.md`.
+- **Заряд знаний** (что обязательно читать): `CORE\SKILL_CHARGE.md` / `CORE\SKILL_CHARGE_START.md`.
 - **Протокол Агента** (роль, формат, порядок): `SKILL_prog_agent_protocol.md`.
 - **Выживание в Cline**: `SKILL_ide_local_agent_cline.md`.
 - **Закон дома**: `D:\AI\.clinerules` (главный), `D:\AI\.clinerules` (расширенный).

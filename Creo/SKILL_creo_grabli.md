@@ -640,7 +640,7 @@ open(P, "wb").write(out)
 
 
 
-**Связь:** `SKILL_edit_gotchas.md` §16 — регресс EOL уносит **весь файл** в коммит.
+**Связь:** `CORE\SKILL_core_edit_gotchas.md` §16 — регресс EOL уносит **весь файл** в коммит.
 
 
 
