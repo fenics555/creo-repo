@@ -133,7 +133,7 @@ SCANNER  CONNECTION  GRAPH        (окно: plm_toolwin)
 ### 🔤 КОДИРОВКИ
 - **Текст** (имена моделей, параметры-строки) — **UTF-8** (кириллица читается).
 - **Версия Creo** — `((?:Creo )?[0-9][0-9.]*)` (бывает `4.0`, `Creo 11.0.2.0`).
-- **Раскладка A/B/C** — зависит от версии файла (см. `READ\SKILL_creo_read_core.md`).
+- **Раскладка A/B/C** — зависит от версии файла (см. `Creo\READ\SKILL_creo_read_core.md`).
 
 ---
 
@@ -253,7 +253,7 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
 3. `tools\agent\plm_reader\README.md` (окно + правила обновления).
 4. `tools\agent\plm_reader\STATE.md` (живое состояние).
 5. **Эстафета:** `D:\AI\ЭСТАФЕТЫ\PLN_reaser_28.10.md`.
-6. **Скиллы формата:** `READ\SKILL_creo_dim_nominal.md` · `SKILL_creo_feattype_dict.md` ·
+6. **Скиллы формата:** `Creo\READ\SKILL_creo_dim_nominal.md` · `SKILL_creo_feattype_dict.md` ·
    `SKILL_creo_internal_props.md` · `SKILL_creo_read_mass_double.md` · `SKILL_creo_scanner_engine.md`.
 7. **ЗАКОН:** `Powershell\SKILL_plm_reader_sync.md` — **шару `Z:` не трогать**.
 

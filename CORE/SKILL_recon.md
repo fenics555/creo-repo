@@ -55,6 +55,6 @@ executor: Cline
 - `SKILL_local_agent_cline.md` — режимы ноги и лимиты окна: §1 (экономия контекста), §2.3 (Solo-Chunked). От него зависит бюджет чтения в разведке.
 - `.clinerules` — §КРАСНЫЕ ЛИНИИ (лимиты), §4.2 (`Z:`), §4.7 (анти-петля).
 - `Prog\SKILL_count_files_template.md` — счётчики с диска (чем считать «сколько»).
-- `D:\AI\repo\CLINE\SKILL_cline_session_audit.md` — разбор истории сессии (для проверки петель постфактум).
+- `D:\AI\repo\IDE\cline\SKILL_cline_session_audit.md` — разбор истории сессии (для проверки петель постфактум).
 
 === END ===
