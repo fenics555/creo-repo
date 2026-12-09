@@ -9,7 +9,7 @@ executor: Kilo
 ---
 # ОРКЕСТРАЦИЯ СУБАГЕНТОВ (перед `spawn_agent`)
 
-> Ссылки на закон и соседние скиллы, тело закона НЕ пересказывает (`.clinerules` §0). Регламент ролей и Solo-Chunked — `SKILL_local_agent_cline.md` §2.3; лимиты чтения/правки и «сначала сколько» — `.clinerules` §КРАСНЫЕ ЛИНИИ, `SKILL_recon.md` §0–§3, `SKILL_edit_gotchas.md` §0; адрес файлов — `CORE\CULTURE_files.md`; пороги ноги — `SKILL_noga_health.md` §2.1; Strata (модель/ключ/порт) — `Strata\SKILL_strata_index.md`; пустой вывод — `crash\SKILL_crash_task-localmodel-empty-output.md`.
+> Ссылки на закон и соседние скиллы, тело закона НЕ пересказывает (`.clinerules` §0). Регламент ролей и Solo-Chunked — `SKILL_local_agent_cline.md` §2.3; лимиты чтения/правки и «сначала сколько» — `.clinerules` §КРАСНЫЕ ЛИНИИ, `SKILL_recon.md` §0–§3, `SKILL_edit_gotchas.md` §0; адрес файлов — `CORE\CULTURE_files.md`; пороги ноги — `SKILL_noga_health.md` §2.1; Strata (модель/ключ/порт) — `LLM\strata\SKILL_strata_index.md`; пустой вывод — `crash\SKILL_crash_task-localmodel-empty-output.md`.
 
 ## 1. ДОМЕН
 Направление CLINE: оркестрация диспетчера на локальной модели (Strata / Qwen 3.8). Стыки: STRATA (модель субагента), CRASH (пустой вывод), CORE (адреса).

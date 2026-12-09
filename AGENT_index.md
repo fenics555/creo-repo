@@ -17,7 +17,7 @@ executor: Агент
 ## 1. С ЧЕГО НАЧАТЬ (3 действия)
 
 ```
-ШАГ-1. read_file('D:\AI\repo\SKILL_anti_hallucination.md')   ← ЛЁГКОЕ + ПОЛЕЗНОЕ
+ШАГ-1. read_file('D:\AI\repo\CORE\SKILL_anti_hallucination.md')   ← ЛЁГКОЕ + ПОЛЕЗНОЕ
         (нет источника — нет утверждения; ФАКТ / ПРЕДПОЛОЖЕНИЕ / НЕТ ДАННЫХ; запрет имитации проверки)
 ШАГ-2. shell Select-String -Path 'D:\AI\repo\SKILL_index.md' -Pattern '<ключ задачи>'
         ← НАВИГАЦИЯ ПОИСКОМ (карта 28 КБ — НЕ читать целиком!)

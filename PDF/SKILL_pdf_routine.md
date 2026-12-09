@@ -325,6 +325,6 @@ vrml `26233 б`, dxf3d `52584 б`, pdf с чертежа `калибр.pdf 23305
 
 ## 8. СВЯЗАННОЕ
 `PDF\SKILL_pdf_control.md` (контроль пар, дубли, PDF без модели) ·
-`Creo\SKILL_creo_jlink_direct.md` (прямое управление, конфиг, PDF-раздел) ·
+`Creo\API\SKILL_creo_jlink_direct.md` (прямое управление, конфиг, PDF-раздел) ·
 `D:\AI\tools\agent\creo_pdf\README.md` (окно, приёмка, корзина инструмента) ·
 `D:\AI\PROBA\POLYGON_NOTES.md` §22 · `D:\AI\log\reports\REPORT_pdf_routine_cline_2026-09-23.md`.

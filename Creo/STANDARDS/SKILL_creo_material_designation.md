@@ -313,7 +313,7 @@ executor: Cline
 
 - `STANDARDS\SKILL_material_parameters.md` — форматы `.mtl`/`.mat`, параметры, единицы
 - `STANDARDS\SKILL_creo_crosshatch_material_link.md` — связь материал↔штриховка
-- `repo\SKILL_edit_gotchas.md` — грабли PowerShell/правки файлов
+- `repo\CORE\SKILL_edit_gotchas.md` — грабли PowerShell/правки файлов
 - `D:\AI\ЭСТАФЕТЫ\CREO_MATERIALS.md` — эстафета темы (незавершённое)
 
 

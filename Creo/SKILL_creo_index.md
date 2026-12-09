@@ -1,4 +1,4 @@
-> **ВАЖНО ПЕРЕД КОДОМ:** При написании или правке парсеров > 5 КБ сначала прочитай D:\AI\repo\SKILL_edit_gotchas.md (9  сборка через части и copy /b, запрет old_text > 6 КБ).
+> **ВАЖНО ПЕРЕД КОДОМ:** При написании или правке парсеров > 5 КБ сначала прочитай D:\AI\repo\CORE\SKILL_edit_gotchas.md (9  сборка через части и copy /b, запрет old_text > 6 КБ).
 
 ---
 name: creo-index
@@ -59,7 +59,7 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_davydovka_
 
 **Порядок:** `READ\SKILL_creo_tree_jlink_etalon.md` → `READ\SKILL_creo_read_feature_types.md`
 → `READ\SKILL_creo_feature_tree.md` → `READ\SKILL_creo_feat_defs_deep_dive.md`
-→ `Creo\SKILL_creo_bit_level_anatomy.md`. **Только потом лезть в байты** (грабля §86).
+→ `Creo\READ\SKILL_creo_bit_level_anatomy.md`. **Только потом лезть в байты** (грабля §86).
 
 - **`READ\SKILL_creo_tree_jlink_etalon.md`** (новый, 28.10.2026) — **ЭТАЛОН из живого Creo**:
   `D:\AI\tools\agent\creo_export\tree_probe.bat` даёт `#FEAT <n> <feat_id> TYPE_<код> <имя>`,
@@ -70,7 +70,7 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_davydovka_
   `СКРУГЛЕНИЕ` 4, `ВРАЩЕНИЕ` 1, `ОПОРНАЯ ПЛОСКОСТЬ` 31), английские коды (`cutextrude`) — **0**.
 - **`READ\SKILL_creo_feat_defs_deep_dive.md`** — 🔴 делимитер `FB E3 F7 80` **ОПРОВЕРГНУТ**
   (97 частей против 19 элементов) — `split` по нему НЕ режет фичи.
-- **`Creo\SKILL_creo_bit_level_anatomy.md`** — «**KEYS OVER WINDOWS**»: искать КЛЮЧИ
+- **`Creo\READ\SKILL_creo_bit_level_anatomy.md`** — «**KEYS OVER WINDOWS**»: искать КЛЮЧИ
   (`type\0`, `ref_id\0`, `sub_feat_id\0`), а не окна.
 | `API\` | `SKILL_creojs_api.md` (Creo.JS/`pfc*`), `SKILL_creo_api_ecosystem.md` (каналы: OTK/JLINK/VB/Web.Link/CREOSON) |
 | `DOCS\` | `SKILL_creo_docs_map.md` (где хелпы/PDF/API-руководства в `D:\PTC\CREO12`) |
@@ -104,7 +104,7 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_davydovka_
 | **🏆 КОДЫ ТИПОВ ЭЛЕМЕНТОВ: `feat_defs_<N> − 910 = pfcFEATTYPE`** | `SKILL_GRABLI.md` **§154/§156** | `911→HOLE` · `913→ROUND` · `916→CUT` · `923→DATUM_PLANE` · `927→DRAFT` · `1007→WORKCELL`. Типы = `911…1031`; `1232+` = **`id` записи**, НЕ тип (§157) |
 | **🏆 НОМИНАЛ РАЗМЕРА ЧИТАЕТСЯ ИЗ ФАЙЛА — `2F B1 B2`** | `READ\SKILL_creo_dim_nominal.md` **+ §173** | Формат: в файле `2F <B1> <B2>` → double `40 <B1> <B2> 00 00 00 00 00` (B1<0x40 → lead 0x3F). **Подтверждено:** `2F 4A 00`=**52.0** (=J-Link `d9 val=52.0`) · 32.0 · 18.0 · 14.5 · 360.0 · 8.0 · **1.3975/224.75/381.0** (литейка). Секция `#BasFullData→dim_array`; **`feat_id` = привязка размера к элементу**; **`tol_class` = КВАЛИТЕТ**. Число ТОЧНОЕ (§165) |
 | **🔥 ВНУТРЕННИЕ `PRO_MP_*` (42) + ОКНО «ПОСТРЕГЕНЕРАЦИИ»** | `READ\SKILL_creo_internal_props.md` **+ §174** | 42 внутренних параметра (MASS·VOLUME·AREA·DENSITY·COGX/Y/Z·CSYS·INERTIA_ORIGIN·IXX…IZZ·TRF_11…43·ALT_*) — **читаются из файла**. **ОКНО ПОСТРЕГЕНЕРАЦИИ найдено:** `chg_param_arr → feat_id·feat_type·name → old_state(p_val) → new_state(p_val)` = **ЧТО ИЗМЕНИЛОСЬ**. ⚠️ слов `relation`/`equation` в файле **0** — искать по `chg_param_arr`/`param_restr_entry` |
-| **🏛️ PLM-РИДЕР: АРХИТЕКТУРА + ЗНАНИЯ + ГРАБЛИ (главный скилл темы)** | `Creo\SKILL_creo_plmreader.md` | **4 инструмента** (Database · SCANNER · CONNECTION · GRAPH, write-isolation) · **схема 19 таблиц** · **открытия Creo** (§65·§107·§167·§171·§173·§174) · **9 граблей** (G1–G9: «скан не работал» · health · 30–45 проходов) · **правила кода** (комментарии 2 вида · блоки `[ВРЕМЕННО]` · бесшовность GitHub) · **план перехода** (0–8: скилл → замер → scanner_new → сравнение → переключение → худение engine → Database → построитель) |
+| **🏛️ PLM-РИДЕР: АРХИТЕКТУРА + ЗНАНИЯ + ГРАБЛИ (главный скилл темы)** | `Creo\PLM\SKILL_creo_plmreader.md` | **4 инструмента** (Database · SCANNER · CONNECTION · GRAPH, write-isolation) · **схема 19 таблиц** · **открытия Creo** (§65·§107·§167·§171·§173·§174) · **9 граблей** (G1–G9: «скан не работал» · health · 30–45 проходов) · **правила кода** (комментарии 2 вида · блоки `[ВРЕМЕННО]` · бесшовность GitHub) · **план перехода** (0–8: скилл → замер → scanner_new → сравнение → переключение → худение engine → Database → построитель) |
 | **🏆 ЕДИНЫЙ СКАНЕР ДОМА `engine.py` — что читает/пишет** | `READ\SKILL_creo_scanner_engine.md` **+ §172** | `engine.py` (227 КБ) пишет **11 таблиц** за 1 чтение: snapshots · params · history · health · links · derived · props · family · folders · changes · meta + **превью**. Готовые функции: `scan_item` · `creo_params` · `family_of` · `creo_history` · **`creo_health`** (замер: `reg_status=102`→«требует регенерации»!) · `merge_base_parts` · `asm_components` · `save_media`. **ПРАВИЛО: новый канал = НОВАЯ ФУНКЦИЯ В ДВИЖКЕ, не отдельный скрипт** |
 | **СЛОВАРЬ: `pfcFeature.h` (живой)** | `D:\PTC\CREO13\...\otk\otk_cpp\include\pfcFeature.h` | 20 038 Б, enum `pfcFeatureType` = 314 имён (FEATTYPE = 280). **Три шкалы:** API 0…279 · файл 911…1031 (−910) · `TYPENUM` Creo 10…100 |
 | **НАЙДЕНО: связи и статус В ФАЙЛЕ (C API не нужен)** | `SKILL_GRABLI.md` **§152** | `num_parents`/`parents_checksum` — в **`VisibGeom`** (литейка = **11 родителей**); `is_item_alive` = `01`; `ref_models_data` = ссылка (`e1`) |

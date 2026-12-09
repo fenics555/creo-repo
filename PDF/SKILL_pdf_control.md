@@ -74,5 +74,5 @@ executor: Cline---
    находка — ложная. Перед уборкой смотреть поле «Папка PDF»: пустое — можно убирать; задано — нельзя.
 
 ## 7. СВЯЗАННОЕ
-`PDF\SKILL_pdf_routine.md` (вывод/обновление PDF) · `Creo\SKILL_creo_jlink_direct.md` ·
+`PDF\SKILL_pdf_routine.md` (вывод/обновление PDF) · `Creo\API\SKILL_creo_jlink_direct.md` ·
 `D:\AI\tools\agent\creo_pdf\README.md` (кнопки, дизайн окна, приёмка) · индексы `PDF\SKILL_pdf_index.md`.

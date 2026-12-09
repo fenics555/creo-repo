@@ -140,7 +140,7 @@ D:\AI\ЭСТАФЕТЫ\ESTAFETA_<ТЕМА>.md   — снимок состоян�
 *   `D:\AI\repo\SKILL_start_prompt.md` — сборка стартового промпта для новой ноги (формат, 7 блоков); эстафета обязана его приложить;
 *   `D:\AI\repo\agents\SKILL_authoring_standard.md` — структура скиллов (в т.ч. Паттерн 4 «связи»); нужен на шаге «обновить профильные скиллы»;
 *   `D:\AI\repo\CORE\CULTURE_files.md` — адреса дома (куда что кладётся);
-*   `D:\AI\repo\SKILL_edit_gotchas.md` — правка кириллицы (только `editor`);
+*   `D:\AI\repo\CORE\SKILL_edit_gotchas.md` — правка кириллицы (только `editor`);
 *   образец формы — `D:\AI\ЭСТАФЕТЫ\PDM_CONSOLE.md`.
 *   (предусловия — `SKILL_noga_health.md`, `SKILL_parallel_legs.md` — вынесены в голову, выше.)
 

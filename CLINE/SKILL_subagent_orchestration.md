@@ -1,1 +1,0 @@
-> УКАЗАТЕЛЬ (п.7): перенесён в `D:\AI\repo\IDE\SKILL_subagent_orchestration.md` — читай там.

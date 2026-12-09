@@ -581,7 +581,7 @@ PRO_UNIT_MASS · PRO_UNIT_LENGTH · PRO_UNIT_SYS
 ## 7. СВЯЗАННЫЕ СКИЛЛЫ
 
 - `Creo\READ\SKILL_creo_materials.md` — что читается из файла МОДЕЛИ (`PTC_SYSTEM_MTRL_PROPS`, плотность, фильтры).
-- `Creo\SKILL_materials_creo_detailed.md` — конспект Simulate-параметров (модули STATIC/PLASTICITY/FATIGUE/DESTRUCTION).
+- `Creo\STANDARDS\SKILL_materials_creo_detailed.md` — конспект Simulate-параметров (модули STATIC/PLASTICITY/FATIGUE/DESTRUCTION).
 - `Creo\STANDARDS\CARDS\MATERIALS_INDEX.md` — карточки 20 марок (`*.json`).
 - `Creo\SKILL_creo_file_reading.md` §8.7.5 — `config.pro` и пути склада.
 - Инструмент чтения дома: `D:\AI\tools\agent\plm_reader\`.
