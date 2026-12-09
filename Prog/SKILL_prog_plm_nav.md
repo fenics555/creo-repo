@@ -123,5 +123,20 @@ def docx_bytes(title, rows):
   `console.error = 0`.
 - V228: `APP_VERSION`, `tool.json.version`, `version.json schema=7`; pre-push `bridge_check` + smoke.
 
+## 8. Суточный планировщик `plm_scheduler.py` (09.12.2026)
+
+- Файл расписания: `D:\AI\tools\agent\data\plm_schedule.json`; элемент
+  `{id,time:"HH:MM",enabled,tasks,last_run,last_status}`.
+- Задачи: `scan`, `build_links`, `graph_build`, `db_worker`, `auto_maintain`, `doctor`.
+- Tick: фоновой поток 20 с; запуск только если `time == HH:MM` и `last_run` не начинается с
+  `today HH:MM` (один раз в минуту, без дублей). Только локальная БД; `Z:/UNC` запрещены.
+- CLI: `python -m plm_scheduler --list|--add HH:MM task1,task2|--remove ID|--run-now ID`.
+- HTTP: `GET/POST /api/plm/schedule`, `DELETE /api/plm/schedule/<id>`,
+  `POST /api/plm/schedule/<id>/run` с обязательным `apply=true`.
+- Адаптер подпрограммы: команды `schedule_list`, `schedule_run` (`plm_api_adapter.py` + `tool.json`).
+- UI `/plm/`: режим «Планировщик» — время, чекбоксы задач, таблица, «Запустить»/«Удалить».
+- Проверка: `smoke_plm_nav.py` делает `schedule_add/list/remove`; `run-now` для `doctor` — `OK`.
+- Тикер стартует из `agent.py`; `PLM_SCHED_TICK=0` отключает для тестов.
+
 **Стоп-лист:** не писать в БД PLM из UI; не трогать `Z:\`; не запускать `migrate` без `--db`; не выдумывать
 статусы/поля; не грузить все BLOB/узлы в браузер.

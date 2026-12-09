@@ -339,6 +339,16 @@ $txt = [IO.File]::ReadAllText($p, [Text.Encoding]::UTF8)
 **ГРАБЛИ:** `-replace` в PowerShell регистронезависим; для точной замены использовать `-creplace`.
 Дробные числа — `InvariantCulture` (§21); кириллица в консоли — артефакт вывода (§4.4).
 
+## 30. POWERSHELL `-replace` С `\n` — ЛИТЕРАЛ, НЕ ПЕРЕНОС (09.12.2026)
+
+`$s.Replace('a','a\nb')` / `-replace` в PowerShell оставляет **два символа** `\` + `n`, а не перевод
+строки. В `.py`/`.js` это даёт синтаксическую ошибку или строку-комментарий (факт: `smoke_plm_nav.py`,
+`plm.js`). Для реального переноса:
+
+- в PowerShell double-quoted: ``"a`nb"`` (backtick-n), не `"a\nb"`;
+- надёжнее — править через `edit`-инструмент/`[IO.File]::WriteAllText` с готовым текстом;
+- после замены — `node --check` / `py_compile` и поиск литерала `\n`.
+
 ## РОДСТВЕННЫЕ СКИЛЛЫ
 - `LLM\SKILL_llm_ollama_index.md` — окно модели (`predict`/`ctx`/`timeout`): сверить лимиты перед запуском (§28 п.5). НЕ про правку файлов — про параметры прогона.
 - `Powershell\SKILL_powershell_plm_reader_sync.md` — закон шары `Z:` (PLM Reader): агенты не трогают её ни в каком виде (`.clinerules` §4.2). Граница: правка, задевающая `Z:\...\plm_reader`, — вне этого скилла.

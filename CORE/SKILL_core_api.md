@@ -398,6 +398,19 @@ wildcard GET/POST/DELETE — по одному запросу; `git diff` по r
 DELETE без `ROUTES_DELETE` → 405; чтение body дважды (`rfile.read`) → пустой JSON. Контракт уровня —
 `web\registry.py` + `CORE\SKILL_core_api.md`; писать хендлеры в `plm_nav_api.py` и не дублировать движок.
 
+## CHECKS API: `fix` остаётся в движке, наружу — `fixable` (09.12.2026)
+
+`checks.py` может хранить в паспорте проверки **callable** `fix` для автоисправления. Его **нельзя**
+отдавать в `GET /api/checks`: `json.dumps` падает `Object of type function is not JSON serializable` → 500.
+Правильно:
+
+- `checks.registry()` исключает `fix` и отдаёт `fixable: bool`;
+- сама функция остаётся в `CHECKS` и вызывается только через `POST /api/checks/apply {"id": "..."}`;
+- `run_one()` добавляет `fixable` в строки прогона;
+- в UI кнопка «Исправить (Apply)» показывается только при `fixable`.
+
+Проверка: `GET /api/checks` → 200 JSON; `POST /api/checks/apply` без `fix` → честный `400`.
+
 ## РОДСТВЕННЫЕ СКИЛЛЫ
 
 - **`CORE\SKILL_core_edit_gotchas.md`** — правка файлов дома (якоря, лимиты 5 КБ, кодировки). НЕ про архитектуру API.
