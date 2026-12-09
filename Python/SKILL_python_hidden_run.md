@@ -4,7 +4,7 @@ system: Python
 description: Use when: GUI/демон на pythonw, запуск через .bat, subprocess на Windows — висящие или мигающие чёрные окна консоли. Стандарт тихого запуска.
 when: pythonw, bat, start, cmd.exe окно, мигает, консоль, CREATE_NO_WINDOW, RunAs, UAC, WindowStyle Hidden, subprocess.Popen, subprocess.run, netsh, taskkill
 priority: critical
-date: 03.12.2026
+date: 09.12.2026
 executor: Kilo
 ---
 # СТАНДАРТ ТИХОГО ЗАПУСКА В WINDOWS (03.12.2026, живой — FENnotKVN)
@@ -12,8 +12,15 @@ executor: Kilo
 > Закон не пересказан; это правило направления. Правка — `SKILL_edit_gotchas.md` §0.
 
 ## 1. .bat для GUI и демонов Python
-- ЗАПРЕЩЁН запуск `python.exe` из .bat без `start ""` — окно висит и виден консольный хвост.
-- ТОЛЬКО: `start "" pythonw.exe "%~dp0script.py" %*` и `exit /b` (без ожидания завершения).
+- **ЖЁСТКИЙ ЗАПРЕТ (09.12.2026, владелец):** GUI-интерфейсы (`*_gui.bat`, лаунчеры программ,
+  ярлыки) и фоновые демоны ЗАПРЕЩЕНО запускать консольным `python.exe` / `py.exe` без закрытия
+  консоли — именно это даёт чёрные окна позади PLM Reader и подпрограмм.
+- **ЕДИНЫЙ ШАБЛОН для всех GUI- и фоновых .bat:**
+  `start "" pythonw.exe -X utf8 "%~dp0<script>.py" %*` + `exit /b` (без ожидания, без `timeout`).
+- **CLI-диагностика и скрипты:** вывод перенаправлять в лог-файл и читать лог
+  (`python.exe ... > "%~dp0log.txt" 2>&1`), а не открывать чёрное окно.
+- **ЗАПРЕТ `cmd /c *.bat`**, если внутри батника есть `start ""` без `/B` и без `pythonw.exe` —
+  такой вызов оставляет/плодит консольное окно.
 
 ## 2. UAC из .bat
 - НЕ перезапускать сам .bat (плодит второе окно cmd.exe).
