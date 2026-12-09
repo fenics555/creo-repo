@@ -308,6 +308,59 @@ README подпрограммы вставляется блок из **двух 
 **Правило:** блок обязателен в README **каждой** программы класса Р; в старых README — дописать при
 первом касании. Проверка «у кого есть API» — быстрый обход папок агента (искать `*_api.py`).
 
+## 🚀 ПРЯМОЕ УПРАВЛЕНИЕ ЧЕРЕЗ АГЕНТА: ЗАПУСК ЛЮБОЙ ПРОГРАММЫ (09.12.2026)
+
+Три моста дома и их честные зоны:
+
+| Мост | Что делает | Руки Агента |
+|---|---|---|
+| **CLI** | движок/бат программы в фоне, журнал запуска | `prog_run(program,args)`, `prog_state` |
+| **GUI** | видимое окно программы (в нём же живёт API-поток) | HTTP `/tool wiz_run_gui`, `GET /api/subprograms` |
+| **API** | `api\in\*.json` → программа → `api\out\*.json` + `_api_journal.log` | `api_call`, `api_schema`, `prog_bridge_call` |
+| **HTML** | витрина v16 (порт 8765) и отчёты программы | `ui\index.html`, `/router/`, README/логи/отчёты |
+
+**СТАРТ ЛЮБОЙ ПРОГРАММЫ БЕЗ ОКНА (главный механизм):**
+`prog_api_start(program)` поднимает `prog_host.py <id>` — headless-хост находит `<id>_api_adapter.py`
+(или первый `*_api_adapter.py` папки), вызывает `build_api().start()` и держит поток. Команды идут
+штатным транспортом `api\in|out`; ответ читается из `api\out`. `prog_api_state` показывает адаптер,
+PID моста, окно и CLI; `prog_api_stop` гасит только мост, окно не трогает. `prog_bridge_matrix` —
+матрица всех программ (tool.json, `commands`, адаптер, GUI, живой мост).
+
+**Один исполнитель (закон):** если окно программы уже живёт (PID в `programs.json`), headless-хост
+не поднимается — API-поток уже в окне. Два поллера `api\in` = двойное исполнение команд, это запрещено.
+
+**Вызов в один шаг:** `prog_bridge_call(program, cmd, params, start=1)` сам поднимает мост, если его
+нет, затем зовёт `api_tools.api_call(...)`. В витрине это кнопки «API-мост / Стоп моста» и быстрые
+команды программы (из `tool.json commands` + связанные read-инструменты Агента).
+
+**Как смотреть с ОБЕИХ сторон:**
+- со стороны Агента: `GET /api/subprograms` (карточки), `POST /tool {name:api_call,...}`,
+  `POST /api/subprograms/<id>/run|apply`, `/api/omni/logs|reports|settings`;
+- со стороны программы: `api\in\<name>.json` (что пришло), `api\out\<name>.json` (что ушло),
+  `api\out\_api_journal.log` (время/команда/ошибка), вкладка «API» её GUI, `.busy`/`.bad` захват;
+- со стороны процесса: `prog_state`, `tasklist /FI "PID eq <pid>"`, лог `D:\AI\log\bridge\<id>_api.log`.
+
+**Чтение / правка / обратная связь:** read-команды (`status`, `settings_get`, `log_list`, `log_tail`,
+`db_info`, `db_view`, `db_query`, `schema`, `ping`) — свободно. Write (`settings_set`, `db_export`,
+`run` с записью) — только `"apply": true`; настройки — через реестр программы с бэкапом `.pre_`.
+Ответ всегда JSON в `api\out`; ошибка — честный `ok:false/code`, а не 200-успех.
+
+**Варианты тестов при прямом управлении (минимум 8):**
+1. `schema`/`ping` через `prog_bridge_call(start=1)` — мост поднялся, команды видны.
+2. `status` — сверка settings-путей и версии.
+3. `settings_get` → `settings_set` тестового ключа с `apply:true` → `settings_get` → вернуть исходное.
+4. `log_list` → `log_tail` — чтение журнала без окна.
+5. `db_info`/`db_view`/SELECT-`db_query` — БД только ro.
+6. Файловый тест: вручную положить `api\in\probe.json` (`{"cmd":"status"}`) → дождаться `api\out\probe.json`.
+7. Конкурентность: два вызова подряд — ответы разными именами, журнал без потерь; повтор с GUI-окном
+   должен дать отказ «окно уже работает», а не второй поллер.
+8. Обрыв: `prog_api_stop` → `status` даёт честный «мост не запущен»; `prog_api_start` снова поднимает.
+9. Витрина: протухший токен → вход; выбор программы → README/настройки/логи только её (без чужих полей).
+
+**Грабли:** не запускать `*_api_adapter.py` как скрипт (он только собирает команды — нужен хост);
+не писать в `api\in` мимо каркаса (ротор/чистка — закон писаря); не держать второй мост рядом с окном;
+после перезапуска Агента мост остаётся жив (PID в `data\bridge_hosts\<id>.json`) — гасить явно.
+
 ## CLI-МОСТ ПОДПРОГРАММ (UP-017.3, нога 12)
 
 Data-команды CLI — только через реестр-контракт `cli_call` (`ctl.py:264`), диспетчер `sub` (`ctl.py:345–381`); прямые вызовы `*_tools.py` запрещены; `up/down/status` — сервисный слой портов/pid (UP-011). Ручки: ping/status/settings_get/settings_set/settings_export/db_view/db_export/log_tail/run/apply по `frame_reference.json`.
