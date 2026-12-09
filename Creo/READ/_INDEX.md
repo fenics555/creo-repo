@@ -212,3 +212,22 @@ SHA-256; тяжёлые ветки — **zlib level=9** (1,7×). Провере�
 3. **Вычёркивание по одному примеру** — та же ошибка, что и догадка по совпадению.
 4. **Сверять модели по MD5**, не по имени (`part_test` = `23-1017gri-01`).
 5. **Перед коммитом** — `git diff --cached --name-only`.
+
+## Дозарегистрировано 09.12.2026 (финальная сверка, ранее не в индексе)
+
+- `SKILL_creo_asm_mfg.md` — SKILL: СБОРКИ (`.asm`) И МАНУФАКТУРИНГ (`.mfg`) — КАРТА И ДАННЫЕ
+- `SKILL_creo_bodies_materials.md` — SKILL: ТЕЛА И МАТЕРИАЛЫ ДЕТАЛИ — ПОЛНАЯ МОДЕЛЬ (открытие 30.10.2026)
+- `SKILL_creo_feattype_dict.md` — SKILL: СЛОВАРЬ ТИПОВ ЭЛЕМЕНТОВ `pfcFEATTYPE` — ИМЯ ЧИТАЕТСЯ ИЗ ФАЙЛА
+- `SKILL_creo_fields_ru.md` — SKILL: СЛОВАРЬ ПОЛЕЙ CREO → РУССКИЙ (карта данных для ПЛМ)
+- `SKILL_creo_geom_extraction.md` — Извлечение геометрических параметров и размеров из файлов Creo
+- `SKILL_creo_materials.md` — SKILL: МАТЕРИАЛЫ Creo 7.0+ — ВНУТРЕННИЙ `PTC_SYSTEM_MTRL_PROPS` (открытие 30.10.2026)
+- `SKILL_creo_meta_records.md` — Разбор мета-записей e1 f1, связывающих логические имена (pointers/tabs) с физическими секциями через разделители e3.
+- `SKILL_creo_not_parsed.md` — SKILL: ЧТО В CREO-ФАЙЛАХ **НЕ РАЗОБРАНО** (реестр «на потом»)
+- `SKILL_creo_protocol_decoder.md` — 🛠️ SKILL: Creo Protocol Decoder (Deep Binary Forensics)
+- `SKILL_creo_raw_extraction.md` — Философия и методология "чтения в лоб" бинарных файлов Creo (DNA Extraction).
+- `SKILL_creo_read_relations_family.md` — ИЗВЛЕЧЕНИЕ Relations, Family Table и внешних ссылок (MdlRefInfo) напрямую из бинарного файла.
+- `SKILL_creo_scan_scheme.md` — SKILL: СХЕМА СКАНЕРА — ДВА ХОДА (RAM → БАЗА) + РЫЧАГ ОТЛАДКИ
+- `SKILL_creo_structural_recon.md` — Use when: нужно провести структурный анализ неизвестного файла Creo (.prt, .asm, .drw, .mfg) для построения полной карты
+- `SKILL_creo_toc_map.md` — SKILL: КАРТА ФАЙЛА `#UGC_TOC` — ЧИТАТЬ СВЕРХУ ВНИЗ (закон владельца)
+- `SKILL_creo_toc_navigation.md` — Навигация по секциям Creo файлов через парсинг TOC (#UGC_TOC)
+- `SKILL_creo_uniqueness.md` — SKILL: МОДЕЛЬ УНИКАЛЬНОСТИ — ОДНОИМЁННЫЕ ФАЙЛЫ В РАЗНЫХ ПАПКАХ

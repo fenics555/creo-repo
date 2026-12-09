@@ -11,7 +11,7 @@ executor: Cline
 # ЭТАЛОН: ПРУЖИНА РАСТЯЖЕНИЯ (TENSION SPRING)
 
 ## 0. КОНСТАНТЫ (CONST_)
-/* G и τ — из канон-таблицы Инженерные/SKILL_materials_reference */
+/* G и τ — из канон-таблицы Инженерные/SKILL_engineering_materials_reference */
 IF INPUT_MATERIAL == "AISI_302"
 CONST_G_MODULUS = 68000
 CONST_TAU_ALLOW = 650

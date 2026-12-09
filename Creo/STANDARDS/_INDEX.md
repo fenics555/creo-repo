@@ -21,3 +21,8 @@ priority: medium
 - `SKILL_creo_parameters.md` — описание параметров моделей, связь с отношениями и штампом
 - `SKILL_creo_crosshatch_material_link.md` — связь материалов и штриховки
 
+
+
+## Дозарегистрировано 09.12.2026 (финальная сверка)
+
+- `SKILL_creo_cards_audit_2026-10-21.md` — АУДИТ КАРТОЧЕК МАТЕРИАЛОВ CREO (21.10.2026)

@@ -29,6 +29,7 @@ date: 30.11.2026
 - **Здоровье ноги (самопередача):** `IDE\SKILL_ide_noga_health.md` — **critical**, шкала окна от `MAX_CTX` (§2.1: 45/70/80%, зоны ЗЕЛЁНАЯ/ЖЁЛТАЯ/ОРАНЖЕВАЯ/КРАСНАЯ), страховочные пороги вызовов (40 / 55 / 70), три признака деградации, учёт сжатий, футер `[НОГА: ...]`.
 - **План и Эстафета (дорожная карта и передача смены):** `IDE\SKILL_ide_handover.md` — **critical**, триггеры `ПЛАН` / `СДЕЛАЙ ПЛАН` и `ЭСТАФЕТА` / `передай ногу`; адреса `D:\AI\ЭСТАФЕТЫ\PLAN_<ТЕМА>.md` и `ESTAFETA_<ТЕМА>.md`, обязательный состав из 10 пунктов; передача всех открытий и предложений по скиллам — §3 п.5 и §5 (БРАК при отсутствии).
 - **Стартовый промпт для новой ноги:** `IDE\SKILL_ide_start_prompt.md` — **critical**, сборка самодостаточного промпта (7 блоков, шаблон, анти-паттерны); НЕ путать с эстафетой.
+- **Kilo Code — индекс направления:** `IDE\SKILL_ide_kilo_index.md` — мост к закону (`AGENTS.md`), `.kilo`, отличия от Cline.
 - **Замер окна ноги (единая точка IDE):** `IDE\SKILL_ide_window_measure.md` — high, Cline: `.cline\sessions` + `globalState.json`; Kilo Code: `kilo.db` mode=ro `step-finish`; пороги — дом `IDE\SKILL_ide_noga_health.md` §2.1.
 - **Крахи и сбои:** `crash\SKILL_crash_constitution.md` (закон, шаблоны экземпляра и передачи) + `crash\SKILL_crash_index.md` (список всех крах-скиллов по группам). **Канон имени крах-скилла (09.12.2026):** `SKILL_crash_<симптом>.md`; проверка `dev\skills_check.py` для `crash\` — по этому шаблону (поля `executor`/`ОШИБКА` — рекомендательные).
 - **Подсчет файлов и строк:** `Prog\SKILL_prog_count_files_template.md` — **critical**, счет только программным счетчиком с диска.
@@ -83,7 +84,7 @@ date: 30.11.2026
 - `Prog\SKILL_prog_unit_testing.md` (юнит-тесты на изолированных копиях).
 - `Prog\SKILL_prog_calc_script_architecture.md` (архитектура расчетных скриптов).
 - **Указатели в `Prog\` (1 строка):** `crash\SKILL_editor_too_large.md`, `IDE\SKILL_ide_local_agent_cline.md`. (`Prog\SKILL_prog_agent_protocol.md` — теперь тело протокола агента, перенесено из корня.)
-- **Команды запуска и консоли:** `Powershell\SKILL_powershell_index.md` (`SKILL_ps51_gotchas`, `SKILL_plm_reader_sync`), `Python\SKILL_python_index.md` (`SKILL_plm_reader_commands`).
+- **Команды запуска и консоли:** `Powershell\SKILL_powershell_index.md` (`SKILL_powershell_ps51_gotchas`, `SKILL_powershell_plm_reader_sync`), `Python\SKILL_python_index.md` (`SKILL_python_plm_reader_commands`).
 - `IDE\SKILL_ide_PLAN_AUTO.md` (исполнение утверждённого плана: baseline + CR, паспорт пункта, маршрутизатор ошибок, антипетля, развилки А/Б, ревью кода, релизный чек-лист с evidence; дополнение к SKILL_ide_handover.md.)
 
 ---
@@ -108,7 +109,7 @@ date: 30.11.2026
 - **Архив B&W/ОКНА (урна):** `D:\AI\log\urn\repo_cleanup_2026-12-09\B&W\` и `...\ОКНА\` — исторические конспекты (плагины SMART*, 52 проверки SMARTUpdate, дизайн окон). Не руководство: взятое в развитие зафиксировано в `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_EVOLUTION.md`, живой стандарт окон — `Prog\SKILL_prog_windows_gui.md`.
 - **Трейлы (`Трейлы\`):** `Трейлы\SKILL_trails_index.md` (журнал сессий Creo `TRAIL_JOURNAL.md`).
 - **Локальные модели (узел `LLM\`, плоский):** `LLM\SKILL_llm_ollama_index.md` (**critical**, раннер Ollama), `LLM\SKILL_llm_ollama_answer_measurement.md`, `LLM\SKILL_llm_ollama_answer_vs_thinking.md`, `LLM\SKILL_llm_ollama_num_predict_for_reasoning_models.md`, `LLM\SKILL_llm_ollama_vram_orphan_runners.md`, `LLM\SKILL_llm_ollama_model_size_and_arch_selection.md`; Strata — `LLM\SKILL_llm_strata_index.md`, `LLM\SKILL_llm_strata_revive.md`. (Папки `OLAMA\` и `Strata\` ликвидированы 09.12.2026.)
-- **Проектирование промптов (`PROMPT\`):** `PROMPT\SKILL_prompt_index.md` (указатель правил проектирования промптов).
+- **Проектирование промптов (`PROMPT\`):** `PROMPT\SKILL_prompt_index.md` (указатель правил проектирования промптов); также `PROMPT\SKILL_prompt_rules_edit_loop_ai.md` (правила правки промптов/правил ИИ).
 - **DPI-обход (`FENnotKVN\`):** `FENnotKVN\SKILL_fennotkvn_index.md` (архитектура 3 ОС, движки ciadpi/winws, формат strategies.json, маркер NEED_ENGINE_UPDATE); находки — `FENnotKVN\SKILL_fennotkvn_findings.md` (свободные туннели, поведение линии, аудит).
 
 ---

@@ -25,7 +25,7 @@
 - windows_gui · черновик · **окна программ дома (tkinter)**: каркас, дизайн-константы, закон
   потоков, README-кнопка и СТОП как обязательные элементы, карта 14 живых окон, 6 долгов,
   идея `ui_common.py` + `win_check.py` · из конспекта `repo\ОКНА\STUDY_NOTES.md`, тело —
-  `repo\ОКНА\SKILL_windows_gui.md` (в `SKILL_CHARGE` пока не внесён)
+  `repo\ОКНА\SKILL_prog_windows_gui.md` (в `SKILL_CHARGE` пока не внесён)
 - bw_plugins · готов · **плагины B&W (SMART\*) к Creo**: 15 модулей, канал `protkdat` (как VERICUT),
   лицензия FlexNet:6501, установка в 4 шага; под CREO13 подходят только 3 модуля из 15;
   SMARTHolechart работает с `.hol`-таблицами отверстий дома · из конспекта `repo\B&W\`,

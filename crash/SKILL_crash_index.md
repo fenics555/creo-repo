@@ -157,3 +157,8 @@ executor: Cline
 *   `SKILL_crash_task_router_passthrough_empty_result` — субагент в `task` завершается `completed`, но `task_result` пуст при малой порции из-за бага tool-passthrough у llm_router; связан с `task-localmodel-empty-output`; ПОВТОРЫ: 1.
 
 === END ===
+
+
+## Дозарегистрировано 09.12.2026 (финальная сверка)
+
+- `SKILL_crash_python_mass-script-drops-def-headers.md` — Use when: массовый скрипт правки по def-блокам пишет только тело функции, теряя строку def — файл падает с IndentationEr
