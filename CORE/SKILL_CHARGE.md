@@ -3,12 +3,12 @@ name: CHARGE
 system: ЗНАНИЯ
 description: Use when: карта скиллов репо — что есть и когда брать (сборка dev\skills_charge.py)
 when: карта скиллов, заряд знаний, какие скиллы есть, индекс скиллов
-date: 09.12.2026 14:23
+date: 09.12.2026 15:05
 ---
 
 # ЗАРЯД ЗНАНИЙ АГЕНТА (карта скиллов репо)
 
-**Собрано:** 09.12.2026 14:23 · скиллов: 284
+**Собрано:** 09.12.2026 15:05 · скиллов: 285
 
 **Как этим пользоваться (агенту).** Это КАРТА: здесь каждый скилл одной строкой — «что это и когда брать».
 Тела скиллов в промпт не грузятся: нужный открывается `search_kb` (поиск) или `read_file` (по пути).
@@ -177,7 +177,7 @@ date: 09.12.2026 14:23
 - `Powershell\SKILL_powershell_plm_reader_sync.md` — Use when: PLM Reader и шара Z: — КТО имеет право трогать шару (закон владельца 14.10.2026) · когда: plm_reader, шара, Z:, CREO-START, sync_to_share, sync_check, синхронизация на ш…
 - `Powershell\SKILL_powershell_ps51_gotchas.md` — Use when: PowerShell-скрипт падает с ошибкой парсинга, не запускается или ломается на кириллице · когда: powershell, ps1, кириллица, UTF-8, encoding, кодировка, ExecutionPolicy, Bypass…
 
-## Prog (16)
+## Prog (17)
 - `Prog\SKILL_prog_agent_memory.md` — ## КОНЦЕПЦИЯ · когда: memory, context, long-term, agent, state, management, letta, memgpt, stateful
 - `Prog\SKILL_prog_agent_protocol.md` — Протокол инженера-напарника для агента: роль, русский язык, формат один блок [TOOL]/[ANSWER], против выдумыва… · когда: протокол агента, напарник, [ANSWER], [TOOL], формат ответа, агент Ollama
 - `Prog\SKILL_prog_automated_validation.md` — ## КОНЦЕПЦИЯ · когда: lint, format, check, validate, verify, clean, type-check, static-analysis, pre…
@@ -194,6 +194,7 @@ date: 09.12.2026 14:23
 - `Prog\SKILL_prog_tool_routing.md` — Маршрутизация инструментов агента по намерениям: карта по намерениям, безопасный выбор, антипримеры · когда: Всегда перед выбором инструмента. При любом запросе пользователя.
 - `Prog\SKILL_prog_tool_template.md` — Use when: создаётся или правится программа-инструмент дома — обязательный состав и вид окна · когда: новый инструмент, окно, ридми, кнопка ридми, лог, время работы, настройки, слои…
 - `Prog\SKILL_prog_unit_testing.md` — ## КОНЦЕПЦИЯ · когда: test, jest, unit-test, coverage, mock, matcher, assertion, suite, describe, bef…
+- `Prog\SKILL_prog_windows_gui.md` — Use when: создаётся или правится Tkinter-окно программы дома — единый каркас ui_common, потоки, дизайн-конста… · когда: окно программы, gui.py, tkinter, ui_common, make_root, minsize, Thread, root.af…
 
 ## PDF (3)
 - `PDF\SKILL_pdf_control.md` — Use when: нужно проверить PDF-хозяйство — дубли PDF, PDF не рядом со своим чертежом, PDF без модели (документ… · когда: дубли pdf, не рядом, pdf без модели, документация, корзина инструмента, пары, c…

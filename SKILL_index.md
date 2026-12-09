@@ -103,9 +103,9 @@ date: 30.11.2026
 ### 4. PDF, Web, Интерфейсы и Спецнаправления
 - **PDF (`PDF\`):** `PDF\SKILL_pdf_index.md` (вход), `PDF\SKILL_pdf_routine.md` (**critical**, вывод и обновление PDF чертежей), `PDF\SKILL_pdf_control.md` (**high**, контроль дублей и пар).
 - **Web и Визия (`Web\`):** `Web\SKILL_web_index.md`, `SKILL_web_vision_limits.md` (границы чтения сайтов и изображений).
-- **Окна GUI (`ОКНА\`):** `ОКНА\SKILL_windows_gui.md` (каркас tkinter, потоки `root.after`, дизайн-константы, проверка `design_check.py`).
+- **Окна GUI (`Prog\`):** `Prog\SKILL_prog_windows_gui.md` — **critical**, Tkinter-стандарт дома: `ui_common.make_root`/`minsize`, `Thread + root.after`, дизайн-константы, README/СТОП, `SettingsTable`, `result_tree` + `summary` (процент), `RulesEditor`, приёмка `design_check.py`/`win_check`.
 - **Очистка сборок (`Ветерок\`):** `Ветерок\SKILL_veterok_index.md` (вход), `SKILL_veterok_postregen.md`, `SKILL_veterok_creoson_gotchas.md`, `SKILL_veterok_program.md`.
-- **Плагины B&W (`B&W\`):** `B&W\SKILL_bw_plugins.md` (модули SMART* к Creo через `protkdat`).
+- **Архив B&W/ОКНА (урна):** `D:\AI\log\urn\repo_cleanup_2026-12-09\B&W\` и `...\ОКНА\` — исторические конспекты (плагины SMART*, 52 проверки SMARTUpdate, дизайн окон). Не руководство: взятое в развитие зафиксировано в `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_EVOLUTION.md`, живой стандарт окон — `Prog\SKILL_prog_windows_gui.md`.
 - **Трейлы (`Трейлы\`):** `Трейлы\SKILL_trails_index.md` (журнал сессий Creo `TRAIL_JOURNAL.md`).
 - **Локальные модели (узел `LLM\`, плоский):** `LLM\SKILL_llm_ollama_index.md` (**critical**, раннер Ollama), `LLM\SKILL_llm_ollama_answer_measurement.md`, `LLM\SKILL_llm_ollama_answer_vs_thinking.md`, `LLM\SKILL_llm_ollama_num_predict_for_reasoning_models.md`, `LLM\SKILL_llm_ollama_vram_orphan_runners.md`, `LLM\SKILL_llm_ollama_model_size_and_arch_selection.md`; Strata — `LLM\SKILL_llm_strata_index.md`, `LLM\SKILL_llm_strata_revive.md`. (Папки `OLAMA\` и `Strata\` ликвидированы 09.12.2026.)
 - **Проектирование промптов (`PROMPT\`):** `PROMPT\SKILL_prompt_index.md` (указатель правил проектирования промптов).

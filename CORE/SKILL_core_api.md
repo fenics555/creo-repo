@@ -370,6 +370,6 @@ Data-команды CLI — только через реестр-контрак�
 - **`CORE\SKILL_core_edit_gotchas.md`** — правка файлов дома (якоря, лимиты 5 КБ, кодировки). НЕ про архитектуру API.
 - **`AUDIT\SKILL_audit_program.md`** — аудит программ дома (одна база, одни настройки). API — механизм, аудит — проверка.
 - **`PROGRAM_REGISTRY.md`** (`tools\agent\dev\`) — паспорт класса Р (своя папка, логи, переносимость).
-- **`ОКНА\SKILL_windows_gui.md`** — каркас tkinter, вкладки, `root.after` (для вкладки «API»).
+- **`Prog\SKILL_prog_windows_gui.md`** — Tkinter-стандарт окон дома (`ui_common`, `Thread + root.after`, README/СТОП) для вкладки «API».
 - **`Python\SKILL_python_hidden_run.md`** — стандарт тихого запуска; проверка `checks.py:105–110` (прогон по 27 папкам, нарушения — `log\reports\REPORT_checks_run_*.md`).
 
