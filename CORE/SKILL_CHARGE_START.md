@@ -3,12 +3,12 @@ name: CHARGE_START
 system: ЗНАНИЯ
 description: Use when: стартовый набор знаний Creo/CREOSON — полные тексты главных скиллов (уже в промпте агента)
 when: стартовый набор, Creo, CREOSON, с чего начать задачу, индекс Creo
-date: 09.12.2026 15:10
+date: 09.12.2026 17:00
 ---
 
 # СТАРТОВЫЙ НАБОР ЗНАНИЙ (читать сразу, это в промпте агента)
 
-**Собрано:** 09.12.2026 15:10
+**Собрано:** 09.12.2026 17:00
 Порядок чтения: индекс Creo → индекс CREOSON → рутина CREOSON → природа модели → общая карта скиллов.
 
 
@@ -552,6 +552,7 @@ date: 30.11.2026
 - **Аудит (`AUDIT\`):**
   - `AUDIT\SKILL_audit_protocol.md` (правила аудита репозитория).
   - `AUDIT\SKILL_audit_program.md` (аудит программ дома: одна база, одни настройки, проверка ручек).
+  - **Аудит мостов → `AUDIT\SKILL_audit_protocol.md` §7Б / `dev\bridge_check.py`** (Закон №7 «Четыре Моста»: CLI+API+HTTP+UI+README+smoke; `prog_bridge_matrix`).
 - **Крахи и ошибки (`crash\`, `Ошибки\`):**
   - `crash\SKILL_crash_constitution.md` (правило вылетов, шаблоны), `crash\SKILL_crash_index.md` (навигатор по всем крах-скиллам), `crash\SKILL_crash_plan-loop-replan-no-exec.md` (указатель).
   - `Ошибки\SKILL_errors_index.md` (карта ошибок), `Ошибки\ERR_creoson.md`, `Ошибки\ERR_creoson_write_ops.md`.

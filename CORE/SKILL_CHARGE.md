@@ -3,12 +3,12 @@ name: CHARGE
 system: ЗНАНИЯ
 description: Use when: карта скиллов репо — что есть и когда брать (сборка dev\skills_charge.py)
 when: карта скиллов, заряд знаний, какие скиллы есть, индекс скиллов
-date: 09.12.2026 15:10
+date: 09.12.2026 17:00
 ---
 
 # ЗАРЯД ЗНАНИЙ АГЕНТА (карта скиллов репо)
 
-**Собрано:** 09.12.2026 15:10 · скиллов: 285
+**Собрано:** 09.12.2026 17:00 · скиллов: 286
 
 **Как этим пользоваться (агенту).** Это КАРТА: здесь каждый скилл одной строкой — «что это и когда брать».
 Тела скиллов в промпт не грузятся: нужный открывается `search_kb` (поиск) или `read_file` (по пути).
@@ -223,7 +223,7 @@ date: 09.12.2026 15:10
 - `Ошибки\ERR_creoson_write_ops.md` — Use when: пишущая операция CREOSON упала — backup без target_dir, rename General Error · когда: backup, target_dir, rename, General Error, CREOSON, запись, async
 - `Ошибки\SKILL_errors_index.md` — Use when: ошибка, сбой, ERR, Traceback, «не работает» — карта базы ошибок и правила добавления · когда: ошибка error err traceback сбой лечение неисправность
 
-## crash (83)
+## crash (84)
 - `crash\crash_appjs-syntaxerror-no-uicheck.md` — Use when: правка app.js/index.html ушла без пробы консоли — синтаксическая ошибка живёт до первой проверки · когда: appjs, syntaxerror, ui_check, console, javascript
 - `crash\crash_bat_no_dry_run_flag.md` — Use when: .bat запустили «просто глянуть» (--help) и он пошёл выполнять работу — таймаут команды убил прогон · когда: bat, cmd, --help, таймаут, RUN_p18_probe, приёмка, архивный бат
 - `crash\crash_command_timeout_kills_process_tree.md` — Use when: команда истекла по таймауту 30 с и вместе с ней убито дерево процессов детача (батарея, ночной прог… · когда: timeout, 30s, run_commands, детач, PID, ночной оптимизатор, Start-Process
@@ -305,6 +305,7 @@ date: 09.12.2026 15:10
 - `crash\SKILL_crash_task-localmodel-empty-output.md` — Use when: локальный субагент (Qwen 3.8) в task завершается completed, но task_result пуст при большом выводе · когда: task, subagent, empty, empty-result, task_result-empty, local-model, qwen, outp…
 - `crash\SKILL_crash_task_router_passthrough_empty_result.md` — Use when: субагент в `task` завершается `completed`, но `task_result` пуст при малой порции — баг passthrough… · когда: task, subagent, empty task_result, router, llm_router, passthrough, tool_calls…
 - `crash\SKILL_crash_test-false-witness-regex.md` — Use when: регресс-тест «зелёный» на НАМЕРЕННО сломанном коде — не ловит то, что обязан ловить · когда: test, false-witness, green-on-broken, regex, multiline, return, self-check, reg…
+- `crash\SKILL_crash_unwired_command.md` — Use when: команда объявлена в tool.json commands, но у неё нет хендлера в build_api().schema() — мост «на бум… · когда: unwired, command-without-handler, tool.json, commands, build_api, api_adapter…
 - `crash\SKILL_crash_update-version-mismatch.md` — Use when после обновления шапка новая, а «есть обновление» не гаснет — версия живёт в двух местах, и check_up… · когда: автообновление, есть обновление, версия не совпадает, V31 vs V32, check_updates…
 - `crash\SKILL_editor_too_large.md` — Use when: editor отказывает «Editor input too large» — блок new_text выше лимита (~6000 символов) · когда: editor, too large, new_text, limit, chunking, якорь
 
