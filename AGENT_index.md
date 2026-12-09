@@ -33,7 +33,7 @@ executor: Агент
 | **всегда (старт)** | `SKILL_anti_hallucination.md` | ~3 300 ток |
 | **перед правкой `.ps1`** | `SKILL_edit_gotchas.md` (грабли: BOM, кавычки, `;`) | ~2 600 ток |
 | **перед git** | `SKILL_parallel_legs.md` (pathspec, чужой staged) | ~1 500 ток |
-| **считаешь файлы** | `Prog\SKILL_count_files_template.md` | ~1 200 ток |
+| **считаешь файлы** | `Prog\SKILL_prog_count_files_template.md` | ~1 200 ток |
 | **Creo-задача** | `Creo\SKILL_creo_index.md` → подпапка `_INDEX.md` | ~2 500 ток |
 | **карта дома целиком** | ❌ **НЕ читать** — только `Select-String` | 7 160 ток |
 
@@ -52,8 +52,8 @@ executor: Агент
 
 - **Полная карта** (все домены): `SKILL_index.md` — только `Select-String`.
 - **Заряд знаний** (что обязательно читать): `SKILL_CHARGE.md` / `SKILL_CHARGE_START.md`.
-- **Протокол Агента** (роль, формат, порядок): `SKILL_agent_protocol.md`.
-- **Выживание в Cline**: `SKILL_local_agent_cline.md`.
+- **Протокол Агента** (роль, формат, порядок): `SKILL_prog_agent_protocol.md`.
+- **Выживание в Cline**: `SKILL_ide_local_agent_cline.md`.
 - **Закон дома**: `D:\AI\.clinerules` (главный), `D:\AI\.clinerules` (расширенный).
 
 ## 5. ГЛАВНЫЕ ЗАПРЕТЫ (коротко)

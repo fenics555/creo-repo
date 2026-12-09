@@ -23,18 +23,18 @@ date: 30.11.2026
 - **Параллельные ноги (ВСЕГДА перед git):** `CORE\SKILL_parallel_legs.md` — **critical**, закон общих репозиториев `D:\AI\repo` и `D:\AI\tools`: коммит только с pathspec, чужой staged и rebase не трогать.
 - **Анти-галлюцинации (ДО утверждений о фактах/путях):** `CORE\SKILL_anti_hallucination.md` — **critical**, уровни ФАКТ / ПРЕДПОЛОЖЕНИЕ / НЕТ ДАННЫХ, запрет имитации проверки, презумпция существования.
 - **Культура файлов и адресов дома:** `CORE\CULTURE_files.md` — адреса логов, отчетов, урны (`D:\AI\log\urn\<исполнитель>\`), запрет выгрузки БД в GitHub, синхронизация `.clinerules`.
-- **Выживание в Cline / VS Code:** `IDE\SKILL_local_agent_cline.md` — **critical**, режимы §2 (ПОШАГОВО / АВТОНОМНО / ДИСПЕТЧЕР), микро-субагенты (Библиотекарь, Разведчик, Арбитр, Тестировщик), ветка Solo-Chunked, замер окна — `IDE\SKILL_window_measure.md`, чек-лист перед ходом, протокол REVIVE; механизм подгрузки правил/скиллов — `IDE\cline\SKILL_cline_context_mechanism.md`. Старые пути — однострочные указатели (п.7).
-- **Подсмотр/аудит хода ноги Cline (`IDE\cline\`):** `IDE\cline\SKILL_cline_session_audit.md` — чтение пошаговой истории другой сессии (`messages.json`), поиск сессии по модели, разбор шагов, ловля петель/угадываний/несоблюдения правил.
-- **Оркестрация субагентов (дом `IDE\`):** `IDE\SKILL_subagent_orchestration.md` — **critical**, предполётный аудит перед `spawn_agent` (модель субагента, скилл движка, замер объёма счётчиком), бюджет окна субагента `SUBAGENT_TARGET_CTX=150000`, строгая очередь (1 за ход на локальной модели; параллельно — облако/слово владельца), входная пачка 150–200 vs выход ≤100 строк, накопительный файл, алгоритм при пустом `task_result`.
-- **Здоровье ноги (самопередача):** `IDE\SKILL_noga_health.md` — **critical**, шкала окна от `MAX_CTX` (§2.1: 45/70/80%, зоны ЗЕЛЁНАЯ/ЖЁЛТАЯ/ОРАНЖЕВАЯ/КРАСНАЯ), страховочные пороги вызовов (40 / 55 / 70), три признака деградации, учёт сжатий, футер `[НОГА: ...]`.
-- **План и Эстафета (дорожная карта и передача смены):** `IDE\SKILL_handover.md` — **critical**, триггеры `ПЛАН` / `СДЕЛАЙ ПЛАН` и `ЭСТАФЕТА` / `передай ногу`; адреса `D:\AI\ЭСТАФЕТЫ\PLAN_<ТЕМА>.md` и `ESTAFETA_<ТЕМА>.md`, обязательный состав из 10 пунктов; передача всех открытий и предложений по скиллам — §3 п.5 и §5 (БРАК при отсутствии).
-- **Стартовый промпт для новой ноги:** `IDE\SKILL_start_prompt.md` — **critical**, сборка самодостаточного промпта (7 блоков, шаблон, анти-паттерны); НЕ путать с эстафетой.
-- **Замер окна ноги (единая точка IDE):** `IDE\SKILL_window_measure.md` — high, Cline: `.cline\sessions` + `globalState.json`; Kilo Code: `kilo.db` mode=ro `step-finish`; пороги — дом `IDE\SKILL_noga_health.md` §2.1.
-- **Крахи и сбои:** `crash\SKILL_crash_constitution.md` (закон, шаблоны экземпляра и передачи) + `crash\SKILL_crash_index.md` (список всех крах-скиллов по группам).
-- **Подсчет файлов и строк:** `Prog\SKILL_count_files_template.md` — **critical**, счет только программным счетчиком с диска.
-- **Закон шары `Z:` (PLM Reader):** `Powershell\SKILL_plm_reader_sync.md` — **critical**, шару `Z:\PTC\CREO-START\plm_reader` агенты не трогают ни в каком виде.
-- **Локальный сервер Strata (модели Qwen3.8, порт 18500, ключ sk-strata, подключение Kilo/Cline):** `LLM\strata\SKILL_strata_index.md` — **critical**, где взять актуальный ключ, как поднять субагентов, что изучить для автоподгрузки/смены моделей «как Ollama», лимиты CPU/GPU и приоритет (`§7`: pool-workers, vram-reserve, профиль work, BelowNormal).
-- **Реанимация Strata (после перезагрузки):** `LLM\strata\SKILL_strata_revive.md`
+- **Выживание в Cline / VS Code:** `IDE\SKILL_ide_local_agent_cline.md` — **critical**, режимы §2 (ПОШАГОВО / АВТОНОМНО / ДИСПЕТЧЕР), микро-субагенты (Библиотекарь, Разведчик, Арбитр, Тестировщик), ветка Solo-Chunked, замер окна — `IDE\SKILL_ide_window_measure.md`, чек-лист перед ходом, протокол REVIVE; механизм подгрузки правил/скиллов — `IDE\SKILL_ide_cline_context_mechanism.md`. Старые пути — однострочные указатели (п.7).
+- **Подсмотр/аудит хода ноги Cline (`IDE\`):** `IDE\SKILL_ide_cline_session_audit.md` — чтение пошаговой истории другой сессии (`messages.json`), поиск сессии по модели, разбор шагов, ловля петель/угадываний/несоблюдения правил.
+- **Оркестрация субагентов (дом `IDE\`):** `IDE\SKILL_ide_subagent_orchestration.md` — **critical**, предполётный аудит перед `spawn_agent` (модель субагента, скилл движка, замер объёма счётчиком), бюджет окна субагента `SUBAGENT_TARGET_CTX=150000`, строгая очередь (1 за ход на локальной модели; параллельно — облако/слово владельца), входная пачка 150–200 vs выход ≤100 строк, накопительный файл, алгоритм при пустом `task_result`.
+- **Здоровье ноги (самопередача):** `IDE\SKILL_ide_noga_health.md` — **critical**, шкала окна от `MAX_CTX` (§2.1: 45/70/80%, зоны ЗЕЛЁНАЯ/ЖЁЛТАЯ/ОРАНЖЕВАЯ/КРАСНАЯ), страховочные пороги вызовов (40 / 55 / 70), три признака деградации, учёт сжатий, футер `[НОГА: ...]`.
+- **План и Эстафета (дорожная карта и передача смены):** `IDE\SKILL_ide_handover.md` — **critical**, триггеры `ПЛАН` / `СДЕЛАЙ ПЛАН` и `ЭСТАФЕТА` / `передай ногу`; адреса `D:\AI\ЭСТАФЕТЫ\PLAN_<ТЕМА>.md` и `ESTAFETA_<ТЕМА>.md`, обязательный состав из 10 пунктов; передача всех открытий и предложений по скиллам — §3 п.5 и §5 (БРАК при отсутствии).
+- **Стартовый промпт для новой ноги:** `IDE\SKILL_ide_start_prompt.md` — **critical**, сборка самодостаточного промпта (7 блоков, шаблон, анти-паттерны); НЕ путать с эстафетой.
+- **Замер окна ноги (единая точка IDE):** `IDE\SKILL_ide_window_measure.md` — high, Cline: `.cline\sessions` + `globalState.json`; Kilo Code: `kilo.db` mode=ro `step-finish`; пороги — дом `IDE\SKILL_ide_noga_health.md` §2.1.
+- **Крахи и сбои:** `crash\SKILL_crash_constitution.md` (закон, шаблоны экземпляра и передачи) + `crash\SKILL_crash_index.md` (список всех крах-скиллов по группам). **Канон имени крах-скилла (09.12.2026):** `SKILL_crash_<симптом>.md`; проверка `dev\skills_check.py` для `crash\` — по этому шаблону (поля `executor`/`ОШИБКА` — рекомендательные).
+- **Подсчет файлов и строк:** `Prog\SKILL_prog_count_files_template.md` — **critical**, счет только программным счетчиком с диска.
+- **Закон шары `Z:` (PLM Reader):** `Powershell\SKILL_powershell_plm_reader_sync.md` — **critical**, шару `Z:\PTC\CREO-START\plm_reader` агенты не трогают ни в каком виде.
+- **Локальный сервер Strata (модели Qwen3.8, порт 18500, ключ sk-strata, подключение Kilo/Cline):** `LLM\SKILL_llm_strata_index.md` — **critical**, где взять актуальный ключ, как поднять субагентов, что изучить для автоподгрузки/смены моделей «как Ollama», лимиты CPU/GPU и приоритет (`§7`: pool-workers, vram-reserve, профиль work, BelowNormal).
+- **Реанимация Strata (после перезагрузки):** `LLM\SKILL_llm_strata_revive.md`
 - **Единый вход LLM (Ollama + Strata + router):** `LLM\SKILL_llm_index.md` — **critical**
 
 | - **Общие грабли:** `CORE\SKILL_grabli_general.md` |
@@ -50,41 +50,41 @@ date: 30.11.2026
 
 Подразделы `Creo\` (в каждом есть свой `_INDEX.md`):
 | - **PLM Core & Archives:** `Creo\PLM\SKILL_creo_plm_core.md`, `Creo\PLM\SKILL_creo_plm_archives.md` |
-- **`API\`:** `SKILL_creojs_api.md` (Creo.JS / `pfc*`), `SKILL_creo_api_ecosystem.md` (каналы API: OTK, JLINK, VB, Web.Link, CREOSON) — **critical**. Смежная тема (API **программ дома**) — `CORE\SKILL_api.md`.
+- **`API\`:** `SKILL_creo_creojs_api.md` (Creo.JS / `pfc*`), `SKILL_creo_api_ecosystem.md` (каналы API: OTK, JLINK, VB, Web.Link, CREOSON) — **critical**. Смежная тема (API **программ дома**) — `CORE\SKILL_api.md`.
 - **`DOCS\`:** `SKILL_creo_docs_map.md` (карта документации, хелпов и PDF в установке Creo) — **high**.
-- **`CREOSON\`:** `SKILL_creoson_workflow.md`, `SKILL_creoson_complete.md`, `SKILL_creoson_sessions_workdirs.md`, `SKILL_creo_commands.md`, `SKILL_creoson_write_rules.md`, `SKILL_creoson_rename_mechanism.md`, `SKILL_creoson_probe_method.md`, `SKILL_creoson_routine.md`, `SKILL_creoson_pfc_map.md` — **critical**.
-- **`COPY\`:** `SKILL_copy_assembly_project.md` (умная копия проекта со спутниками и семействами), `SKILL_copy_rename.md` — **critical**.
+- **`CREOSON\`:** `SKILL_creo_creoson_workflow.md`, `SKILL_creo_creoson_complete.md`, `SKILL_creo_creoson_sessions_workdirs.md`, `SKILL_creo_commands.md`, `SKILL_creo_creoson_write_rules.md`, `SKILL_creo_creoson_rename_mechanism.md`, `SKILL_creo_creoson_probe_method.md`, `SKILL_creo_creoson_routine.md`, `SKILL_creo_creoson_pfc_map.md` — **critical**.
+- **`COPY\`:** `SKILL_creo_copy_assembly_project.md` (умная копия проекта со спутниками и семействами), `SKILL_creo_copy_rename.md` — **critical**.
 - **`READ\` (чтение и правка файлов «в лоб» без Creo):** `SKILL_creo_raw_reader.md`, `SKILL_creo_file_format.md` (анатомия `#UGC_TOC`), `SKILL_creo_read_core.md`, `SKILL_creo_read_part.md`, `SKILL_creo_read_asm.md`, `SKILL_creo_read_asm_bom.md`, `SKILL_creo_read_drw.md`, `SKILL_creo_read_family.md`, `SKILL_creo_read_feat.md`, `SKILL_creo_read_feature_types.md`, `SKILL_creo_read_mass_double.md`, `SKILL_creo_read_mfg.md`, `SKILL_creo_read_roles.md`, `SKILL_creo_write_raw.md`, `SKILL_creo_new_file.md`.
-- **`STANDARDS\`:** `SKILL_creo_company.md`, `SKILL_company_config.md` (автогенерируемый паспорт), `SKILL_naming_spec.md`, `SKILL_drawings_eskd.md`, `SKILL_creo_templates.md` (`TPL_SOURCE`), `SKILL_creo_model_nature.md` (деталь / сборка / производство `ПАРТИЯ`), `SKILL_parameters.md`, `SKILL_parameters_guide.md`, `SKILL_reference_limits.md`, `SKILL_creo_cards.md`, `SKILL_material_parameters.md`, `SKILL_creo_material_designation.md`, `SKILL_creo_crosshatch_material_link.md`.
-- **`RELATIONS\`:** `SKILL_creo_relations.md`, `SKILL_relations_constitution.md`, `SKILL_relations_basics.md`, `SKILL_relations_examples.md`, `SKILL_curves_from_equation.md`, `SKILL_curves_examples.md`, `SKILL_spring_compression_generator.md`, `SKILL_spring_tension_master.md` — **critical**.
-- **`LIT\` (литье в Relations):** `SKILL_lit_analysis_patterns.md`, `SKILL_lit_troubleshooting.md`, `SKILL_lit_hts_aws.md`, `SKILL_lit_hts_china.md`, `SKILL_lit_hts_en.md`, `SKILL_lit_hts_turkey.md`, `SKILL_lit_hts_patents_summary_ru.md`.
-- **`DAVYDOVKA\`:** `SKILL_davydovka_creoson_map.md` (карта моста Давыдовка ↔ CREOSON).
-- **`INFRA\`:** `SKILL_creostart_fleet.md`, `SKILL_object_creoson_tests-01_asm.md`, `SKILL_creo_z_drive.md`.
-- **Корень `Creo\`:** `CREO_MAP.md`, `SKILLS_MAP.md`, `SKILL_creo_index.md`, `SKILL_creo_grabli.md`, `README_jlink_direct.md`, (архивы склада `\\Backup\Public\АРХИВЫ`). Перенесены: `SKILL_creo_jlink_direct.md`→`API\`, `SKILL_creo_directions_mfg_gdt.md`/`SKILL_mfg_parameter_blocks.md`/`SKILL_parameter_graph_navigation.md`/`SKILL_materials_creo_detailed.md`→`STANDARDS\`, `SKILL_creo_bit_level_anatomy.md`/`SKILL_creo_dependency_graph.md`/`SKILL_creo_entity_role_identification.md`/`SKILL_creo_reverse_engineering_toolkit.md`→`READ\`, `SKILL_creo_plmreader.md`→`PLM\`.
+- **`STANDARDS\`:** `SKILL_creo_company.md`, `SKILL_creo_company_config.md` (автогенерируемый паспорт), `SKILL_creo_naming_spec.md`, `SKILL_creo_drawings_eskd.md`, `SKILL_creo_templates.md` (`TPL_SOURCE`), `SKILL_creo_model_nature.md` (деталь / сборка / производство `ПАРТИЯ`), `SKILL_creo_parameters.md`, `SKILL_creo_parameters_guide.md`, `SKILL_creo_reference_limits.md`, `SKILL_creo_cards.md`, `SKILL_creo_material_parameters.md`, `SKILL_creo_material_designation.md`, `SKILL_creo_crosshatch_material_link.md`.
+- **`RELATIONS\`:** `SKILL_creo_relations.md`, `SKILL_creo_relations_constitution.md`, `SKILL_creo_relations_basics.md`, `SKILL_creo_relations_examples.md`, `SKILL_creo_curves_from_equation.md`, `SKILL_creo_curves_examples.md`, `SKILL_creo_spring_compression_generator.md`, `SKILL_creo_spring_tension_master.md` — **critical**.
+- **`LIT\` (литье в Relations):** `SKILL_creo_lit_analysis_patterns.md`, `SKILL_creo_lit_troubleshooting.md`, `SKILL_creo_lit_hts_aws.md`, `SKILL_creo_lit_hts_china.md`, `SKILL_creo_lit_hts_en.md`, `SKILL_creo_lit_hts_turkey.md`, `SKILL_creo_lit_hts_patents_summary_ru.md`.
+- **`DAVYDOVKA\`:** `SKILL_creo_davydovka_creoson_map.md` (карта моста Давыдовка ↔ CREOSON).
+- **`INFRA\`:** `SKILL_creo_creostart_fleet.md`, `SKILL_creo_object_creoson_tests-01_asm.md`, `SKILL_creo_z_drive.md`.
+- **Корень `Creo\`:** `CREO_MAP.md`, `SKILLS_MAP.md`, `SKILL_creo_index.md`, `SKILL_creo_grabli.md`, `README_jlink_direct.md`, (архивы склада `\\Backup\Public\АРХИВЫ`). Перенесены: `SKILL_creo_jlink_direct.md`→`API\`, `SKILL_creo_directions_mfg_gdt.md`/`SKILL_creo_mfg_parameter_blocks.md`/`SKILL_creo_parameter_graph_navigation.md`/`SKILL_creo_materials_creo_detailed.md`→`STANDARDS\`, `SKILL_creo_bit_level_anatomy.md`/`SKILL_creo_dependency_graph.md`/`SKILL_creo_entity_role_identification.md`/`SKILL_creo_reverse_engineering_toolkit.md`→`READ\`, `SKILL_creo_plmreader.md`→`PLM\`.
 
 ---
 
 ### 2. Python / Программирование (Папка Prog\ и команды)
 Вход направления = эта секция.
-- `Prog\SKILL_python_standard.md` (стандарт расчетных скриптов: блоки, суффиксы единиц, аудит A1-A15) — **critical**.
-- `Prog\SKILL_python_fileexchange.md` (системный Python: файловый обмен между процессами — гонки писателя/читателя, атомарная запись `tmp`+`os.replace`, захват команды, карантин, poll vs события ОС; правило+граница+замер) — **high**.
-- `Prog\SKILL_tool_template.md` (шаблон инструмента дома: три руки CLI/GUI/визард, лог, настройки, README) — **critical**.
+- `Prog\SKILL_prog_python_standard.md` (стандарт расчетных скриптов: блоки, суффиксы единиц, аудит A1-A15) — **critical**.
+- `Prog\SKILL_prog_python_fileexchange.md` (системный Python: файловый обмен между процессами — гонки писателя/читателя, атомарная запись `tmp`+`os.replace`, захват команды, карантин, poll vs события ОС; правило+граница+замер) — **high**.
+- `Prog\SKILL_prog_tool_template.md` (шаблон инструмента дома: три руки CLI/GUI/визард, лог, настройки, README) — **critical**.
 - `Python\SKILL_python_hidden_run.md` (стандарт тихого запуска: `start "" pythonw.exe`, UAC без окна cmd.exe, `CREATE_NO_WINDOW` в subprocess; самопроверка по 27 папкам — `checks.py:105–110`) — **critical**.
-- `Prog\SKILL_test_first_rule.md` (правило проверки на сыром ответе перед внедрением) — **critical**.
-- `Prog\SKILL_settings_audit.md` (аудит настроек: куда пишет и откуда читает программа) — **critical**.
-- `Prog\SKILL_tool_routing.md` (маршрутизация инструментов по намерениям) — **critical**.
-- `Prog\SKILL_count_files_template.md` (шаблон подсчета файлов/строк счетчиком) — **critical**.
-- `Prog\SKILL_agent_memory.md` (управление состоянием и памятью).
-- `Prog\SKILL_automated_validation.md` (линтеры и автоматические гейты).
-- `Prog\SKILL_code_parsing.md` (разбор кода через AST, без regex).
-- `Prog\SKILL_cursor_rules_format.md` (форматы правил IDE).
-- `Prog\SKILL_diff_and_apply.md` (применение патчей и диффов).
-- `Prog\SKILL_repo_mapping.md` (карта структуры репозитория).
-- `Prog\SKILL_unit_testing.md` (юнит-тесты на изолированных копиях).
-- `Prog\SKILL_calc_script_architecture.md` (архитектура расчетных скриптов).
-- **Указатели в `Prog\` (1 строка):** `Prog\SKILL_editor_too_large.md`, `Prog\SKILL_prog_local_agent_cline.md`. (`Prog\SKILL_agent_protocol.md` — теперь тело протокола агента, перенесено из корня.)
+- `Prog\SKILL_prog_test_first_rule.md` (правило проверки на сыром ответе перед внедрением) — **critical**.
+- `Prog\SKILL_prog_settings_audit.md` (аудит настроек: куда пишет и откуда читает программа) — **critical**.
+- `Prog\SKILL_prog_tool_routing.md` (маршрутизация инструментов по намерениям) — **critical**.
+- `Prog\SKILL_prog_count_files_template.md` (шаблон подсчета файлов/строк счетчиком) — **critical**.
+- `Prog\SKILL_prog_agent_memory.md` (управление состоянием и памятью).
+- `Prog\SKILL_prog_automated_validation.md` (линтеры и автоматические гейты).
+- `Prog\SKILL_prog_code_parsing.md` (разбор кода через AST, без regex).
+- `Prog\SKILL_prog_cursor_rules_format.md` (форматы правил IDE).
+- `Prog\SKILL_prog_diff_and_apply.md` (применение патчей и диффов).
+- `Prog\SKILL_prog_repo_mapping.md` (карта структуры репозитория).
+- `Prog\SKILL_prog_unit_testing.md` (юнит-тесты на изолированных копиях).
+- `Prog\SKILL_prog_calc_script_architecture.md` (архитектура расчетных скриптов).
+- **Указатели в `Prog\` (1 строка):** `Prog\SKILL_editor_too_large.md`, `Prog\SKILL_prog_local_agent_cline.md`. (`Prog\SKILL_prog_agent_protocol.md` — теперь тело протокола агента, перенесено из корня.)
 - **Команды запуска и консоли:** `Powershell\SKILL_powershell_index.md` (`SKILL_ps51_gotchas`, `SKILL_plm_reader_sync`), `Python\SKILL_python_index.md` (`SKILL_plm_reader_commands`).
-- `IDE\SKILL_PLAN_AUTO.md` (исполнение утверждённого плана: baseline + CR, паспорт пункта, маршрутизатор ошибок, антипетля, развилки А/Б, ревью кода, релизный чек-лист с evidence; дополнение к SKILL_handover.md.)
+- `IDE\SKILL_ide_PLAN_AUTO.md` (исполнение утверждённого плана: baseline + CR, паспорт пункта, маршрутизатор ошибок, антипетля, развилки А/Б, ревью кода, релизный чек-лист с evidence; дополнение к SKILL_ide_handover.md.)
 
 ---
 
@@ -107,7 +107,7 @@ date: 30.11.2026
 - **Очистка сборок (`Ветерок\`):** `Ветерок\SKILL_veterok_index.md` (вход), `SKILL_veterok_postregen.md`, `SKILL_veterok_creoson_gotchas.md`, `SKILL_veterok_program.md`.
 - **Плагины B&W (`B&W\`):** `B&W\SKILL_BW_PLUGINS.md` (модули SMART* к Creo через `protkdat`).
 - **Трейлы (`Трейлы\`):** `Трейлы\SKILL_trails_index.md` (журнал сессий Creo `TRAIL_JOURNAL.md`).
-- **Локальные модели (`OLAMA\`):** `LLM\ollama\SKILL_ollama_index.md` (**critical**, раннер Ollama), `LLM\ollama\SKILL_llm_answer_measurement.md`, `LLM\ollama\SKILL_answer_vs_thinking.md`, `LLM\ollama\SKILL_num_predict_for_reasoning_models.md`.
+- **Локальные модели (узел `LLM\`, плоский):** `LLM\SKILL_llm_ollama_index.md` (**critical**, раннер Ollama), `LLM\SKILL_llm_ollama_answer_measurement.md`, `LLM\SKILL_llm_ollama_answer_vs_thinking.md`, `LLM\SKILL_llm_ollama_num_predict_for_reasoning_models.md`, `LLM\SKILL_llm_ollama_vram_orphan_runners.md`, `LLM\SKILL_llm_ollama_model_size_and_arch_selection.md`; Strata — `LLM\SKILL_llm_strata_index.md`, `LLM\SKILL_llm_strata_revive.md`. (Папки `OLAMA\` и `Strata\` ликвидированы 09.12.2026.)
 - **Проектирование промптов (`PROMPT\`):** `PROMPT\SKILL_prompt_index.md` (указатель правил проектирования промптов).
 - **DPI-обход (`FENnotKVN\`):** `FENnotKVN\SKILL_fennotkvn_index.md` (архитектура 3 ОС, движки ciadpi/winws, формат strategies.json, маркер NEED_ENGINE_UPDATE); находки — `FENnotKVN\SKILL_fennotkvn_findings.md` (свободные туннели, поведение линии, аудит).
 
@@ -115,7 +115,7 @@ date: 30.11.2026
 
 ### 5. Общее (Core), Аудит и Автономный Агент
 - **Ядро и управление (корень и `CORE\`):**
-  - `CORE\SKILL_anti_hallucination.md`, `CORE\SKILL_edit_gotchas.md`, `CORE\SKILL_parallel_legs.md`, `IDE\SKILL_local_agent_cline.md`, `IDE\SKILL_subagent_orchestration.md`, `IDE\SKILL_noga_health.md`, `IDE\SKILL_handover.md` — **critical**.
+  - `CORE\SKILL_anti_hallucination.md`, `CORE\SKILL_edit_gotchas.md`, `CORE\SKILL_parallel_legs.md`, `IDE\SKILL_ide_local_agent_cline.md`, `IDE\SKILL_ide_subagent_orchestration.md`, `IDE\SKILL_ide_noga_health.md`, `IDE\SKILL_ide_handover.md` — **critical**.
   - `SKILL_CHARGE.md` и `SKILL_CHARGE_START.md` (автогенерируемая карта и стартовый набор).
   - `CORE\CULTURE_files.md`, `CORE\company_conventions.md`, `CORE\strategy.md`, `CORE\PASSPORT.md`, `CORE\AGENT_MAP.md`, `CORE\AGENT_WORK_MAP.md`, `CORE\BACKLOG_tools.md`, `CORE\SKILL_api.md` (**точка входа темы «API дома»**: API-слой подпрограмм — управление без скриптов через `api\in|out`, каркас свой у каждой программы; ссылка на API Creo — `Creo\API\`; панель Агента: реестр-контракт + serve-слой — внутри `CORE\AGENT_MAP.md`, транспорт `api\in|out` — `CORE\SKILL_api.md`; эталон каркаса UP-017 — `D:\AI\tools\agent\frame_reference.json` (группы A–E, CLI-мост, витрина `ui\subprograms.html`, ручки реестра 5+run/apply, честные статусы 401/403; headless-мост `prog_api_start`/`prog_host.py`, матрица `prog_bridge_matrix` — запуск любой программы без окна)).
 - **Аудит (`AUDIT\`):**
@@ -127,7 +127,7 @@ date: 30.11.2026
 - **Внешние шаблоны агентов (`agents\`):**
   - `agents\SKILL_authoring_standard.md`, `agents\rag-architect\SKILL_rag_architect.md`, `agents\skill-security-auditor\SKILL_skill_security_auditor.md`, `agents\zero-hallucination-coder\SKILL_zero_hallucination_coder.md`.
 - **Для автономного Python-агента (не для Cline):**
-  - `MANIFEST.md` (закон Python-агента), `AGENT_index.md` (вход агента), `Prog\SKILL_agent_protocol.md` (формат `[TOOL]`/`[ANSWER]`).
+  - `MANIFEST.md` (закон Python-агента), `AGENT_index.md` (вход агента), `Prog\SKILL_prog_agent_protocol.md` (формат `[TOOL]`/`[ANSWER]`).
 
 ---
 

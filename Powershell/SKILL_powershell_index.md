@@ -8,9 +8,9 @@ date: 14.10.2026
 
 ЧТО ЗДЕСЬ (папка `D:\AI\repo\Powershell`, создана 14.10.2026):
 - `SKILL_powershell_index.md` — этот вход направления;
-- `SKILL_ps51_gotchas.md` (**high**) — грабли PowerShell 5.1 дома: кириллица в UTF-8 ломает скрипт
+- `SKILL_powershell_ps51_gotchas.md` (**high**) — грабли PowerShell 5.1 дома: кириллица в UTF-8 ломает скрипт
   (решение — ASCII-only), запуск через `-NoProfile -ExecutionPolicy Bypass`;
-- `SKILL_plm_reader_sync.md` (**critical**) — **правило шары** PLM Reader: шару `Z:` агенты НЕ
+- `SKILL_powershell_plm_reader_sync.md` (**critical**) — **правило шары** PLM Reader: шару `Z:` агенты НЕ
   трогают ни в каком виде — обновляет владелец сам руками; `sync_to_share.ps1`/`sync_check.ps1` —
   инструменты владельца, агенту запрещены (инцидент 14.10.2026).
 

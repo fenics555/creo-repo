@@ -41,7 +41,7 @@ rel_model_name = "<ШИФР>"     /* канон; легаси-синонимы �
 TPL_SOURCE = "KB_part"         /* свидетельство о рождении; нет → покупное */
 MASS = MP_MASS                 /* кг, БЕЗ округления */
 ```
-Ещё по `SKILL_naming_spec.md`: шифры `БДФ.ххх.ххх`, `АЛ-1110-…`, `ПТР-401-…`, `МК-262`, `ВГМ хххх.00.00`;
+Ещё по `SKILL_creo_naming_spec.md`: шифры `БДФ.ххх.ххх`, `АЛ-1110-…`, `ПТР-401-…`, `МК-262`, `ВГМ хххх.00.00`;
 папки `000_NN Название`; чертёж переименовывается вместе с моделью.
 
 **Проверка перед выдачей:** имя = шифр без пробелов · 4 параметра + `TPL_SOURCE` на месте · `MASS > 0` ·
@@ -53,7 +53,7 @@ MASS = MP_MASS                 /* кг, БЕЗ округления */
 3. `connection:is_creo_running` → `connection:connect` → `creo:cd {dirname}` → **`file:erase`** (обязательно!)
    → `file:open` → **сверить `data.dirname`** (иначе писали не туда).
 4. `parameter:set` по одному параметру с паузой ≈1.5 с (батч → `Pro/TOOLKIT General Error`).
-5. `file:relations_set` (минимум отношений — `SKILL_relations_constitution.md`) → `file:regenerate` (×2 подряд,
+5. `file:relations_set` (минимум отношений — `SKILL_creo_relations_constitution.md`) → `file:regenerate` (×2 подряд,
    значения должны совпасть — иначе ссылка вперёд) → `file:save`.
 6. Чертёж: `drawing:create`/копия → `drawing:regenerate` → сохранить **после** модели.
 7. **Приёмка:** перечитать сохранённый файл «в лоб» (`plm_reader --folder PROBA\<имя>`) и убедиться, что

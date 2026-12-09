@@ -10,7 +10,7 @@ executor: Cline
 
 # API ДОМА (точка входа темы; управление подпрограммами без вспомогательных скриптов)
 
-> 🔗 **Смежная тема — API Creo:** `D:\AI\repo\Creo\API\_INDEX.md` → `SKILL_creojs_api.md` (Creo.JS / `pfc*`),
+> 🔗 **Смежная тема — API Creo:** `D:\AI\repo\Creo\API\_INDEX.md` → `SKILL_creo_creojs_api.md` (Creo.JS / `pfc*`),
 > `SKILL_creo_api_ecosystem.md` (OTK, JLINK, VB, Web.Link, CREOSON). Там — API **самого Creo** (`pfc*`);
 > здесь — API **подпрограмм дома** (как программа управляет собой). Разные предметы, перекрёстные ссылки для быстрого поиска.
 > Живые образцы (боевые):
@@ -170,10 +170,10 @@ executor: Cline
 - **Переносимость:** после добавления API прогнать `tool_contract.py` → **«контрактов: N, проблемных: 0»**
   (жёстких путей `D:\AI`/`C:\` в `*_api*.py` быть не должно).
 
-## КОНТРАКТ ОБМЕНА (частный случай; общее — `Prog\SKILL_python_fileexchange.md`)
+## КОНТРАКТ ОБМЕНА (частный случай; общее — `Prog\SKILL_prog_python_fileexchange.md`)
 
 **Общие правила файлового обмена (гонки, атомарность, захват, карантин, poll vs события) — в системном скилле
-`Prog\SKILL_python_fileexchange.md`.** Здесь — только **частный контракт** API-слоя дома:
+`Prog\SKILL_prog_python_fileexchange.md`.** Здесь — только **частный контракт** API-слоя дома:
 
 - **Маска:** каркас берёт **строго `*.json`** (`f.endswith('.json')`) — временные файлы вне выборки.
 - **Имена команд:** имя файла возвращает `send()` — у `api_tools` `agent%06d.json` (уникальные внутри процесса), у checks монотонный `c%06d.json` (`checks_api.py:255`). **Контракт потребителя:** клиент обязан вызвать `api.start()` перед `send(cmd, **params)` (`checks_api.py:94`); `send` возвращает имя файла, `receive(name)` ждёт ответ (`checks_api.py:251/262`).

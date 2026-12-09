@@ -11,7 +11,7 @@ date: 22.09.2026
 ЧТО ЗДЕСЬ: см. раздел «СТРУКТУРА И КАРТА СКИЛЛОВ» ниже — 8 подразделов (API, DOCS, CREOSON, COPY, STANDARDS, RELATIONS, DAVYDOVKA, INFRA).
 КОГДА ОТКРЫВАТЬ: теги [CREO], [PARAMETRIC]
 КОГДА ПИСАТЬ: CRASH триггеры: SKILL_creoson_probe_method, Ошибки\ERR_creoson_write_ops.md, D:\AI\repo\crash\SKILL_crash_creo-text-not-binary.md (ПОВТОРЫ 11 — искать по ТЕКСТУ заголовка `#UGC:2`, не по байтам-сигнатурам)
-универсальный закон — D:\AI\repo\SKILL_noga_health.md, специфика среды — в адаптерах
+универсальный закон — D:\AI\repo\IDE\SKILL_ide_noga_health.md, специфика среды — в адаптерах
 
 ## ⚠️ ЗОНЫ РАБОТЫ С ФАЙЛАМИ (слово владельца, 03.10.2026) — ПЕРВОЕ, ЧТО ЧИТАТЬ
 * **`D:\AI\PROBA` — можно ВСЁ** (создавать, переименовывать, удалять, пробовать, запускать Creo).
@@ -47,7 +47,7 @@ date: 22.09.2026
 `com.simplifiedlogic.nitro.jlink`, а `com/ptc/pfc` в нём **0**; сами `pfc*` — в `pfcasync.jar`
 (1873 класса). Разбор и пробы — `SKILL_creo_api_ecosystem.md`.
 **Давыдовка** идёт каналом **Creo.JS** (мост `creojs.js` + серверные `*.creojs`) + свой
-Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_davydovka_creoson_map.md`.
+Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davydovka_creoson_map.md`.
 
 ## ПОДРАЗДЕЛЫ И КАРТА СКИЛЛОВ
 | Подраздел | Что внутри |
@@ -72,12 +72,12 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_davydovka_
   (97 частей против 19 элементов) — `split` по нему НЕ режет фичи.
 - **`Creo\READ\SKILL_creo_bit_level_anatomy.md`** — «**KEYS OVER WINDOWS**»: искать КЛЮЧИ
   (`type\0`, `ref_id\0`, `sub_feat_id\0`), а не окна.
-| `API\` | `SKILL_creojs_api.md` (Creo.JS/`pfc*`), `SKILL_creo_api_ecosystem.md` (каналы: OTK/JLINK/VB/Web.Link/CREOSON) |
+| `API\` | `SKILL_creo_creojs_api.md` (Creo.JS/`pfc*`), `SKILL_creo_api_ecosystem.md` (каналы: OTK/JLINK/VB/Web.Link/CREOSON) |
 | `DOCS\` | `SKILL_creo_docs_map.md` (где хелпы/PDF/API-руководства в `D:\PTC\CREO12`) |
-| `CREOSON\` | `SKILL_creoson_workflow.md` (цикл, переключение папок), `SKILL_creoson_complete.md` (карта API), `SKILL_creoson_sessions_workdirs.md` (сессии/папки), `SKILL_creo_commands.md` (подбор команды), `SKILL_creoson_write_rules.md` (пишущие), `SKILL_creoson_rename_mechanism.md` (rename), `SKILL_creoson_probe_method.md` (пробы), `SKILL_creoson_inbox_deepseek.md` (долги темы) |
-| `COPY\` | `SKILL_copy_assembly_project.md` (умная копия проекта), `SKILL_copy_rename.md` (методика копии/переименования) |
-| `STANDARDS\` | `SKILL_creo_company.md`, `SKILL_company_config.md`, `SKILL_naming_spec.md`, `SKILL_drawings_eskd.md`, `SKILL_creo_templates.md`, `SKILL_creo_model_nature.md` (природа модели: деталь/сборка/производство), `SKILL_parameters_guide.md`, `SKILL_reference_limits.md`, `SKILL_creo_cards.md` |
-| `RELATIONS\` | `SKILL_creo_relations.md`, `SKILL_relations_constitution.md`, `SKILL_relations_basics.md`, `SKILL_relations_examples.md`, `SKILL_curves_from_equation.md`, `SKILL_curves_examples.md`, `SKILL_spring_compression_generator.md`, `SKILL_spring_tension_master.md` |
+| `CREOSON\` | `SKILL_creo_creoson_workflow.md` (цикл, переключение папок), `SKILL_creo_creoson_complete.md` (карта API), `SKILL_creo_creoson_sessions_workdirs.md` (сессии/папки), `SKILL_creo_commands.md` (подбор команды), `SKILL_creo_creoson_write_rules.md` (пишущие), `SKILL_creo_creoson_rename_mechanism.md` (rename), `SKILL_creo_creoson_probe_method.md` (пробы), `SKILL_creoson_inbox_deepseek.md` (долги темы) |
+| `COPY\` | `SKILL_creo_copy_assembly_project.md` (умная копия проекта), `SKILL_creo_copy_rename.md` (методика копии/переименования) |
+| `STANDARDS\` | `SKILL_creo_company.md`, `SKILL_creo_company_config.md`, `SKILL_creo_naming_spec.md`, `SKILL_creo_drawings_eskd.md`, `SKILL_creo_templates.md`, `SKILL_creo_model_nature.md` (природа модели: деталь/сборка/производство), `SKILL_creo_parameters_guide.md`, `SKILL_creo_reference_limits.md`, `SKILL_creo_cards.md` |
+| `RELATIONS\` | `SKILL_creo_relations.md`, `SKILL_creo_relations_constitution.md`, `SKILL_creo_relations_basics.md`, `SKILL_creo_relations_examples.md`, `SKILL_creo_curves_from_equation.md`, `SKILL_creo_curves_examples.md`, `SKILL_creo_spring_compression_generator.md`, `SKILL_creo_spring_tension_master.md` |
 
 ## 🔴🔴 ДОГМЫ CREO (читать ПЕРВЫМИ — закон владельца)
 
@@ -156,8 +156,8 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_davydovka_
 | **Грабли (General)** | `SKILL_grabli_general.md` | общие инженерные грабли агента |
 | **Грабли PLM** | `Creo\PLM\SKILL_creo_plm_grabli.md` | грабли и догмы PLM Reader |
 | **Грабли Creo** | `Creo\SKILL_creo_grabli.md` | грабли и открытия формата Creo |
-| `DAVYDOVKA\` | `SKILL_davydovka_creoson_map.md` (карта Давыдовка ↔ CREOSON) |
-| `INFRA\` | `SKILL_creostart_fleet.md` (флот, старт машин), `SKILL_object_creoson_tests-01_asm.md` (объектные пробы) |
+| `DAVYDOVKA\` | `SKILL_creo_davydovka_creoson_map.md` (карта Давыдовка ↔ CREOSON) |
+| `INFRA\` | `SKILL_creo_creostart_fleet.md` (флот, старт машин), `SKILL_creo_object_creoson_tests-01_asm.md` (объектные пробы) |
 | корень | этот индекс + `cards\` (карты моделей, сырые близнецы) + `SKILL_creo_file_reading.md` (чтение файлов «в лоб»: история, упакованные числа, оглавление, параметры и отношения; §8.70–8.81 от 28–29.09.2026; инструмент `plm_reader` V24) + `CREO_MAP.md`, `SKILLS_MAP.md` |
 | проверка хозяйства | **спека прогона — `D:\AI\СПЕКИ\СПЕКА_ПРОВЕРКИ_CREO.md`** (установка/настройки `CREO-START`, библиотеки `Libraries`, склад `Work`, тормоза, ошибки, предложения). Читается целиком до первого действия; живые файлы Creo не менять |
 | **СТОРОННИЕ ПЛАГИНЫ** | **отдельная папка-направление `D:\AI\repo\B&W\`** (03.10.2026, Cline): набор B&W Plugins Suite — 15 модулей SMART\* от B&W Software GmbH, канал `protkdat` (как VERICUT), лицензия FlexNet:6501. Вход: `B&W\README.md`, конспект `B&W\STUDY_NOTES.md`, скилл-заготовка `B&W\SKILL_BW_PLUGINS.md`. **Ничего не установлено.** Под CREO13 есть только 3 модуля из 15: SMARTHolechart 19.4.1.0 (работает с `.hol` — прямо в тему конспекта «Таблица отверстий»), SmartMBDTools 13.0.5.0, SmartOptics 13.0.0.0 (⚠️ ломает mapkey). Ключевое: **52 проверки модели вендора** (SMARTUpdate) — готовый перечень «что контролировать» для нашего движка правил (`B&W\15_КАТАЛОГ_ПРОВЕРОК_SMARTUPDATE.md`); карта файлов распакованных тел — `B&W\14_КАРТА_ФАЙЛОВ_ПРАВИЛО.md`; что в агенте лучше — `B&W\16_ЧТО_В_АГЕНТЕ_ЛУЧШЕ.md`. Подробности про канал — `API\SKILL_creo_api_ecosystem.md` § «СТОРОННИЕ ПЛАГИНЫ» |

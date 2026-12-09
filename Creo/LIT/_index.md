@@ -12,13 +12,13 @@ priority: medium
 # ПОДРАЗДЕЛ LIT (HTS/литейные расчёты)
 
 Скиллы:
-- `SKILL_lit_analysis_patterns.md` — паттерны анализа литья
-- `SKILL_lit_hts_aws.md` — HTS AWS (американские стандарты)
-- `SKILL_lit_hts_china.md` — HTS China (китайские стандарты)
-- `SKILL_lit_hts_en.md` — HTS English (международные стандарты)
-- `SKILL_lit_hts_patents_summary_ru.md` — Russian summary of HTS patents
-- `SKILL_lit_hts_turkey.md` — HTS Turkey (турецкие стандарты)
-- `SKILL_lit_troubleshooting.md` — диагностика ошибок в Relations
+- `SKILL_creo_lit_analysis_patterns.md` — паттерны анализа литья
+- `SKILL_creo_lit_hts_aws.md` — HTS AWS (американские стандарты)
+- `SKILL_creo_lit_hts_china.md` — HTS China (китайские стандарты)
+- `SKILL_creo_lit_hts_en.md` — HTS English (международные стандарты)
+- `SKILL_creo_lit_hts_patents_summary_ru.md` — Russian summary of HTS patents
+- `SKILL_creo_lit_hts_turkey.md` — HTS Turkey (турецкие стандарты)
+- `SKILL_creo_lit_troubleshooting.md` — диагностика ошибок в Relations
 - `Shrinkage_coefficients_guide.md` — коэффициенты усадки
 - `liteika_hts_mm_relations.md` — конспекты отношений (литератика)
 

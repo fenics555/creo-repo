@@ -62,14 +62,14 @@
 
 ## 4. Карта дома
 
-- Закон — `D:\AI\repo\SKILL_noga_health.md`; дельта Cline — `.clinerules`; выживание —
-  `repo\SKILL_local_agent_cline.md`; карта скиллов — `repo\SKILL_index.md`.
+- Закон — `D:\AI\repo\IDE\SKILL_ide_noga_health.md`; дельта Cline — `.clinerules`; выживание —
+  `repo\IDE\SKILL_ide_local_agent_cline.md`; карта скиллов — `repo\SKILL_index.md`.
 - Направления: `Creo\SKILL_creo_index.md`, `PDF\SKILL_pdf_index.md`, `Web\SKILL_web_index.md`,
   `Инженерные\SKILL_engineering_index.md`, `Трейлы\SKILL_trails_index.md`,
   `Ошибки\SKILL_errors.md`, `PROMPT\SKILL_prompt_index.md`.
 - Прецеденты — `repo\crash\`; долги — `*\SKILL_*_inbox_*.md`; код дома — `D:\AI\tools\agent\`;
   аудиты — `AUDIT_rules_*.md`, `AUDIT\SKILL_audit_protocol.md` (read-only).
-- Образовательный контур: здоровье ноги (порог 55+/70+) — тело `D:\AI\repo\SKILL_noga_health.md`,
+- Образовательный контур: здоровье ноги (порог 55+/70+) — тело `D:\AI\repo\IDE\SKILL_ide_noga_health.md`,
   указатель — `SKILL_index.md`, раздел «НОГА».
 
 ## 5. Библиотека

@@ -9,7 +9,7 @@ executor: Cline
 ---
 
 # ПАСПОРТ КОМПАНИИ ДЛЯ CREO
-Живые значения из config.pro — в SKILL_company_config.md (корень репо, собирает passport_tools).
+Живые значения из config.pro — в SKILL_creo_company_config.md (корень репо, собирает passport_tools).
 
 ## Единицы и точность
 - Система: MMKS (мм, кг, сек). 4 знака после запятой (default_dec_places 4).

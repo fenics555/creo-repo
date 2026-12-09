@@ -43,5 +43,5 @@ date: 22.09.2026
 `GetIsVisible` / `GetIsReadonly` / `GetNumber` / `GetVersionStamp` / `GetIsGroupMember` / `GetIsEmbedded`.
 
 ## Связь
-Соответствие CREOSON↔`pfc*` — `SKILL_creoson_pfc_map.md`; выгрузка методов —
+Соответствие CREOSON↔`pfc*` — `SKILL_creo_creoson_pfc_map.md`; выгрузка методов —
 `D:\AI\PROBA\pfc_methods_by_class.txt`; карта документации — `SKILL_creo_docs_map.md`.

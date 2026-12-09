@@ -11,6 +11,7 @@ executor: Cline
 # СПИСОК КРАХ-СКИЛЛОВ (D:\AI\repo\crash)
 
 **Закон и шаблоны темы:** `SKILL_crash_constitution.md` (порядок фиксации, шаблон экземпляра, шаблон передачи, правило именования).
+**ОФИЦИАЛЬНЫЙ ШАБЛОН ИМЕНИ КРАХ-СКИЛЛА (зафиксировано 09.12.2026, Волна 2):** `SKILL_crash_<симптом>.md` — префикс `SKILL_crash_` обязателен, `<симптом>` — краткая латинская подпись (дефис/подчёркивание эквивалентны). Поле `name:` допускается как `crash_<симптом>`, так и `<симптом>`. Проверка `dev\skills_check.py` для `crash\` идёт по этому шаблону; поля `executor:` и блок `ОШИБКА` — рекомендательные (заметки, не нарушения).
 **Порядок работы при сбое:** найди свою подпись в группах ниже → прочитай файл → если подпись совпала, увеличь `ПОВТОРЫ` и примени профилактику; если подпись новая — создай новый файл по шаблону из конституции.
 **Актуальный состав папки (на 27.11.2026):** 77 файлов (`SKILL_crash_constitution.md` + `SKILL_crash_index.md` + 75 экземпляров). Точный пересчет — только счетчиком с диска.
 
@@ -23,7 +24,7 @@ executor: Cline
 
 **НОВЫЕ (02.12.2026, нога Kilo — субагенты):**
 *   `SKILL_crash_task-localmodel-empty-output` — локальный субагент (Qwen 3.8) в `task` завершается `completed`, но `task_result` пуст при порции перевода >~150 строк; порция ≤ ~100 строк + проверка непустоты + смена метода; ПОВТОРЫ: 2.
-*   **Реанимация Strata (после перезагрузки):** `SKILL_strata_revive.md`
+*   **Реанимация Strata (после перезагрузки):** `SKILL_llm_strata_revive.md`
 
 
 **НОВЫЕ (27.11.2026, нога 5 — стенд/пульт):**
@@ -39,7 +40,7 @@ executor: Cline
 | ПОВТОРЫ | подпись |
 |---|---|
 **11** | `SKILL_crash_creo-text-not-binary` — искали фичи Creo байт-сигнатурами, а заголовок `#UGC` = ОТКРЫТЫЙ ТЕКСТ |
-**6** | `SKILL_crash_cline_longsession_context_death` — длинная нога молча обрывается; бумаги — СРАЗУ (см. `SKILL_local_agent_cline.md` §1 п.6) |
+**6** | `SKILL_crash_cline_longsession_context_death` — длинная нога молча обрывается; бумаги — СРАЗУ (см. `SKILL_ide_local_agent_cline.md` §1 п.6) |
 **5** | `SKILL_editor_too_large` — `editor` отказывает при `new_text` > ~6000 симв |
 **4** | `SKILL_crash_editor_too_large_and_non_unique_anchors` — блок > 6 КБ или несколько совпадений `old_text` |
 **2** | серия по 2: `appjs-syntaxerror`, `bat_no_dry_run_flag`, `agent_silence`, `search_codebase`, `chatloop-reports`, `command-30s-timeout`, `editor_context_mismatch`, `editor-split`, `creoson-search-pro`, `session-interruption`, `sleep-poll`, `sys-stdout`, `execution-loop`, `editor-studycheck` |

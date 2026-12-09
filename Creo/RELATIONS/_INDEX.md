@@ -9,10 +9,10 @@ priority: medium
 
 Скиллы:
 - `SKILL_creo_relations.md` — справочник relations
-- `SKILL_relations_constitution.md` — конституция relations
-- `SKILL_relations_basics.md` — база relations
-- `SKILL_relations_examples.md` — примеры relations
-- `SKILL_curves_from_equation.md` — кривые из уравнения
-- `SKILL_curves_examples.md` — рецепты кривых
-- `SKILL_spring_compression_generator.md` — генератор пружины сжатия
-- `SKILL_spring_tension_master.md` — эталон пружины растяжения
+- `SKILL_creo_relations_constitution.md` — конституция relations
+- `SKILL_creo_relations_basics.md` — база relations
+- `SKILL_creo_relations_examples.md` — примеры relations
+- `SKILL_creo_curves_from_equation.md` — кривые из уравнения
+- `SKILL_creo_curves_examples.md` — рецепты кривых
+- `SKILL_creo_spring_compression_generator.md` — генератор пружины сжатия
+- `SKILL_creo_spring_tension_master.md` — эталон пружины растяжения

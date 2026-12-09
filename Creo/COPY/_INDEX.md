@@ -8,5 +8,5 @@ priority: medium
 Вход темы — главный индекс: `..\SKILL_creo_index.md`.
 
 Скиллы:
-- `SKILL_copy_assembly_project.md` — умная копия проекта (сборка+детали+чертежи+спутники+семейства)
-- `SKILL_copy_rename.md` — методика копии/переименования моделей
+- `SKILL_creo_copy_assembly_project.md` — умная копия проекта (сборка+детали+чертежи+спутники+семейства)
+- `SKILL_creo_copy_rename.md` — методика копии/переименования моделей

@@ -9,7 +9,7 @@
 
 **Итог замера:** `.mat` — заполнено **8 ключей из 20** (9 свойств пусты во всех 208 файлах);
 `.mtl` — без `PTC_MATERIAL_ID` **364** из 411, без `PTC_HARDNESS` — 314, без `PTC_YOUNG_MODULUS` — 82.
-Полный разбор и словари: `..\SKILL_material_parameters.md`. Артефакты: `D:\AI\log\urn\cline\mat_dict\`.
+Полный разбор и словари: `..\SKILL_creo_material_parameters.md`. Артефакты: `D:\AI\log\urn\cline\mat_dict\`.
 
 ## Полные карты материалов (21.10.2026)
 

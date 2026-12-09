@@ -514,7 +514,7 @@
 
 - с **именем как фактом** (`A_` = ось, `dN` = размер), **или**
 
-- с канонным словарём репо (`MATERIALS_INDEX.md`, `SKILL_material_parameters.md`).
+- с канонным словарём репо (`MATERIALS_INDEX.md`, `SKILL_creo_material_parameters.md`).
 
 
 

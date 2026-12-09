@@ -17,7 +17,7 @@ executor: Cline
 **При старте задачи `D:\AI\INBOX.md` не пуст → сначала REVIVE и фиксация (§5.2), ни одна правка не начинается (03.12.2026, Kilo).**
 
 ## 1. РАЗВЕДКА ФАЙЛА (перед `read_files`)
-1. **Размер в байтах:** `(Get-Item -LiteralPath <p>).Length`. Плюс число строк: `(Get-Content <p>).Count` или `Measure-Object -Line` (`Prog\SKILL_count_files_template.md` — счётчиком с диска).
+1. **Размер в байтах:** `(Get-Item -LiteralPath <p>).Length`. Плюс число строк: `(Get-Content <p>).Count` или `Measure-Object -Line` (`Prog\SKILL_prog_count_files_template.md` — счётчиком с диска).
 2. **ВИЛКА (порог):** файл `≤ 40 КБ` **и** `≤ ~800` строк → можно читать **целиком** (но в пределах лимитов чтения — `.clinerules` §КРАСНЫЕ ЛИНИИ); файл `> 40 КБ` **или** `> ~800` строк → **целиком НЕ читать**, только **диапазонами** `start_line/end_line` по якорю (`SKILL_edit_gotchas.md` §11; карты/индексы вроде `SKILL_index.md` 28 КБ — `AGENT_index.md` L23/L38 — читать только `Select-String`).
 3. **Якорь, а не весь файл:** `Select-String -Pattern <латиница>` → читать только совпавшие строки (+контекст); для `.md` — карта заголовков `Select-String '^#{1,4} '`.
 4. **Кодировка/BOM:** при сомнении — первые байты (`Format-Hex` / `ReadAllBytes`), не «на глаз» (`SKILL_edit_gotchas.md` §2/§11/§15).
@@ -52,9 +52,9 @@ executor: Cline
 
 ## 6. РОДСТВЕННЫЕ СКИЛЛЫ
 - `SKILL_edit_gotchas.md` — правка файлов дома (якоря, лимиты, кодировки): §11 (большие файлы), §2/§15 (BOM/EOL), §1 (якоря), §28 (запуск кода). НЕ про разведку — про сам метод правки.
-- `SKILL_local_agent_cline.md` — режимы ноги и лимиты окна: §1 (экономия контекста), §2.3 (Solo-Chunked). От него зависит бюджет чтения в разведке.
+- `SKILL_ide_local_agent_cline.md` — режимы ноги и лимиты окна: §1 (экономия контекста), §2.3 (Solo-Chunked). От него зависит бюджет чтения в разведке.
 - `.clinerules` — §КРАСНЫЕ ЛИНИИ (лимиты), §4.2 (`Z:`), §4.7 (анти-петля).
-- `Prog\SKILL_count_files_template.md` — счётчики с диска (чем считать «сколько»).
-- `D:\AI\repo\IDE\cline\SKILL_cline_session_audit.md` — разбор истории сессии (для проверки петель постфактум).
+- `Prog\SKILL_prog_count_files_template.md` — счётчики с диска (чем считать «сколько»).
+- `D:\AI\repo\IDE\SKILL_ide_cline_session_audit.md` — разбор истории сессии (для проверки петель постфактум).
 
 === END ===

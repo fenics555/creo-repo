@@ -14,7 +14,7 @@ JLINK даёт полный доступ к `pfc*` и не требует сер
 ## Когда JLINK, а когда CREOSON
 | Задача | Средство |
 |---|---|
-| Рутина: открыть/переименовать/скопировать/параметр/BOM/картинка | **CREOSON** (JSON, дёшево) — `SKILL_creoson_routine.md` |
+| Рутина: открыть/переименовать/скопировать/параметр/BOM/картинка | **CREOSON** (JSON, дёшево) — `SKILL_creo_creoson_routine.md` |
 | Своя программа, цикл по сотням моделей, тонкая логика, экспорт пачкой, UI-команды | **JLINK** (этот скилл) |
 | Уже есть сервер Давыдовки | Creo.JS (канал Creo.JS + Python-сервер 8000) |
 
@@ -145,7 +145,7 @@ model.Export("D:\\out\\pin_splitk.dxf", dxf);          // ✗ XToolkitGeneralErr
 `pfcSessionExamples`, `pfcDimensionExamples`, `pfcModelExamples`, `pfcDisplay*Examples`,
 `MakeVRMLOnEraseExample`, `pfcServerExamplesWF4`;
 асинхронные — `..\jlinkasyncexamples\`; сервлет — `..\jlink_servlet\`; загрузчик — `..\jlink_loader\`.
-(Полная таблица — в `Creo\CREOSON\SKILL_creoson_pfc_map.md`.)
+(Полная таблица — в `Creo\CREOSON\SKILL_creo_creoson_pfc_map.md`.)
 
 ## КАК САМОМУ РАЗВЕДАТЬ ЛЮБОЙ МЕТОД (методология дома)
 1. **Справочник**: `...\Common Files\otk_cpp_doc\otk_methods.txt` — 4165 строк, **717 классов**,
@@ -350,4 +350,4 @@ CREOSON остаётся нужен инструментам агента (`creo
 Конспект: `D:\AI\PROBA\jlink_direct_probe_notes.md`. Пробы: `D:\AI\PROBA\jlink_probe\{DirectProbe,DirectProbe2,DirectProbe3}.java`.
 Карты API: `pfc_api_full_map.txt`, `pfc_api_key_methods.txt`, `pfc_methods_by_class.txt` (скрипт `parse_otk_v2.py`).
 Инструмент: `D:\AI\tools\agent\creo_export\` (+ его `README.md`).
-Соответствие CREOSON↔`pfc*`: `Creo\CREOSON\SKILL_creoson_pfc_map.md`. Конспект полигона: `D:\AI\PROBA\POLYGON_NOTES.md` §17, §19, §20.
+Соответствие CREOSON↔`pfc*`: `Creo\CREOSON\SKILL_creo_creoson_pfc_map.md`. Конспект полигона: `D:\AI\PROBA\POLYGON_NOTES.md` §17, §19, §20.

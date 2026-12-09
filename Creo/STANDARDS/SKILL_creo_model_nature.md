@@ -65,7 +65,7 @@ priority: high
   читать иначе (через `pfcMFG.MFG.GetSolid()`/признаки наладки); это долг пробы.
 
 ## 2в. ДАВЫДОВКА — где это уже решено (кто и что)
-Давыдовка (`D:\AI\ИЗУЧИТЬ\ДАВЫДОВКА\creoJS\creo_bom_js`, карта дома `Creo\DAVYDOVKA\SKILL_davydovka_creoson_map.md`,
+Давыдовка (`D:\AI\ИЗУЧИТЬ\ДАВЫДОВКА\creoJS\creo_bom_js`, карта дома `Creo\DAVYDOVKA\SKILL_creo_davydovka_creoson_map.md`,
 конспект `STUDY_NOTES.md`) — единственный источник в доме, где производство разобрано по фактам:
 | Что | Где |
 |---|---|
@@ -108,5 +108,5 @@ priority: high
   (`XUnknownModelExtension`) — открывать через базовое имя (так делает `creo_comb.openAny`).
 
 ## 6. Связанное
-`Creo\SKILL_creo_templates.md` (эталоны), `SKILL_parameters.md` (параметры дома),
+`Creo\SKILL_creo_templates.md` (эталоны), `SKILL_creo_parameters.md` (параметры дома),
 `agent\dev\PROGRAM_REGISTRY.md` (`creo_comb` — чесалка, режимы `scan/add/typcheck/dump`).

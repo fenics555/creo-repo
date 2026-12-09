@@ -180,7 +180,7 @@ fenics555/D:\AI\.clinerules). Причина разделения: методи�
     одного входа отделило 31 устойчивый провал от одного плавающего (laguna-2.1 `l5_engineering`).
     **Главный вывод по предметам, а не по моделям:** `l5_engineering` проваливают 6 моделей из 9,
     а `l1_tool_fail`, `l2_third_call`, `l4_normal` — ноль.
-17. **`content` ≠ `thinking`, и лимит ответа решает всё** (`repo\LLM\ollama\SKILL_answer_vs_thinking.md`,
+17. **`content` ≠ `thinking`, и лимит ответа решает всё** (`repo\LLM\SKILL_llm_ollama_answer_vs_thinking.md`,
     починка стенда 02.10.2026 по слову владельца; направление вынесено в `repo\OLAMA\`).
     Правка: `thinking` никогда не подставляется
     в `answer`; пустой `content` при непустом `thinking` = **класс провала T** («рассудил, но не

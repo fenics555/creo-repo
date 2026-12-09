@@ -11,7 +11,7 @@ task: спека 112 / Creo-нога, коммит бумаг
 ОШИБКА (дословно, для grep):
 [master ce81b27] spec112 creo leg: pdf removal recorded + library divergence (docs)
  35 files changed, 46 insertions(+), 20 deletions(-)
- rename Creo/{ => API}/SKILL_creojs_api.md (100%)
+ rename Creo/{ => API}/SKILL_creo_creojs_api.md (100%)
 СИМПТОМ: мой docs-коммит (3 файла по замыслу) принёс 35 изменений: 31 rename — чужая
 реорганизация папки Creo (API/, COPY/, CREOSON/, DAVYDOVKA/, DOCS/, INFRA/, RELATIONS/, STANDARDS/),
 сделанная параллельной ногой и лежавшая у неё staged.

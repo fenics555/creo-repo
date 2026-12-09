@@ -3,17 +3,19 @@ name: CHARGE_START
 system: ЗНАНИЯ
 description: Use when: стартовый набор знаний Creo/CREOSON — полные тексты главных скиллов (уже в промпте агента)
 when: стартовый набор, Creo, CREOSON, с чего начать задачу, индекс Creo
-date: 12.10.2026 13:52
+date: 09.12.2026 14:08
 ---
 
 # СТАРТОВЫЙ НАБОР ЗНАНИЙ (читать сразу, это в промпте агента)
 
-**Собрано:** 12.10.2026 13:52
+**Собрано:** 09.12.2026 14:08
 Порядок чтения: индекс Creo → индекс CREOSON → рутина CREOSON → природа модели → общая карта скиллов.
 
 
 
 ===== Creo\SKILL_creo_index.md =====
+> **ВАЖНО ПЕРЕД КОДОМ:** При написании или правке парсеров > 5 КБ сначала прочитай D:\AI\repo\CORE\SKILL_edit_gotchas.md (9  сборка через части и copy /b, запрет old_text > 6 КБ).
+
 ---
 name: creo-index
 system: INDEX
@@ -24,8 +26,8 @@ date: 22.09.2026
 
 ЧТО ЗДЕСЬ: см. раздел «СТРУКТУРА И КАРТА СКИЛЛОВ» ниже — 8 подразделов (API, DOCS, CREOSON, COPY, STANDARDS, RELATIONS, DAVYDOVKA, INFRA).
 КОГДА ОТКРЫВАТЬ: теги [CREO], [PARAMETRIC]
-КОГДА ПИСАТЬ: CRASH триггеры: SKILL_creoson_probe_method, Ошибки\ERR_creoson_write_ops.md
-универсальный закон — D:\AI\repo\SKILL_noga_health.md, специфика среды — в адаптерах
+КОГДА ПИСАТЬ: CRASH триггеры: SKILL_creoson_probe_method, Ошибки\ERR_creoson_write_ops.md, D:\AI\repo\crash\SKILL_crash_creo-text-not-binary.md (ПОВТОРЫ 11 — искать по ТЕКСТУ заголовка `#UGC:2`, не по байтам-сигнатурам)
+универсальный закон — D:\AI\repo\IDE\SKILL_ide_noga_health.md, специфика среды — в адаптерах
 
 ## ⚠️ ЗОНЫ РАБОТЫ С ФАЙЛАМИ (слово владельца, 03.10.2026) — ПЕРВОЕ, ЧТО ЧИТАТЬ
 * **`D:\AI\PROBA` — можно ВСЁ** (создавать, переименовывать, удалять, пробовать, запускать Creo).
@@ -35,7 +37,9 @@ date: 22.09.2026
 * Подробности: `SKILL_creo_file_reading.md` §0.
 
 ## 📌 СОСТОЯНИЕ НА 03.10.2026 (живая проверка, не пересказ)
-* Инструмент чтения «в лоб» — `D:\AI\tools\agent\plm_reader\`, версия **V37**, база — `db\plm_reader_<дата>.db`
+* Инструмент чтения «в лоб» — `D:\AI\tools\agent\plm_reader\`, версия **V121** (26.10.2026; `PARSER_TAG="p23"`),
+  база — `db\plm_reader_<дата>.db`. Дорожная карта инструмента и канон дома (переносимость, автообновление
+  через GitHub, правило дисков) — `D:\AI\tools\agent\plm_reader\STRATEGY_PLM.md`
   (читается свежайший), настройки — `settings\settings.json`. Creo не нужен.
 * Разбор чтения **деталь / сборка / чертёж** и список открытых долгов: `SKILL_creo_file_reading.md` §8.85–8.86.
 * Проба чтения (живая, `PROBA`): деталь — материал/объём/роль/история; сборка — объём/история
@@ -59,20 +63,117 @@ date: 22.09.2026
 `com.simplifiedlogic.nitro.jlink`, а `com/ptc/pfc` в нём **0**; сами `pfc*` — в `pfcasync.jar`
 (1873 класса). Разбор и пробы — `SKILL_creo_api_ecosystem.md`.
 **Давыдовка** идёт каналом **Creo.JS** (мост `creojs.js` + серверные `*.creojs`) + свой
-Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_davydovka_creoson_map.md`.
+Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davydovka_creoson_map.md`.
 
 ## ПОДРАЗДЕЛЫ И КАРТА СКИЛЛОВ
 | Подраздел | Что внутри |
 |---|---|
-| **`READ\`** | **чтение и правка файлов «в лоб» по частям** (03.10.2026): `SKILL_creo_read_core` (ядро формата), `_part`, `_asm`, `_drw`, `_mfg`, `_family` (семейства + библиотека `Libraries`), `_feat` (операции построения), `SKILL_creo_write_raw` (правка в лоб), `SKILL_creo_new_file` (создание файла — подготовка); карта — `READ\_INDEX.md`. Вход: `SKILL_creo_file_reading.md` (исторический конспект 1910 строк, номера §) |
-| `API\` | `SKILL_creojs_api.md` (Creo.JS/`pfc*`), `SKILL_creo_api_ecosystem.md` (каналы: OTK/JLINK/VB/Web.Link/CREOSON) |
+| **`READ\`** |**чтение и правка файлов «в лоб» по частям** (03.10.2026): `SKILL_creo_read_core` (ядро формата), `_part`, `_asm`, `_drw`, `_mfg`, `_family` (семейства + библиотека `Libraries`), `_meta_records` (мета-записи e1 f1), `_feat` (операции построения), `SKILL_creo_write_raw` (правка в лоб), `SKILL_creo_new_file` (создание файла — подготовка); карта — `READ\_INDEX.md`. Вход: `SKILL_creo_file_reading.md` (исторический конспект 1910 строк, номера §)
+* **`SKILL_creo_read_feat.md`** — декодирование графа фич, истории и габаритов (Bounding Box).|
+
+### 🔴🔴 ДЕРЕВО ПОСТРОЕНИЯ И РАЗМЕРЫ — ЧИТАЙ ЭТО ПЕРВЫМ (28.10.2026)
+
+**Порядок:** `READ\SKILL_creo_tree_jlink_etalon.md` → `READ\SKILL_creo_read_feature_types.md`
+→ `READ\SKILL_creo_feature_tree.md` → `READ\SKILL_creo_feat_defs_deep_dive.md`
+→ `Creo\READ\SKILL_creo_bit_level_anatomy.md`. **Только потом лезть в байты** (грабля §86).
+
+- **`READ\SKILL_creo_tree_jlink_etalon.md`** (новый, 28.10.2026) — **ЭТАЛОН из живого Creo**:
+  `D:\AI\tools\agent\creo_export\tree_probe.bat` даёт `#FEAT <n> <feat_id> TYPE_<код> <имя>`,
+  `#DIM feat=… sym=dN dimid=… val=…`, `#PARAM`. Живые эталоны: `g22033` — **9 элементов/8 размеров**,
+  `ctkd_015_23_001` — **19/40**. Грабли: Creo не запущен → `XToolkitNotFound`; имя с версией →
+  `XUnknownModelExtension` (подавать `x.prt`); enum `FeatureType` — номер через `getValue()`.
+- **`READ\SKILL_creo_read_feature_types.md`** — типы фич: в Creo 13 **русские имена** (`ВЫТЯГИВАНИЕ` 9,
+  `СКРУГЛЕНИЕ` 4, `ВРАЩЕНИЕ` 1, `ОПОРНАЯ ПЛОСКОСТЬ` 31), английские коды (`cutextrude`) — **0**.
+- **`READ\SKILL_creo_feat_defs_deep_dive.md`** — 🔴 делимитер `FB E3 F7 80` **ОПРОВЕРГНУТ**
+  (97 частей против 19 элементов) — `split` по нему НЕ режет фичи.
+- **`Creo\READ\SKILL_creo_bit_level_anatomy.md`** — «**KEYS OVER WINDOWS**»: искать КЛЮЧИ
+  (`type\0`, `ref_id\0`, `sub_feat_id\0`), а не окна.
+| `API\` | `SKILL_creo_creojs_api.md` (Creo.JS/`pfc*`), `SKILL_creo_api_ecosystem.md` (каналы: OTK/JLINK/VB/Web.Link/CREOSON) |
 | `DOCS\` | `SKILL_creo_docs_map.md` (где хелпы/PDF/API-руководства в `D:\PTC\CREO12`) |
-| `CREOSON\` | `SKILL_creoson_workflow.md` (цикл, переключение папок), `SKILL_creoson_complete.md` (карта API), `SKILL_creoson_sessions_workdirs.md` (сессии/папки), `SKILL_creo_commands.md` (подбор команды), `SKILL_creoson_write_rules.md` (пишущие), `SKILL_creoson_rename_mechanism.md` (rename), `SKILL_creoson_probe_method.md` (пробы), `SKILL_creoson_inbox_deepseek.md` (долги темы) |
-| `COPY\` | `SKILL_copy_assembly_project.md` (умная копия проекта), `SKILL_copy_rename.md` (методика копии/переименования) |
-| `STANDARDS\` | `SKILL_creo_company.md`, `SKILL_company_config.md`, `SKILL_naming_spec.md`, `SKILL_drawings_eskd.md`, `SKILL_creo_templates.md`, `SKILL_creo_model_nature.md` (природа модели: деталь/сборка/производство), `SKILL_parameters_guide.md`, `SKILL_reference_limits.md`, `SKILL_creo_cards.md` |
-| `RELATIONS\` | `SKILL_creo_relations.md`, `SKILL_relations_constitution.md`, `SKILL_relations_basics.md`, `SKILL_relations_examples.md`, `SKILL_curves_from_equation.md`, `SKILL_curves_examples.md`, `SKILL_spring_compression_generator.md`, `SKILL_spring_tension_master.md` |
-| `DAVYDOVKA\` | `SKILL_davydovka_creoson_map.md` (карта Давыдовка ↔ CREOSON) |
-| `INFRA\` | `SKILL_creostart_fleet.md` (флот, старт машин), `SKILL_object_creoson_tests-01_asm.md` (объектные пробы) |
+| `CREOSON\` | `SKILL_creo_creoson_workflow.md` (цикл, переключение папок), `SKILL_creo_creoson_complete.md` (карта API), `SKILL_creo_creoson_sessions_workdirs.md` (сессии/папки), `SKILL_creo_commands.md` (подбор команды), `SKILL_creo_creoson_write_rules.md` (пишущие), `SKILL_creo_creoson_rename_mechanism.md` (rename), `SKILL_creo_creoson_probe_method.md` (пробы), `SKILL_creoson_inbox_deepseek.md` (долги темы) |
+| `COPY\` | `SKILL_creo_copy_assembly_project.md` (умная копия проекта), `SKILL_creo_copy_rename.md` (методика копии/переименования) |
+| `STANDARDS\` | `SKILL_creo_company.md`, `SKILL_creo_company_config.md`, `SKILL_creo_naming_spec.md`, `SKILL_creo_drawings_eskd.md`, `SKILL_creo_templates.md`, `SKILL_creo_model_nature.md` (природа модели: деталь/сборка/производство), `SKILL_creo_parameters_guide.md`, `SKILL_creo_reference_limits.md`, `SKILL_creo_cards.md` |
+| `RELATIONS\` | `SKILL_creo_relations.md`, `SKILL_creo_relations_constitution.md`, `SKILL_creo_relations_basics.md`, `SKILL_creo_relations_examples.md`, `SKILL_creo_curves_from_equation.md`, `SKILL_creo_curves_examples.md`, `SKILL_creo_spring_compression_generator.md`, `SKILL_creo_spring_tension_master.md` |
+
+## 🔴🔴 ДОГМЫ CREO (читать ПЕРВЫМИ — закон владельца)
+
+| Догма | Файл | Суть |
+|---|---|---|
+| **CREO — ТОЧНАЯ ПРОГРАММА, НИЧЕГО НЕ ОКРУГЛЯЕТ** | `SKILL_GRABLI.md` **§165** (**critical**) | «Creo — точная программа, и ничего там не округляется» (владелец, 30.10.2026). **ЗАПРЕЩЕНО:** «обрезано/округлено до N знаков» · считать `27.1953` и `27.19` одним размером (**дельта 0.0053** ⇒ РАЗНЫЕ) · приводить к сетке (`1/64`·`0.390625`·`25/128`) · «разные ревизии → разные номиналы» без точного расчёта. **ЗАМЕР:** `f32(54.3906)` = **54.39059829711914** ≠ `54.390625` (разница **2.5e-05**) ⇒ округления нет. Читать значение **как есть**, сравнивать **точно** |
+| **🔴 МАССА/ОБЪЁМ/ПЛОЩАДЬ ЧИТАЮТСЯ ИЗ ФАЙЛА — ПЛМ НЕ СЧИТАЕТ** | `SKILL_GRABLI.md` **§167** (**critical**) | «Creo также считает со своими параметрами и объёмы, и массу… **ПЛМ не считает, а только СЧИТЫВАЕТ. Все параметры масс уже известны. В ПЛМ читаем ИЗ ФАЙЛА!**» (владелец). **ЗАМЕР:** `@0xC0B9 e3 32 [28] 98 00 e2 97 25 29 9f` → lead=0x3F → **0.0234408764602364** = **точно J-Link** ✅. **ФОРМАТ:** `e3 32 [тип] [7 БАЙТ] f1` (7 байт = double без старшего; восстанавливать по плотности металла). Формат дома: `READ\SKILL_creo_read_mass_double.md` (проверен **6/6** + 486 моделей). **§166 ОТМЕНЁН в этой части** |
+| **🏆 ЧЕРТЁЖ `.drw`: связь с моделью + вложенные копии** | `SKILL_GRABLI.md` **§168** | `.drw.1` = **11 853** (`.dxf` 131 · `.dwg` **53** — Creo не пишет). Шапка: `CMNM` (имя) · `REVS` · `MACH` · `UOBJ_ID` · `DBID`. **Связь:** `#Dwg_Models → model_names → "BESEDKA-000-SB.ASM"` (текст!). Карта TOC **читаема текстом**. **🔥 Вложенные копии:** `#AllFeatur` · `#BasFullData` · `#DwgData` идут **×3** (`IntPrt0` · `IntPrt18`). ⚠️ Своей массы в `.drw` **нет** — законно |
+| **🏆 ИСТОРИЯ В ЧЕРТЕЖЕ `.drw` — ЧИТАЕТСЯ ПО КАНОНУ** | `SKILL_GRABLI.md` **§169** | `typed_data(MdlStored)` @0x833C: **`user_name`** (`"USER"`) · **`modif_time`** (`tm_sec·min·hour·mday·mon·year−1900` ⇒ **UTC**) · **`rev_string`** (`"37"`) · **`comment`** (UTF-8 «Наименование компьютера: 'frezer-4'») · **`Proe_version`** (`"Creo 9.0.1.0"`) · `uobj_id`/`rec_uobj_id`/`gcd_uid`. **Хронология:** `e1 f6 e1 <LOGIN> 00 e2 <6 байт UTC>` (десятки записей). **ДВА счётчика:** `rev_string` (человеческая) ≠ `revnum` (внутренний). **История ×3:** чертёж + `IntPrt0` + `IntPrt18` |
+| **🏆 МАССОВЫЙ СБОР ПЛМ «В ЛОБ»: МАССА + ИСТОРИЯ — РАБОЧИЙ КОНВЕЙЕР** | `SKILL_GRABLI.md` **§170** | Полный проход **70 615 файлов** за **1 049.5 с (17.5 мин)**, только чтение Z:. **`.prt` 19 899 → с МАССОЙ 19 229 (96.6%)** (плотности 6.009..9.49, среднее **7.843** = сталь/чугун/бронза). **`.drw` 12 363 → с ИСТОРИЕЙ 8 707 (70.4%)**. **Версии Creo:** 6.0:2274 · Creo 8.0.1.0:1312 · 9.0.1.0:1095 · 4.0:991 · 10.0.2.0:855 · 11.0.2.0:814 · 3.0:639. **База:** `params` += MASS/PRO_MP_VOLUME/PRO_MP_DENSITY **19 229** (+57 687) · `history` += **17 273** (.drw, 1 860 файлов, `first`/`last`) · чистка `history.creo` мусор **8 358 → 0**. **Бэкап:** `db\backup\plm_reader_20261030_pre_mass.db`. **ВЫВОД:** всё уже посчитано Creo — ПЛМ только СЧИТЫВАЕТ |
+| **ВЫЧИСЛЯЕМОЕ (номинал) — искать по ИМЕНАМ ПОЛЕЙ** | `SKILL_GRABLI.md` **§163/§164** | `dim_array` в `#BasFullData`: `value`·`bck_value`·`nominal_value` = **КОД** `2f 4a 00`; схема читается (`dim_type`·`feat_id`·`tol_type`·`digits`) |
+| **ИМЕНА ЗАДАЁТ ЧЕЛОВЕК — СВЯЗЬ ВНУТРИ ФАЙЛА** | `SKILL_GRABLI.md` **§95** (**critical**) | фильтр по виду имени запрещён; признак — только из структуры |
+| **В СИСТЕМЕ УЧЁТА НЕ МОЖЕТ БЫТЬ ДВУХ ПРАВД** | `SKILL_GRABLI.md` **§85** (**critical**) | настройки/база/скан/связи — одни |
+| **ШАРУ `Z:` АГЕНТ НЕ ТРОГАЕТ** | `SKILL_GRABLI.md` **§82** (**critical**) | ни в каком виде |
+
+## 🔴🔴 НОГА 30.10.2026 (продолжение — приоритеты эстафеты закрыты) — ЗАКОН МЕТОДА + СВЯЗИ + ТИПЫ (ГЛАВНОЕ ЗА 4 ДНЯ)
+
+| Тема | Где | Суть |
+|---|---|---|
+| **Грабли (General)** | `SKILL_grabli_general.md` | общие инженерные грабли агента |
+| **Грабли PLM** | `Creo\PLM\SKILL_creo_plm_grabli.md` | грабли и догмы PLM Reader |
+| **Грабли Creo** | `Creo\SKILL_creo_grabli.md` | грабли и открытия формата Creo |
+| **🔴 КАРТ `#UGC_TOC` — ОТ 2 ДО 3 у каждого файла** | `SKILL_GRABLI.md` **§152** | парсить РАЗДЕЛЬНО; адрес `< размера файла`; **ДЕДУП по (имя, offset)** — иначе `SldRegenRevInfo` считается дважды |
+| **🏆 КОДЫ ТИПОВ ЭЛЕМЕНТОВ: `feat_defs_<N> − 910 = pfcFEATTYPE`** | `SKILL_GRABLI.md` **§154/§156** | `911→HOLE` · `913→ROUND` · `916→CUT` · `923→DATUM_PLANE` · `927→DRAFT` · `1007→WORKCELL`. Типы = `911…1031`; `1232+` = **`id` записи**, НЕ тип (§157) |
+| **🏆 НОМИНАЛ РАЗМЕРА ЧИТАЕТСЯ ИЗ ФАЙЛА — `2F B1 B2`** | `READ\SKILL_creo_dim_nominal.md` **+ §173** | Формат: в файле `2F <B1> <B2>` → double `40 <B1> <B2> 00 00 00 00 00` (B1<0x40 → lead 0x3F). **Подтверждено:** `2F 4A 00`=**52.0** (=J-Link `d9 val=52.0`) · 32.0 · 18.0 · 14.5 · 360.0 · 8.0 · **1.3975/224.75/381.0** (литейка). Секция `#BasFullData→dim_array`; **`feat_id` = привязка размера к элементу**; **`tol_class` = КВАЛИТЕТ**. Число ТОЧНОЕ (§165) |
+| **🔥 ВНУТРЕННИЕ `PRO_MP_*` (42) + ОКНО «ПОСТРЕГЕНЕРАЦИИ»** | `READ\SKILL_creo_internal_props.md` **+ §174** | 42 внутренних параметра (MASS·VOLUME·AREA·DENSITY·COGX/Y/Z·CSYS·INERTIA_ORIGIN·IXX…IZZ·TRF_11…43·ALT_*) — **читаются из файла**. **ОКНО ПОСТРЕГЕНЕРАЦИИ найдено:** `chg_param_arr → feat_id·feat_type·name → old_state(p_val) → new_state(p_val)` = **ЧТО ИЗМЕНИЛОСЬ**. ⚠️ слов `relation`/`equation` в файле **0** — искать по `chg_param_arr`/`param_restr_entry` |
+| **🏛️ PLM-РИДЕР: АРХИТЕКТУРА + ЗНАНИЯ + ГРАБЛИ (главный скилл темы)** | `Creo\PLM\SKILL_creo_plmreader.md` | **4 инструмента** (Database · SCANNER · CONNECTION · GRAPH, write-isolation) · **схема 19 таблиц** · **открытия Creo** (§65·§107·§167·§171·§173·§174) · **9 граблей** (G1–G9: «скан не работал» · health · 30–45 проходов) · **правила кода** (комментарии 2 вида · блоки `[ВРЕМЕННО]` · бесшовность GitHub) · **план перехода** (0–8: скилл → замер → scanner_new → сравнение → переключение → худение engine → Database → построитель) |
+| **🏆 ЕДИНЫЙ СКАНЕР ДОМА `engine.py` — что читает/пишет** | `READ\SKILL_creo_scanner_engine.md` **+ §172** | `engine.py` (227 КБ) пишет **11 таблиц** за 1 чтение: snapshots · params · history · health · links · derived · props · family · folders · changes · meta + **превью**. Готовые функции: `scan_item` · `creo_params` · `family_of` · `creo_history` · **`creo_health`** (замер: `reg_status=102`→«требует регенерации»!) · `merge_base_parts` · `asm_components` · `save_media`. **ПРАВИЛО: новый канал = НОВАЯ ФУНКЦИЯ В ДВИЖКЕ, не отдельный скрипт** |
+| **СЛОВАРЬ: `pfcFeature.h` (живой)** | `D:\PTC\CREO13\...\otk\otk_cpp\include\pfcFeature.h` | 20 038 Б, enum `pfcFeatureType` = 314 имён (FEATTYPE = 280). **Три шкалы:** API 0…279 · файл 911…1031 (−910) · `TYPENUM` Creo 10…100 |
+| **НАЙДЕНО: связи и статус В ФАЙЛЕ (C API не нужен)** | `SKILL_GRABLI.md` **§152** | `num_parents`/`parents_checksum` — в **`VisibGeom`** (литейка = **11 родителей**); `is_item_alive` = `01`; `ref_models_data` = ссылка (`e1`) |
+| **ФОРМАТ ЧИСЕЛ: `F8 <len> <байты>` / `F4` / `F1`; `e1/e2/e3/f6` = ССЫЛКИ** | `SKILL_GRABLI.md` **§155** | значение читать **ПЕРЕД** `E0` (`<знач> E0 <тип> <ИМЯ> 00`); `f8 14` = массив 14 байт (хеш) |
+| **ТИП ФАЙЛА — В ЗАГОЛОВКЕ `#UGC:2`, НЕ в расширении** | `SKILL_GRABLI.md` **§149** | `PART` · `PART/SKEL_MODEL` (скелетон) · `PART/BULK` («BLK») · `ASSEMBLY/ASSEM_MFG` · `MFG_TOOL_PATH` (`.tph`) · `INST_PART` (`.xpr`) · `DRAWING` |
+| **`.tp` = `Pro/CLfile` — ЧИТАЕТСЯ ТЕКСТОМ** | `SKILL_GRABLI.md` **§149** | `MFGNO` · `OPERATION NAME` · `NC SEQUENCE NAME` · `TOOL_TYPE` · `CUTTER DIAMETER` · `SPINDL RPM` · `FEDRAT` · `GOTO/CIRCLE` |
+| **ТИПЫ ЭЛЕМЕНТОВ МАНУФАКТУРИНГА (19 блоков)** | `SKILL_GRABLI.md` **§138–§144** | `DESCRIPTION` · `MACHINING_TIME` (читается!) · `SPINDLE_SPEED` · `CUTTER_DIAM` · `CUT_FEED` · `usage` · `TOOL_ID` |
+| **`MACHINING_TIME` — ЧИТАЕТСЯ ИЗ ФАЙЛА** | `SKILL_GRABLI.md` **§141** | `struct.unpack('>f', байты[1:5])` → минуты (2.63…3.50); 8 байт начинаются с `F7 40` = заголовок, не double |
+| **АРХИВ ФАЗ 7–14 (журнал)** | `READ\ARCHIVE\FASY_7_14_29.10.2026.md` | вынесено из `SKILL_creo_tree_jlink_etalon.md` для читаемости; итоги — сводкой в конце скилла |
+| **`cadmpeg` для Creo бесполезен** | `SKILL_GRABLI.md` **§142** | Creo у него уровень `L1` (SolidWorks `L3`, Fusion `L5`); «cadmpeg» = «FFmpeg для CAD», НЕ картинки |
+| **ИСТОЧНИКИ ГЕОМЕТРИИ** | **`READ\SKILL_creo_geometry_sources.md`** | `SolidPrimdata` = **тесселяция** (для показа, НЕ точные размеры); точная геометрия — `VisibGeom`/`NovisGeom` (прототипы) |
+| **`srf_array` — МОСТ «элемент ↔ геометрия»** | `SKILL_GRABLI.md` **§159** | `VisibGeom.active_geom` (58) · `NovisGeom.inactive_geom` (115) · `ActDatums.act_datum_geoms` (12); поля `geom_id · geom_type · feat_id`. Схема объявлена ОДИН раз (`fb`=структура), записи — потоком (**не считать записи по числу полей**) |
+| **🔴 МОСТ `feat_id` = `symbol_key` НАЙДЕН; ТЕКСТА ИМЕНИ В ФАЙЛЕ НЕТ** | `SKILL_GRABLI.md` **§160** | `srf_array.feat_id` (`00 63`) **=** `feat_defs_917.symbol_key` (`00 63`); `id` в `FeatDefs` = `fb e3` — **ссылка**; `table_id` ПУСТ; `#FeatDefsIndex` = список кодов (`f8 06`, слова по 2 байта). Имена (EXTRUDE/ROUND/«ВЫТЯГИВАНИЕ») = **0 вхождений** ⇒ **текст только J-Link** |
+| **🔴 `parent_feats` = МАССИВ ID РОДИТЕЛЕЙ (литейка)** | `SKILL_GRABLI.md` **§161** | `f8 <N>` → **N СЛОВ по 2 байта** (не N байт!): `@0x28272 f8 03 → 0xA029·0x9EAA·0xA068` · `@0xADDC4 f8 02 → 0xA029·0x9F2F` · `@0x1DFA79 f8 01 → 0xA029`; `GeomOwn_feat_id_arr` → владелец `0xA029`; `owner_feat_revnum`=22. Диапазон = с `feat_id` ⇒ **шкала одна**. ⚠️ 11≠найденные 6 — нужен J-Link |
+| **ГРАБЛЯ №12: СДВИГ НА 1 БАЙТ при чтении массива** | `SKILL_GRABLI.md` **§161** | данные начинаются с `m.start() + len(name) + 3` (имя+NUL+`f8`+`N`). Сдвиг дал `0x299E` вместо `0xA029` — **правдоподобная ложь**; проверять на смысл (диапазон `feat_id`) |
+| **🏆 ЖИВОЙ CREO: ФОРМУЛА `−910` ПОДТВЕРЖДЕНА (8 совпадений) + ТЕКСТ ИМЁН** | `SKILL_GRABLI.md` **§162** | `#FEAT id=99 TYPENAME=ВЫСТУП SUB=Вытягивание TYPENUM=TYPE_7` = `feat_defs_917` ✅ · ОТВЕРСТИЕ TYPE_1=`911` · ВЫРЕЗ TYPE_6=`916` · ОПОРНАЯ ПЛОСКОСТЬ TYPE_13=`923` · УКЛОН TYPE_17=`927` · СКРУГЛЕНИЕ TYPE_3=`913`. **Запуск:** `tree_probe.bat` + Creo живой (`parametric.exe`, cwd `Z:\PTC\CREO-START\START-STD`). **ГРАБЛИ запуска №13–16** |
+| **ПРИРОДА ТИПОВ ФАЙЛОВ (5 прогонов J-Link)** | `SKILL_GRABLI.md` **§162** | `PART`=дерево+размеры · `PART/SKEL_MODEL`=**только датумы/кривые, тел НЕТ** · `PART/BULK`=**FEAT=0, но параметры читаются** · `ASSEMBLY`=**КОМПОНЕНТ TYPE_89** + `ОБОЗНАЧЕНИЕ`/`ТИП`/`ФОРМАТ` |
+| **⚠️ `ListParents()` J-Link = ПУСТО ( vs `num_parents`=11 в файле)** | `SKILL_GRABLI.md` **§162** | `parents=[]` у ВСЕХ моделей ⇒ поле `parent_feats` (§161) — **единственный рабочий источник родителей** |
+| **🏆 НОМИНАЛЫ: В ФАЙЛЕ НЕТ, ЕСТЬ В J-Link + `arch_dims` (РАЗОБРАНО)** | `SKILL_GRABLI.md` **§163** | Записи `dN` в файле читаются (`dim_name`·`mod_type`·`feat_id`·`ft_type`), но **значение = ССЫЛКА**: `d45`=**8.0** и `d24`/`d34`=**16.0** имеют **ИДЕНТИЧНЫЕ байты** ⇒ не номинал. Отвергнуты замером: f32/f64/f16/текст/int/массив (0–противоречия). **ИСТИНА:** текущий номинал — **J-Link `#DIM val=52.0`**; архив — `arch_dims` (**11 855 моделей**, `{"d9":54.3906}`); **история** — `arch_dim_ch` (224 845 строк, `old_val`→`new_val`, kind='размер') |
+| **🔥 РАЗНЫЕ РЕВИЗИИ = РАЗНЫЕ НОМИНАЛЫ** | `SKILL_GRABLI.md` **§163** | `CTKD_015_23_001`: `arch_dims`=**54.3906** (02.02.2023) vs J-Link=**52.0** (живой файл) ⇒ **история размеров РАБОТАЕТ**, показывать в ПЛМ |
+| **ГРАБЛЯ №17: одинаковые байты у РАЗНЫХ значений = ССЫЛКА** | `SKILL_GRABLI.md` **§163** | правило дома «если одно число у всех — это ссылка» (GRABLI §136); проверено на 3 параметрах |
+| **🏆 ОБЩАЯ КАРТА ФАЙЛА (48 секций) + `dim_array` РАЗОБРАНА** | `SKILL_GRABLI.md` **§164** | `#UGC:2 PART **1873**` · `#BasFullData 0x30906 → dim_array f8 44 (68)`; поля: `type`·`dim_type`(0x3E)·`feat_id`(0x63=99)·`value`·`nominal_value`·`tol_type`·`digits`·`bound`. **НОМИНАЛА НЕТ — структурно:** `value`=`bck_value`=`nominal_value` = `2f 4a 00` (ОДИНАКОВЫ у разных размеров) и `0x2F4A00` > размера файла ⇒ **КОД, не величина** |
+| **ГРАБЛИ МЕТОДА №18–21 (номиналы)** | `SKILL_GRABLI.md` **§164** | ❌ искать «совпадения чисел» перебором вместо чтения **имён полей** · парсер брал байты ПЕРЕД именем (значение — **ПОСЛЕ** `e0 <len> "имя" 00`) · `f8 <N>` = **N 2-байтных слов** · смещение считать `len(name)+1` |
+| **ВОССТАНОВЛЕНИЕ ДВОЙНОЙ КОДИРОВКИ** | `SKILL_GRABLI.md` **§158** | формула `chr(cp1251(байт))`, 5 шагов; **НЕ применять декод дважды** |
+
+**⚠️ ГРАБЛИ НОГИ (не повторять):** `#FeatDefs` (раздел) ≠ `feat_defs_<N>` (запись); перебор баз — метод ложных
+ответов (истина = совпадение со СМЫСЛОМ); `editor` с `old_text` = заголовок соседней секции ТЕРЯЕТ её
+(лечение: `insert_line` + проверка `Select-String '^## '`).
+
+## 🔴 Нога 29.10.2026 — плотность/масса и карточка материала (ЗАКРЫТО)
+
+| Тема | Где | Суть |
+|---|---|---|
+| **Плотность/масса/объём из `.prt`** | `READ\SKILL_creo_read_mass_double.md` + код `TOOLS\ftype_probe\creo_full.py::mass_properties` | схема `E3 32` + 7 байт + перебор ведущего байта `0x30..0x4F`; плотность = `MASS/VOLUME` |
+| **🏆 МАССА/ОБЪЁМ/ПЛОЩАДЬ — СЕКЦИЯ `mass_prop` (НЕ `PRO_MP_MASS`!)** | `READ\SKILL_creo_mass_prop.md` **+ §175** | Секция `mass_prop_data→p_mp_report_data→mass_prop`: `volume`/`surfarea` = `00 2D <7 байт>` lead **0x40**; `density` = `00 23 <7 байт>` lead **0x3E** (=7.85e-06 кг/мм³ СТАЛЬ). **МАССА = volume × density** (НЕ хранится!). **СВЕРЕНО С J-Link: 0.0234408764602364 — 16/16** ✅. ⚠️ `PRO_MP_MASS` — «схемное», НЕ масса. Файлы `-z` без `mass_prop` — законно |
+| **Правка кода 29.10.2026** | `creo_full.py` строки 79–84 | снята ЖЁСТКАЯ граница `6e-6…9.5e-6` («металл») → окно `1e-9…1e-2`; она отбрасывала верный ответ (чугун `10.3 г/см³` → `None`) |
+| **Сверка** | J-Link `mass_probe.bat` | `din912` → файл `0.02894438244 кг / 3618.0478 мм³` = **8.0 г/см³**; J-Link `0,0289444 / 3618,05` — совпадение до 10 знаков |
+| **Карточка материала В ДЕТАЛИ** | `READ\SKILL_creo_tree_jlink_etalon.md` | 30+ полей: `PTC_MASS_DENSITY`, `_YOUNG_MODULUS`, `_POISSON_RATIO`, `_HARDNESS`, `_CONDITION=STEEL`, `_MATERIAL_SOURCE`, `_MATERIAL_ID`, `PTC_UNITS_*` |
+| **Наследование материала** | там же | каналы `PTC_MASTER_MATERIAL` / `_REPORTED_` / `_ASSIGNED_` ⇒ у потомка (`ctkd.prt`) карточки НЕТ — брать у родителя |
+| **Имя материала** | там же | `\xe3\x33 <строка>` → `V-CH_50` (русский алиас `ВЧ-СБ-50` — отображение Creo) |
+| **Грабли (General)** | `SKILL_grabli_general.md` | общие инженерные грабли агента |
+| **Грабли PLM** | `Creo\PLM\SKILL_creo_plm_grabli.md` | грабли и догмы PLM Reader |
+| **Грабли Creo** | `Creo\SKILL_creo_grabli.md` | грабли и открытия формата Creo |
+| **ПОКРЫТИЕ ПАРСЕРА** | `READ\SKILL_creo_tree_jlink_etalon.md` | папка Электон: **324 файла → читаются 302 (93 %)**; **21 «нулевых» — ВСЕ с суффиксом `_z`/`-z`** = заготовки без дерева (парсер прав) |
+| **КОДЫ `b` ПО ФАЙЛАМ + ПАРЫ** | там же | `3`=фичеры · `5`=плоскости · `21`=ОСИ · `25`=РАЗМЕР · `2`=компонент; **5 пар «фичер↔размер»: `id=N` фичер + `id=N+1` `b=25` — имя совпадает** |
+| **`names_table` — ПОЛЕ ВНУТРИ `MdlStatus`** | там же | в TOC секции `names_table` **НЕТ**; есть `MdlStatus` ⇒ это поле схемы. **Мой парсер и `feat_records.py` читали одни байты** |
+| **`feat_records.py` — под ДРУГУЮ версию Creo** | `TOOLS\ftype_probe\feat_records.py` | требует `featssrf`/`cutextrude` — в файлах Электона **0 вхождений** ⇒ **0 записей**. Адаптировать под маркер `\xf6` |
+| **АРТЕФАКТ `\xe3` → ведущая `3`** | `READ\SKILL_creo_tree_jlink_etalon.md` | `'3M16x1.5'`=`M16x1.5` · `'3PRO_MP_CSYS'`=`PRO_MP_CSYS` · `'3GEOMETRY'`=`GEOMETRY` — потерянные имена `.prt` |
+| **Грабли (General)** | `SKILL_grabli_general.md` | общие инженерные грабли агента |
+| **Грабли PLM** | `Creo\PLM\SKILL_creo_plm_grabli.md` | грабли и догмы PLM Reader |
+| **Грабли Creo** | `Creo\SKILL_creo_grabli.md` | грабли и открытия формата Creo |
+| `DAVYDOVKA\` | `SKILL_creo_davydovka_creoson_map.md` (карта Давыдовка ↔ CREOSON) |
+| `INFRA\` | `SKILL_creo_creostart_fleet.md` (флот, старт машин), `SKILL_creo_object_creoson_tests-01_asm.md` (объектные пробы) |
 | корень | этот индекс + `cards\` (карты моделей, сырые близнецы) + `SKILL_creo_file_reading.md` (чтение файлов «в лоб»: история, упакованные числа, оглавление, параметры и отношения; §8.70–8.81 от 28–29.09.2026; инструмент `plm_reader` V24) + `CREO_MAP.md`, `SKILLS_MAP.md` |
 | проверка хозяйства | **спека прогона — `D:\AI\СПЕКИ\СПЕКА_ПРОВЕРКИ_CREO.md`** (установка/настройки `CREO-START`, библиотеки `Libraries`, склад `Work`, тормоза, ошибки, предложения). Читается целиком до первого действия; живые файлы Creo не менять |
 | **СТОРОННИЕ ПЛАГИНЫ** | **отдельная папка-направление `D:\AI\repo\B&W\`** (03.10.2026, Cline): набор B&W Plugins Suite — 15 модулей SMART\* от B&W Software GmbH, канал `protkdat` (как VERICUT), лицензия FlexNet:6501. Вход: `B&W\README.md`, конспект `B&W\STUDY_NOTES.md`, скилл-заготовка `B&W\SKILL_BW_PLUGINS.md`. **Ничего не установлено.** Под CREO13 есть только 3 модуля из 15: SMARTHolechart 19.4.1.0 (работает с `.hol` — прямо в тему конспекта «Таблица отверстий»), SmartMBDTools 13.0.5.0, SmartOptics 13.0.0.0 (⚠️ ломает mapkey). Ключевое: **52 проверки модели вендора** (SMARTUpdate) — готовый перечень «что контролировать» для нашего движка правил (`B&W\15_КАТАЛОГ_ПРОВЕРОК_SMARTUPDATE.md`); карта файлов распакованных тел — `B&W\14_КАРТА_ФАЙЛОВ_ПРАВИЛО.md`; что в агенте лучше — `B&W\16_ЧТО_В_АГЕНТЕ_ЛУЧШЕ.md`. Подробности про канал — `API\SKILL_creo_api_ecosystem.md` § «СТОРОННИЕ ПЛАГИНЫ» |
@@ -88,18 +189,27 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_davydovka_
 `SKILL_creo_docs_map.md`; разбор каналов — `SKILL_creo_api_ecosystem.md`).
 Копии-дубли PTC в репо удалены словом пользователя 22.09 (в гит не возвращать); справка — в установке `D:\PTC\CREO12` (карта: `SKILL_creo_docs_map.md`).
 Временная папка разбора `D:\AI\ИЗУЧИТЬ\CREO` разбирается и удаляется пользователем — на неё
-в скиллах не опираться.
+в скиллах не опираться.# Creo Binary Analysis Skills
+- [Matrix Extraction](D:\AI\repo\Creo\READ\SKILL_creo_read_asm_matrix.md)
+-   * * R E A D \ \ S K I L L _ c r e o _ r e a d _ r e l a t i o n s _ f a m i l y . m d * *   |   R e l a t i o n s ,   F a m i l y   T a b l e ,   L i n k s   ( S t a g e   4 ) 
+ 
+ 
+- [ ] **`creo-reverse-diff`** (D:\AI\repo\Creo\READ\SKILL_creo_reverse_diff.md) | Реверс-инжиниринг секций через эталонный diff.
+| - [ ] **creo-read-drw** (D:\AI\repo\Creo\READ\SKILL_creo_read_drw.md) | ������ �������� .drw (Stage 5) |
+| - [ ] **creo-read-mfg** (D:\AI\repo\Creo\READ\SKILL_creo_read_mfg.md) | ������ ��� .mfg (Stage 5) |
+
+- [ ] **creo-tree-unpacker** (D:\\AI\\repo\\Creo\\READ\\SKILL_creo_tree_unpacker.md) | Изолированная распаковка 100% байтов в JSON-дерево.
 
 
 ===== Creo\CREOSON\_INDEX.md =====
-- `SKILL_creoson_routine.md` — CREOSON для рутины: полный практический разбор (18 групп, 199 функций, сценарии, грабли: кириллица, перезапуск, PID)
-- `SKILL_creoson_workflow.md` — полный цикл работы в CREOSON (подключение, папки/переключение, чтение/запись)
-- `SKILL_creoson_pfc_map.md` — CREOSON ↔ PTC `pfc*`: карта соответствия, проба прямого чтения через JLINK, карта JLINK-примеров
+- `SKILL_creo_creoson_routine.md` — CREOSON для рутины: полный практический разбор (18 групп, 199 функций, сценарии, грабли: кириллица, перезапуск, PID)
+- `SKILL_creo_creoson_workflow.md` — полный цикл работы в CREOSON (подключение, папки/переключение, чтение/запись)
+- `SKILL_creo_creoson_pfc_map.md` — CREOSON ↔ PTC `pfc*`: карта соответствия, проба прямого чтения через JLINK, карта JLINK-примеров
 
 
-===== Creo\CREOSON\SKILL_creoson_workflow.md =====
+===== Creo\CREOSON\SKILL_creo_creoson_workflow.md =====
 ---
-name: creoson-workflow
+name: creo_creoson_workflow
 system: Creo
 description: Use when: практическая работа в CREOSON от начала до конца — подключение, рабочие папки и ПЕРЕКЛЮЧЕНИЕ, открытие/закрытие, чтение/запись, ограничения среды
 when: creoson, workflow, connect, sessionId, creo:pwd, creo:cd, file:open, file:erase, переключение, рабочая папка, вывод команд
@@ -107,10 +217,10 @@ priority: critical
 date: 22.09.2026
 ---
 # CREOSON: ПОЛНЫЙ РАБОЧИЙ ЦИКЛ (как работать и переключаться)
-Спутники: `SKILL_creoson_complete.md` (карта API), `SKILL_creoson_sessions_workdirs.md`
+Спутники: `SKILL_creo_creoson_complete.md` (карта API), `SKILL_creo_creoson_sessions_workdirs.md`
 (сессии и папки, живые пробы), `SKILL_creo_commands.md` (быстрый выбор команды),
-`SKILL_creoson_write_rules.md` (пишущие), `SKILL_creoson_rename_mechanism.md`,
-`SKILL_copy_assembly_project.md` (копия проекта).
+`SKILL_creo_creoson_write_rules.md` (пишущие), `SKILL_creo_creoson_rename_mechanism.md`,
+`SKILL_creo_copy_assembly_project.md` (копия проекта).
 
 ## 1. Канал и ручка сессии
 - Эндпоинты: `POST http://127.0.0.1:8080/creoson` (JSON) и `/server`; порт дома 8080
@@ -151,8 +261,8 @@ date: 22.09.2026
 
 ## 6. Переименование и копия (кратко)
 - Rename — только `onlysession:true` → `file:save` (дисковый `file:rename` = General Error).
-  См. `SKILL_creoson_rename_mechanism.md`.
-- Копия проекта (сборка+детали+чертежи+спутники+семейства) — `SKILL_copy_assembly_project.md`.
+  См. `SKILL_creo_creoson_rename_mechanism.md`.
+- Копия проекта (сборка+детали+чертежи+спутники+семейства) — `SKILL_creo_copy_assembly_project.md`.
 
 ## 7. Ограничения среды (живые факты 22.09.2026)
 - Один creoson = ОДИН Creo. При 2+ запущенных Creo свежий creoson на `connect` возвращает
@@ -199,7 +309,7 @@ date: 22.09.2026
   (обработка → ссылочная сборка `ст-чпу-2.asm` → 5 деталей).
 - Живые прогоны умной копии (22.09.2026): семейство `df-stp2-gdf` (таблица сохранена, 3 исполнения
   `DF-STP2-GDF-01/02/03`) и mfg `ст-чпу-2-mfg.asm` (13 моделей, все `error:false`) —
-  подробности в `SKILL_copy_assembly_project.md`.
+  подробности в `SKILL_creo_copy_assembly_project.md`.
 
 
 ===== Creo\STANDARDS\SKILL_creo_model_nature.md =====
@@ -270,7 +380,7 @@ priority: high
   читать иначе (через `pfcMFG.MFG.GetSolid()`/признаки наладки); это долг пробы.
 
 ## 2в. ДАВЫДОВКА — где это уже решено (кто и что)
-Давыдовка (`D:\AI\ИЗУЧИТЬ\ДАВЫДОВКА\creoJS\creo_bom_js`, карта дома `Creo\DAVYDOVKA\SKILL_davydovka_creoson_map.md`,
+Давыдовка (`D:\AI\ИЗУЧИТЬ\ДАВЫДОВКА\creoJS\creo_bom_js`, карта дома `Creo\DAVYDOVKA\SKILL_creo_davydovka_creoson_map.md`,
 конспект `STUDY_NOTES.md`) — единственный источник в доме, где производство разобрано по фактам:
 | Что | Где |
 |---|---|
@@ -313,7 +423,7 @@ priority: high
   (`XUnknownModelExtension`) — открывать через базовое имя (так делает `creo_comb.openAny`).
 
 ## 6. Связанное
-`Creo\SKILL_creo_templates.md` (эталоны), `SKILL_parameters.md` (параметры дома),
+`Creo\SKILL_creo_templates.md` (эталоны), `SKILL_creo_parameters.md` (параметры дома),
 `agent\dev\PROGRAM_REGISTRY.md` (`creo_comb` — чесалка, режимы `scan/add/typcheck/dump`).
 
 
@@ -324,224 +434,141 @@ system: общее
 description: Карта всех скиллов репо по доменам: что где лежит и куда смотреть
 when: навигация, где что, карта скиллов, список скиллов, какой скилл, домены
 priority: critical
+date: 30.11.2026
 ---
 
 # КАРТА СКИЛЛОВ РЕПО (D:\AI\repo)
-Один скилл = одна зона знания. Домены не дублируют друг друга.
+Один скилл = одна зона знания. Домены не дублируют друг друга. Ищи нужный раздел поиском (`Select-String`), не читай карту целиком без необходимости.
 
-## НАПРАВЛЕНИЯ (первый указатель, состав по D:\AI\repo\SKILL_noga_health.md)
-- **SKILL_edit_gotchas.md** — грабли правки файлов и команд (BOM, кавычки, `;`, `old_text`, таймауты).
-  обходы: BOM, кавычки, `;`, `old_text`, таймауты. Читать перед правкой `.ps1`.
-- **Параллельные ноги (ВСЕГДА, до любого git):** `SKILL_parallel_legs.md` — **critical**, общий закон
-  общих репозиториев `D:\AI\repo` и `D:\AI\tools`: коммит только с pathspec, чужой staged не трогать,
-  чужой rebase не продолжать. Читать перед первым `git commit`/`git push` в этой сессии.
-- **АНТИ-ГАЛЛЮЦИНАЦИИ (новое, 11.10.2026):** `SKILL_anti_hallucination.md` — **critical**, правила
-  против выдумки: источник и уровень (ФАКТ/ПРЕДПОЛОЖЕНИЕ/НЕТ ДАННЫХ), презумпция существования
-  (сначала проверь — потом утверждай), запрет имитации проверки («искал в…» только если реально искал),
-  безопасная деградация (отсутствие источника ≠ REVIVE), few-shot как шаблон (закон из PROMPT).
-  **Читать по триггеру 3.П.5 `.clinerules` v6.22:** факт без живой цитаты (номер ГОСТ/ТУ/патента,
-  путь к файлу/функции, имя переменной).
-  **Живые факты v4/v5/v6 (11.10.2026):** ни одна модель не свободна от галлюцинаций; laguna и
-  nemotron — худшие (выдуманные ГОСТ, пути, имитация `search_codebase`).
-- Creo: Creo\SKILL_creo_index.md · PDF: PDF\SKILL_pdf_index.md · Web: Web\SKILL_web_index.md
-- Инженерные: Инженерные\SKILL_engineering_index.md · Трейлы: Трейлы\SKILL_trails_index.md
-- Ошибки: Ошибки\SKILL_errors.md · Крахи: crash\SKILL_crash_constitution.md (закон) + crash\SKILL_crash_index.md (список крах-скиллов)
-- **НОГА (01.10.2026):** здоровье ноги и самопередача. Тело — `D:\AI\repo\SKILL_noga_health.md`.
-  Суть: (1) счётчика токенов у модели нет — измерять последствия (счётчик вызовов + 3 признака деградации);
-  (2) два признака из трёх — НЕ чинить, а передать ногу; объявление — ОДНОЙ строкой (не абзац).
-- **OLAMA (новое, 08.10.2026):** LLM\ollama\SKILL_ollama_index.md — **critical**, вход направления
-  локальных моделей Ollama: раннер, `num_predict` для рассуждающих моделей, ответ vs размышление,
-  стоп/rm/create и грабли ANSI в stderr. Тела: `LLM\ollama\SKILL_num_predict_for_reasoning_models.md`,
-  `LLM\ollama\SKILL_answer_vs_thinking.md`; живые замеры стека — в `AGENT_SETTINGS\checks\`.
-- **НАСТРОЙКИ (новое, 08.10.2026):** Prog\SKILL_settings_audit.md — **critical**, аудит настроек
-  дома: `config.json`, `REGISTRY`, `set_values`, куда программа пишет и откуда читает.
-  Родня: `Prog\SKILL_repo_mapping.md`.
-- **Заряд скиллов** (новое, 08.10.2026): `SKILL_CHARGE.md` — **карта скиллов и заряд знаний**:
-  какие скиллы обязательны к чтению, в каком объёме и когда. Стартовая выборка — `SKILL_CHARGE_START.md`.
-- **Архив PLM** (новое, 08.10.2026): `Creo\SKILL_archive_plm.md` — **high**, архив и старые срезы склада:
-  что где лежит, что пересобирать нельзя, как читать срез без живой сети.
-- **Creo сырой читатель** (новое, 08.10.2026): `Creo\READ\SKILL_creo_raw_reader.md` — чтение `.prt/.asm/.drw`
-  **напрямую, без API**: заголовки, записи полей, что в файле открытый текст, а не бинарник.
-  Тела направления: `Creo\\READ\\SKILL_creo_read_*.md`, `Creo\\READ\\SKILL_creo_file_format.md`.
-  **Долг шапки:** у файла нет `name`/`when` (найдено 08.10.2026) — до слова владельца строку
-  не переписывать, добавление шапки = отдельная заявка.
-- **ВТОРОЕ ХРАНИЛИЩЕ СКИЛЛОВ (закон навигации, 08.10.2026):** скиллы дома живут в ДВУХ корнях,
-  и поиск обязан обходить оба: (1) **память** — `D:\AI\repo\` (закон, карты, крах-скиллы,
-  направления); (2) **методика и инструменты** — `D:\AI\AGENT_SETTINGS\` (реестр настроек
-  моделей и измеритель: `PROMPT\` — правила как инженерная система, `NOGA\` — здоровье ноги,
-  `checks\` — живой стенд `loop_revive_test.py`, отчёты и маяк прогона, `config\` — поведение).
-  Тело скилла второго корня **намеренно** не дублируется в `repo\`: методика и её инструменты
-  обновляются вместе, память хранит указатель. **Проверка видимости обязана искать по обоим
-  корням**, иначе живые скиллы ложно объявляются мёртвыми ссылками (случилось 08.10.2026:
-  24 ложных дефекта из 26). Приёмка: `Get-ChildItem` по обоим корням с фильтром `SKILL_*.md`.
-- **ВЕТЕРОК (04.10.2026):** `Ветерок\SKILL_veterok_index.md` — очистка сборок Creo. Живой факт: удаление
-  параметров пишется на диск, а пострегенерация через CREOSON — НЕТ (правильный путь JLINK
-  `pfcModel.DeletePostRegenerationRelations`). Тела: `SKILL_veterok_{postregen,creoson_gotchas,program}.md`.
-- **ОКНА (03.10.2026):** `ОКНА\SKILL_WINDOWS_GUI.md` — окна программ (tkinter): каркас, закон потоков
-  (`root.after(0,…)`), канон `ОКНА\02_ДИЗАЙН_И_РАСКЛАДКА.md`; проверка `python dev\design_check.py`
-  (22 окна, 0 замечаний). Статус — черновик.
-- **B&W (03.10.2026):** `B&W\SKILL_BW_PLUGINS.md` — плагины SMART\* к Creo: 15 модулей, канал `protkdat`;
-  под CREO13 годятся 3 (главный SMARTHolechart — таблицы `.hol`). Черновик. Конспект — `B&W\README.md`.
-- **PROMPT (01.10.2026):** `PROMPT\SKILL_prompt_index.md` — правила как инженерная система; тела в
-  `AGENT_SETTINGS\PROMPT\` (critical): `SKILL_prompt_position_from_window`, `SKILL_fewshot_as_template`
-  (few-shot = шаблон), `SKILL_section_cut_silently` (`SECTION_MAX` режет раздел молча).
-- **ПЛАН ОБНОВЛЕНИЯ АГЕНТА (03.10.2026):** `D:\AI\ПЛАН_ОБНОВЛЕНИЯ_10_26\` — 9 документов (движок правил
-  `rules.json`, каркас проверок, валидатор `.hol`, контракт самодостаточного инструмента). ⚠️ ЛОКАЛЬНАЯ, вне гита.
-- **ВОЛНЫ 6–11 (03.10.2026):** инструменты агента `D:\AI\tools\agent` (реестр ~185 инструментов, 53 блока;
-  приёмки `dev\vol<N>_check.py`). Волна 8 — `agent\plan_run\` (планы `plan.json`: шаг = `n·what·where·args·risk·rollback·verdict`).
-  Волны 9–11 — витрина «Проверки дома» (`wiz_checks`), карта плагинов `agent\dev\PLUGINS.md`.
-  **Законы:** контракты CREOSON (см. Creo\CREOSON); успех записи проверяется ПО ФАЙЛУ НА ДИСКЕ;
-  существование папки — рекурсивным поиском по ИМЕНИ, а не по придуманному пути.
+## ОПРЕДЕЛЕНИЕ ТЕРМИНА
+**СКИЛЛ** (в этом доме) = **файл с именем `SKILL_*.md`** внутри репо (без папок `backup/`).
+- «Сколько скиллов» = считать `SKILL_*.md` на диске (не по тексту этой карты).
+- «Скиллы направления X» = `SKILL_*.md` внутри каталога направления X.
 
-### 1. Creo (Веб-агент, Инженер)
-*Специализация на работе с CAD-системой через API и интерфейсы.*
-**Вход темы — `Creo\SKILL_creo_index.md`** (главный индекс Creo: открытие + структура + карта).
-ГЛАВНОЕ (22.09.2026): один `pfc*` — много каналов; управлять Creo можно напрямую (Creo.JS / OTK-JLINK /
-Pro-TOOLKIT / VB / Web.Link), **CREOSON = JSON-сервер поверх JLINK**; Давыдовка — канал Creo.JS + свой сервер 8000.
-Подразделы `Creo\` (в каждом свой `_INDEX.md`):
-- `API\` — `SKILL_creojs_api` (Creo.JS/`pfc*`), `SKILL_creo_api_ecosystem` (каналы API) — **critical**
-- `DOCS\` — `SKILL_creo_docs_map` (карта документации: хелпы/PDF/API) — **high**
-- `CREOSON\` — `SKILL_creoson_workflow`, `SKILL_creoson_complete`, `SKILL_creoson_sessions_workdirs`,
-  `SKILL_creo_commands`, `SKILL_creoson_write_rules`, `SKILL_creoson_rename_mechanism`,
-  `SKILL_creoson_probe_method`, `SKILL_creoson_inbox_deepseek` — **critical**
-- `COPY\` — `SKILL_copy_assembly_project` (умная копия проекта), `SKILL_copy_rename` — **critical**
-- `STANDARDS\` — `SKILL_creo_company`, `SKILL_company_config`, `SKILL_naming_spec`, `SKILL_drawings_eskd`,
-  `SKILL_creo_templates`, `SKILL_creo_model_nature` (деталь/сборка/производство — `ПАРТИЯ`, мануфакчуринг),
-  `SKILL_parameters_guide`, `SKILL_reference_limits`, `SKILL_creo_cards`
-- `RELATIONS\` — `SKILL_creo_relations`, `SKILL_relations_constitution`, `SKILL_relations_basics`,
-  `SKILL_relations_examples`, `SKILL_curves_from_equation`, `SKILL_curves_examples`,
-  `SKILL_spring_compression_generator`, `SKILL_spring_tension_master` — **critical**
-- `DAVYDOVKA\` — `SKILL_davydovka_creoson_map` (карта Давыдовка ↔ CREOSON)
-- `INFRA\` — `SKILL_creostart_fleet` (флот/старт), `SKILL_object_creoson_tests-01_asm` (объектные пробы)
-- корень `repo\` — `SKILL_archive_plm` (**архивы склада `\\Backup\Public\АРХИВЫ` → история в базу
-  PLM**: RAR5-многотомники, грабли 7z и правил параметров, карта производства по срезам,
-  сверка одноимённых файлов «было → стало, кто и когда», дописывание в боевую базу
-  таблицами `arch_*` + `changes(kind='архив')`; конспект `ИЗУЧЕНО\Архивы PLM\STUDY_NOTES.md`) — **high**
-- корень `Creo\` — `CREO_MAP` (строение Creo), `SKILLS_MAP` (карта скиллов ветки),
-  `SKILL_creo_file_reading` (**чтение файлов Creo «в лоб»**: история изменений, упакованные числа, секции/параметры;
-  там же инструмент дома `plm_reader`), `README_jlink_direct`
-Карточки моделей — `Creo\cards\`.
+---
 
-### 2. Python / VS Code (Программист, папка Prog\)
-*Стандарты кода, тестов и памяти агента; вход направления = эта секция,
-собственный индекс-файл Prog\ = долг (см. секцию 7).*
-- `Prog\SKILL_python_standard` (Стандарт расчётных скриптов: блоки, суффиксы, аудит) — **critical**
-- `Prog\SKILL_tool_template` (Шаблон инструмента дома: своё окно, лог, время работы, README + кнопка
-  «README», настройки, слои кнопок, версия в шапке, три руки) — **critical**
-- `Prog\SKILL_test_first_rule` (Правило TEST-first) — **critical**
-- `Prog\SKILL_settings_audit` (Аудит настроек: поиск по имени ВРЁТ — `model_for`/`get_for`/скрытые `ui=False`/таблицы-призраки; чем чинить и как не обмануть пробой) — **critical**
-- `Prog\SKILL_tool_routing` (Маршрутизация запросов; единственная прописка здесь,
-  из Core не дублировать) — **critical**
-- `Prog\SKILL_agent_memory` (Память агента: что помнить, куда класть)
-- `Prog\SKILL_automated_validation` (Автоматические пробы и гейты)
-- `Prog\SKILL_code_parsing` (Разбор кода: ast, не regex)
-- `Prog\SKILL_cursor_rules_format` (Форматы внешних правил cursor/cline)
-- `Prog\\SKILL_prog_local_agent_cline` (Память и выживание в Cline) — **high**
+## БЫСТРАЯ МАРШРУТИЗАЦИЯ (КРИТИЧЕСКИЕ ПРАВИЛА)
+- **Правка файлов и команд (ВСЕГДА перед правкой):** `CORE\SKILL_edit_gotchas.md` — **critical**, обходы граблей: BOM, EOL/CRLF, кириллица в `.ps1`, `old_text`, лимит 5 КБ, кавычки, `;`, таймауты. **§0 — маршрут перед правкой (разведка → выбор метода).**
+- **Разведка перед чтением (ВСЕГДА перед чтением файла/папки):** `CORE\SKILL_recon.md` — **critical**, сначала «сколько» (размер в байтах/строки; по папке — число детей и глубина), потом точечное чтение; против «уперся в лимит → петля».
+- **Параллельные ноги (ВСЕГДА перед git):** `CORE\SKILL_parallel_legs.md` — **critical**, закон общих репозиториев `D:\AI\repo` и `D:\AI\tools`: коммит только с pathspec, чужой staged и rebase не трогать.
+- **Анти-галлюцинации (ДО утверждений о фактах/путях):** `CORE\SKILL_anti_hallucination.md` — **critical**, уровни ФАКТ / ПРЕДПОЛОЖЕНИЕ / НЕТ ДАННЫХ, запрет имитации проверки, презумпция существования.
+- **Культура файлов и адресов дома:** `CORE\CULTURE_files.md` — адреса логов, отчетов, урны (`D:\AI\log\urn\<исполнитель>\`), запрет выгрузки БД в GitHub, синхронизация `.clinerules`.
+- **Выживание в Cline / VS Code:** `IDE\SKILL_ide_local_agent_cline.md` — **critical**, режимы §2 (ПОШАГОВО / АВТОНОМНО / ДИСПЕТЧЕР), микро-субагенты (Библиотекарь, Разведчик, Арбитр, Тестировщик), ветка Solo-Chunked, замер окна — `IDE\SKILL_ide_window_measure.md`, чек-лист перед ходом, протокол REVIVE; механизм подгрузки правил/скиллов — `IDE\SKILL_ide_cline_context_mechanism.md`. Старые пути — однострочные указатели (п.7).
+- **Подсмотр/аудит хода ноги Cline (`IDE\`):** `IDE\SKILL_ide_cline_session_audit.md` — чтение пошаговой истории другой сессии (`messages.json`), поиск сессии по модели, разбор шагов, ловля петель/угадываний/несоблюдения правил.
+- **Оркестрация субагентов (дом `IDE\`):** `IDE\SKILL_ide_subagent_orchestration.md` — **critical**, предполётный аудит перед `spawn_agent` (модель субагента, скилл движка, замер объёма счётчиком), бюджет окна субагента `SUBAGENT_TARGET_CTX=150000`, строгая очередь (1 за ход на локальной модели; параллельно — облако/слово владельца), входная пачка 150–200 vs выход ≤100 строк, накопительный файл, алгоритм при пустом `task_result`.
+- **Здоровье ноги (самопередача):** `IDE\SKILL_ide_noga_health.md` — **critical**, шкала окна от `MAX_CTX` (§2.1: 45/70/80%, зоны ЗЕЛЁНАЯ/ЖЁЛТАЯ/ОРАНЖЕВАЯ/КРАСНАЯ), страховочные пороги вызовов (40 / 55 / 70), три признака деградации, учёт сжатий, футер `[НОГА: ...]`.
+- **План и Эстафета (дорожная карта и передача смены):** `IDE\SKILL_ide_handover.md` — **critical**, триггеры `ПЛАН` / `СДЕЛАЙ ПЛАН` и `ЭСТАФЕТА` / `передай ногу`; адреса `D:\AI\ЭСТАФЕТЫ\PLAN_<ТЕМА>.md` и `ESTAFETA_<ТЕМА>.md`, обязательный состав из 10 пунктов; передача всех открытий и предложений по скиллам — §3 п.5 и §5 (БРАК при отсутствии).
+- **Стартовый промпт для новой ноги:** `IDE\SKILL_ide_start_prompt.md` — **critical**, сборка самодостаточного промпта (7 блоков, шаблон, анти-паттерны); НЕ путать с эстафетой.
+- **Замер окна ноги (единая точка IDE):** `IDE\SKILL_ide_window_measure.md` — high, Cline: `.cline\sessions` + `globalState.json`; Kilo Code: `kilo.db` mode=ro `step-finish`; пороги — дом `IDE\SKILL_ide_noga_health.md` §2.1.
+- **Крахи и сбои:** `crash\SKILL_crash_constitution.md` (закон, шаблоны экземпляра и передачи) + `crash\SKILL_crash_index.md` (список всех крах-скиллов по группам). **Канон имени крах-скилла (09.12.2026):** `SKILL_crash_<симптом>.md`; проверка `dev\skills_check.py` для `crash\` — по этому шаблону (поля `executor`/`ОШИБКА` — рекомендательные).
+- **Подсчет файлов и строк:** `Prog\SKILL_prog_count_files_template.md` — **critical**, счет только программным счетчиком с диска.
+- **Закон шары `Z:` (PLM Reader):** `Powershell\SKILL_powershell_plm_reader_sync.md` — **critical**, шару `Z:\PTC\CREO-START\plm_reader` агенты не трогают ни в каком виде.
+- **Локальный сервер Strata (модели Qwen3.8, порт 18500, ключ sk-strata, подключение Kilo/Cline):** `LLM\SKILL_llm_strata_index.md` — **critical**, где взять актуальный ключ, как поднять субагентов, что изучить для автоподгрузки/смены моделей «как Ollama», лимиты CPU/GPU и приоритет (`§7`: pool-workers, vram-reserve, профиль work, BelowNormal).
+- **Реанимация Strata (после перезагрузки):** `LLM\SKILL_llm_strata_revive.md`
+- **Единый вход LLM (Ollama + Strata + router):** `LLM\SKILL_llm_index.md` — **critical**
 
-- `Prog\SKILL_diff_and_apply` (Диффы и их применение)
-- `Prog\SKILL_repo_mapping` (Карта репо и указатели)
-- `Prog\SKILL_unit_testing` (Юнит-пробы на копиях)
-- `Prog\SKILL_calc_script_architecture.md` (Архитектура расчётных скриптов;
-  переименован 26.09.2026 из `STANDARD Engineering Calculation Script Architecture.md`)
-## ДОМЕН 3: Инженерные (оба агента)
-| Скилл | Назначение |
-|---|---|
-| SKILL_materials_reference | справочник материалов (канон) |
-| SKILL_engineering_mechanics | сопромат, динамика, усталость |
-| SKILL_heat_hydraulics | тепло, гидравлика, пневматика |
-| SKILL_casting_hts_master | литьё в ХТС |
+| - **Общие грабли:** `CORE\SKILL_grabli_general.md` |
+| - **Грабли СТЕНДА (журнал ошибок стенда):** `D:\AI\AGENT_SETTINGS\ГРАБЛИ\ГРАБЛИ.md` (вне git — отдельное направление) |
+| - **Грабли PLM:** `Creo\PLM\SKILL_creo_plm_grabli.md` |
+| - **Грабли Creo:** `Creo\SKILL_creo_grabli.md` |
 
-## ДОМЕН 4: Производство (зеркало срезов 1С)
-| Скилл | Назначение |
-|---|---|
-| SKILL_production_mirror | производственный контур: склад, входящие, запуск, отгрузки, якорь, время цикла |
+---
 
-### 5. Общее (Core)
-*Фундаментальные правила работы агента.*
-- **Управление**: 
-    - `SKILL_log_management` (Логи и автоуборка) — **долг: файла нет** (аудит 22.09; механику держит tools\agent\log_clean.py)
-    - `SKILL_agent_protocol` (Протокол инженера-напарника; живёт в корне репо) — **critical**
-    - маршрутизация запросов — см. `Prog\SKILL_tool_routing` — **critical**
-- **Контекст**: 
-    - `company_conventions.md` (Паспорт КБ: станки, семантика; живое имя без префикса SKILL_)
-    - `SKILL_web_vision_limits` (Возможности WEB/Vision)
-    - `SKILL_local_agent_cline` (**Выживание в Cline/VS Code**; корень репо) — **critical**
-    - `strategy.md` (Журнал развития; живое имя без префикса SKILL_)
-    - `SKILL_skill_craft` — **долг: файла нет** (аудит 22.09); был задуман как мета-скилл (Ремесло промтов и скиллов; priority high,
-      подгружается по надобности: задача о промтах, скиллах, правилах, шаблонах)
-    - `Creo\STANDARDS\SKILL_parameters` (Справочник параметров моделей; перенесён из корня по содержанию 01.10.2026)
-    - `DESIGN_davydovka_tokens.md` (токены дизайна Давыдовки для окон и витрины;
-      не скилл, а закон дизайна, цитируется .clinerules)
-- **Аудит**: `AUDIT_rules_*.md` и `AUDIT\SKILL_audit_protocol.md` (аудит ДОМА)
-- **Аудит программы** (не дома): `AUDIT\SKILL_audit_program.md` — **суть**: одна база, одни настройки,
-  нет лишнего; карта «куда пишет / откуда читает»; живая проверка всех ручек **включая окно**;
-  «тяжёлое» — по факту (время и охват, а не список); мусор выбрасывается сразу (своё и заведомо
-  ненужное), чужие данные и единственные копии — нет. Проверено на `plm_reader` 02.10.2026 (V37).
-- **Справочники и управленческие файлы** (не скиллы, в маршрутизацию не входят): `GUIDE\db.md`, `GUIDE\models.md`, `GUIDE\plm.md`, `Vericut\VERICUT_отложи_в_Vericut_260820.md`, `Ошибки\ERR_260902_web_fetch.md`, `BACKLOG_tools.md`
+### 1. Creo (CAD-система, API, чтение файлов, стандарты)
+**Главный вход направления:** `Creo\SKILL_creo_index.md`
+Управление Creo идет через объектный слой `pfc*` (Creo.JS, OTK/JLINK, Pro/TOOLKIT, VB API, Web.Link) или JSON-сервер CREOSON поверх JLINK.
 
-### 6. Agents (Автономные исполнители)
-*Семь живых файлов, происхождение внешнее; priority normal; подгружаются по надобности; до первой пробы — внешний источник, не закон дома.*
-- `agents\rag-architect\SKILL_rag_architect.md` + `agents\rag-architect\references\` (chunking_strategies_comparison.md, embedding_model_benchmark.md, rag_evaluation_framework.md)
-- `agents\skill-security-auditor\SKILL_skill_security_auditor.md` + `agents\skill-security-auditor\references\threat-model.md`
-- `agents\zero-hallucination-coder\SKILL_zero_hallucination_coder.md`
-- `agents\SKILL_authoring_standard.md` (стандарт авторства скиллов; переименован 01.10.2026 — дефис ломал фильтр `skill_*`)
-- `AGENT_MAP.md` (**Карта строения агента** `D:\AI\tools\agent`: модули, порт 8765, инструменты,
-  данные, ночи и сторож — high; вход по тегам «агент/agent.py/loop/tools_registry/8765»)
-- `SKILL_parallel_local_leg.md` — **удалён по слову пользователя 23.09.2026** (спека 113 не оправдала
-  формы: правила ноги = долг, если параллельные ноги вернутся). Уроки спеки 113 сироты живут в
-  `PROGRESS\PROGRESS_113_orphan_drawings.md`, раздел «ЧЕМУ УЧИТЬ НОГУ».
+Подразделы `Creo\` (в каждом есть свой `_INDEX.md`):
+| - **PLM Core & Archives:** `Creo\PLM\SKILL_creo_plm_core.md`, `Creo\PLM\SKILL_creo_plm_archives.md` |
+- **`API\`:** `SKILL_creo_creojs_api.md` (Creo.JS / `pfc*`), `SKILL_creo_api_ecosystem.md` (каналы API: OTK, JLINK, VB, Web.Link, CREOSON) — **critical**. Смежная тема (API **программ дома**) — `CORE\SKILL_api.md`.
+- **`DOCS\`:** `SKILL_creo_docs_map.md` (карта документации, хелпов и PDF в установке Creo) — **high**.
+- **`CREOSON\`:** `SKILL_creo_creoson_workflow.md`, `SKILL_creo_creoson_complete.md`, `SKILL_creo_creoson_sessions_workdirs.md`, `SKILL_creo_commands.md`, `SKILL_creo_creoson_write_rules.md`, `SKILL_creo_creoson_rename_mechanism.md`, `SKILL_creo_creoson_probe_method.md`, `SKILL_creo_creoson_routine.md`, `SKILL_creo_creoson_pfc_map.md` — **critical**.
+- **`COPY\`:** `SKILL_creo_copy_assembly_project.md` (умная копия проекта со спутниками и семействами), `SKILL_creo_copy_rename.md` — **critical**.
+- **`READ\` (чтение и правка файлов «в лоб» без Creo):** `SKILL_creo_raw_reader.md`, `SKILL_creo_file_format.md` (анатомия `#UGC_TOC`), `SKILL_creo_read_core.md`, `SKILL_creo_read_part.md`, `SKILL_creo_read_asm.md`, `SKILL_creo_read_asm_bom.md`, `SKILL_creo_read_drw.md`, `SKILL_creo_read_family.md`, `SKILL_creo_read_feat.md`, `SKILL_creo_read_feature_types.md`, `SKILL_creo_read_mass_double.md`, `SKILL_creo_read_mfg.md`, `SKILL_creo_read_roles.md`, `SKILL_creo_write_raw.md`, `SKILL_creo_new_file.md`.
+- **`STANDARDS\`:** `SKILL_creo_company.md`, `SKILL_creo_company_config.md` (автогенерируемый паспорт), `SKILL_creo_naming_spec.md`, `SKILL_creo_drawings_eskd.md`, `SKILL_creo_templates.md` (`TPL_SOURCE`), `SKILL_creo_model_nature.md` (деталь / сборка / производство `ПАРТИЯ`), `SKILL_creo_parameters.md`, `SKILL_creo_parameters_guide.md`, `SKILL_creo_reference_limits.md`, `SKILL_creo_cards.md`, `SKILL_creo_material_parameters.md`, `SKILL_creo_material_designation.md`, `SKILL_creo_crosshatch_material_link.md`.
+- **`RELATIONS\`:** `SKILL_creo_relations.md`, `SKILL_creo_relations_constitution.md`, `SKILL_creo_relations_basics.md`, `SKILL_creo_relations_examples.md`, `SKILL_creo_curves_from_equation.md`, `SKILL_creo_curves_examples.md`, `SKILL_creo_spring_compression_generator.md`, `SKILL_creo_spring_tension_master.md` — **critical**.
+- **`LIT\` (литье в Relations):** `SKILL_creo_lit_analysis_patterns.md`, `SKILL_creo_lit_troubleshooting.md`, `SKILL_creo_lit_hts_aws.md`, `SKILL_creo_lit_hts_china.md`, `SKILL_creo_lit_hts_en.md`, `SKILL_creo_lit_hts_turkey.md`, `SKILL_creo_lit_hts_patents_summary_ru.md`.
+- **`DAVYDOVKA\`:** `SKILL_creo_davydovka_creoson_map.md` (карта моста Давыдовка ↔ CREOSON).
+- **`INFRA\`:** `SKILL_creo_creostart_fleet.md`, `SKILL_creo_object_creoson_tests-01_asm.md`, `SKILL_creo_z_drive.md`.
+- **Корень `Creo\`:** `CREO_MAP.md`, `SKILLS_MAP.md`, `SKILL_creo_index.md`, `SKILL_creo_grabli.md`, `README_jlink_direct.md`, (архивы склада `\\Backup\Public\АРХИВЫ`). Перенесены: `SKILL_creo_jlink_direct.md`→`API\`, `SKILL_creo_directions_mfg_gdt.md`/`SKILL_creo_mfg_parameter_blocks.md`/`SKILL_creo_parameter_graph_navigation.md`/`SKILL_creo_materials_creo_detailed.md`→`STANDARDS\`, `SKILL_creo_bit_level_anatomy.md`/`SKILL_creo_dependency_graph.md`/`SKILL_creo_entity_role_identification.md`/`SKILL_creo_reverse_engineering_toolkit.md`→`READ\`, `SKILL_creo_plmreader.md`→`PLM\`.
 
-## ДОМЕН 7: Автогенерируемые (руками не править)
-| Файл | Кто пишет |
-|---|---|
-| Creo/STANDARDS/SKILL_company_config.md | passport_tools (живой паспорт из config.pro) |
-| Трейлы/TRAIL_JOURNAL.md | trail_tools |
-| Ошибки/ERR_*.md | каталог ошибок |
-| Избранное/SKILL_favorites_<user>.md | избранное пользователя (папка gitignored, решение 22.09) |
+---
 
-## ПРАВИЛА МАРШРУТИЗАЦИИ
-- Команда CREOSON → creo_commands, детали API → creoson_complete.
-- «Как написать relations» → creo_relations (синтаксис) + relations_constitution (правила).
-- «Единицы/шаблоны/шифры/параметры/чертежи» → creo_company.
-- «Шаблон модели / новая модель / TPL_SOURCE» → creo_templates.
-- Код проекта → python_standard + test_first_rule.
-- Физика/материалы → Инженерные.
-- «Где деталь / когда комплект / якорь / цикл» → production_mirror.
-- «Почему вылетаю / как работать в Cline / где что лежит» → SKILL_local_agent_cline (в корне) или Prog\\SKILL_prog_local_agent_cline.
+### 2. Python / Программирование (Папка Prog\ и команды)
+Вход направления = эта секция.
+- `Prog\SKILL_prog_python_standard.md` (стандарт расчетных скриптов: блоки, суффиксы единиц, аудит A1-A15) — **critical**.
+- `Prog\SKILL_prog_python_fileexchange.md` (системный Python: файловый обмен между процессами — гонки писателя/читателя, атомарная запись `tmp`+`os.replace`, захват команды, карантин, poll vs события ОС; правило+граница+замер) — **high**.
+- `Prog\SKILL_prog_tool_template.md` (шаблон инструмента дома: три руки CLI/GUI/визард, лог, настройки, README) — **critical**.
+- `Python\SKILL_python_hidden_run.md` (стандарт тихого запуска: `start "" pythonw.exe`, UAC без окна cmd.exe, `CREATE_NO_WINDOW` в subprocess; самопроверка по 27 папкам — `checks.py:105–110`) — **critical**.
+- `Prog\SKILL_prog_test_first_rule.md` (правило проверки на сыром ответе перед внедрением) — **critical**.
+- `Prog\SKILL_prog_settings_audit.md` (аудит настроек: куда пишет и откуда читает программа) — **critical**.
+- `Prog\SKILL_prog_tool_routing.md` (маршрутизация инструментов по намерениям) — **critical**.
+- `Prog\SKILL_prog_count_files_template.md` (шаблон подсчета файлов/строк счетчиком) — **critical**.
+- `Prog\SKILL_prog_agent_memory.md` (управление состоянием и памятью).
+- `Prog\SKILL_prog_automated_validation.md` (линтеры и автоматические гейты).
+- `Prog\SKILL_prog_code_parsing.md` (разбор кода через AST, без regex).
+- `Prog\SKILL_prog_cursor_rules_format.md` (форматы правил IDE).
+- `Prog\SKILL_prog_diff_and_apply.md` (применение патчей и диффов).
+- `Prog\SKILL_prog_repo_mapping.md` (карта структуры репозитория).
+- `Prog\SKILL_prog_unit_testing.md` (юнит-тесты на изолированных копиях).
+- `Prog\SKILL_prog_calc_script_architecture.md` (архитектура расчетных скриптов).
+- **Указатели в `Prog\` (1 строка):** `Prog\SKILL_editor_too_large.md`, `Prog\SKILL_prog_local_agent_cline.md`. (`Prog\SKILL_prog_agent_protocol.md` — теперь тело протокола агента, перенесено из корня.)
+- **Команды запуска и консоли:** `Powershell\SKILL_powershell_index.md` (`SKILL_ps51_gotchas`, `SKILL_plm_reader_sync`), `Python\SKILL_python_index.md` (`SKILL_plm_reader_commands`).
+- `IDE\SKILL_ide_PLAN_AUTO.md` (исполнение утверждённого плана: baseline + CR, паспорт пункта, маршрутизатор ошибок, антипетля, развилки А/Б, ревью кода, релизный чек-лист с evidence; дополнение к SKILL_ide_handover.md.)
 
-- «Запетлял / встал / повторяю одно и то же» mid-task → §9.3 SKILL_local_agent_cline:
-  СТОП → вслух назвать подпись краха → смена метода ИЛИ стоп-отчёт пользователю (помощь снаружи).
+---
 
-## ИСТОЧНИКИ ПРАВДЫ
-- DESIGN_davydovka_tokens.md: канон дизайна для новых инструментов. **Долг/проверить: файла в репо нет**
-  (аудит 25.09: найден только в копии `D:\AI\log\urn\cline\repo_clone\`), окна дома сейчас строятся без токенов.
-- SKILL_tool_template.md → `Prog\SKILL_tool_template.md` — шаблон инструмента дома (создан 25.09.2026, долг закрыт).
+### 3. Инженерные и Производство
+- **Инженерные (`Инженерные\`):**
+  - `Инженерные\SKILL_engineering_index.md` (вход направления).
+  - `Инженерные\SKILL_materials_reference.md` (справочник материалов: стали, чугуны, цветные сплавы, пластики).
+  - `Инженерные\SKILL_engineering_mechanics.md` (сопромат, динамика, усталость, устойчивость).
+  - `Инженерные\SKILL_heat_hydraulics.md` (теплопередача, гидравлика, пневматика).
+  - `Инженерные\SKILL_casting_hts_master.md` (мастер расчета литья в ХТС).
+- **Производство:**
+  - `Инженерные\SKILL_production_mirror.md` (производственный контур по срезам 1С: номенклатура, склад, входящие, запуск, отгрузки, расчет якоря и цикла).
 
-### 7. ДОЛГИ И ИДЕИ КАРТЫ (честность: нет файла = нет скилла)
-- **PDF**: домен ожил (26.09.2026): вход `PDF\SKILL_pdf_index.md`, рутина
-  `PDF\SKILL_pdf_routine.md` (**critical**), контроль пар `PDF\SKILL_pdf_control.md` (**high**).
-- **Web**: в папке один сырой файл `260826_1610.md`; довести до Золотого стандарта = долг.
-- **Трейлы**: индекс создан 22.09 — `Трейлы\SKILL_trails_index.md` (в гите); журнал `Трейлы/TRAIL_JOURNAL.md` gitignored как операционный поток (пишет trail_tools).
-- **Индекс Prog**: закрыт решением 22.09: вход = секция 2, отдельный индекс не создаётся.
-- **Creo PDF удалены словом пользователя 22.09; источник восстановления = установка PTC и онлайн-справка, в дом не возвращать без задачи; в гит не входить.**
-- **Библиотека `D:\AI\ИЗУЧИТЬ\CREO`**: на 22.09 вечером папки на диске нет (в `ИЗУЧИТЬ` остались ДАВЫДОВКА, Новые правила, Новые правила2); таблица в Creo-индексе отражает утренний замер 1 206 544 066 Б / 17 963 файла — судьбу папки решает пользователь, до его слова строку не переписывать.
-- **.gitignore (решение 22.09)**: сведены два поколения; память дома (PROGRESS_*, AUDIT_*, crash/, Трейлы/TRAIL_JOURNAL.md) под гитом не игнорируется; вне гита — secrets.json, users.json, data/, log/, *.db, backup_db/, *.log, *.bak, Избранное/.
-- **Журнал Трейлов (решение 22.09)**: `Трейлы/TRAIL_JOURNAL.md` — память дома о том, кто и когда работал в железе; из игнора убран (в remote уже трекается, а ignore против трекнутого файла бессилен).
-- **crash\SKILL_crash_reasoning-loop.md**: указатель вместо двойника (тело = plan-loop); удаление только по слову пользователя (22.09).
-- **SKILL_architect_reviewer** (идея ниже): **долг: файла нет** (аудит 22.09).
-- **Переименование (закрыто 26.09.2026)**: `STANDARD Engineering Calculation Script Architecture.md` →
-  `Prog\SKILL_calc_script_architecture.md`; выполнено, ссылки в карте сверены.
+---
 
-## ЗОЛОТОЙ СТАНДАРТ (Golden Standard Template)
+### 4. PDF, Web, Интерфейсы и Спецнаправления
+- **PDF (`PDF\`):** `PDF\SKILL_pdf_index.md` (вход), `PDF\SKILL_pdf_routine.md` (**critical**, вывод и обновление PDF чертежей), `PDF\SKILL_pdf_control.md` (**high**, контроль дублей и пар).
+- **Web и Визия (`Web\`):** `Web\SKILL_web_index.md`, `SKILL_web_vision_limits.md` (границы чтения сайтов и изображений).
+- **Окна GUI (`ОКНА\`):** `ОКНА\SKILL_WINDOWS_GUI.md` (каркас tkinter, потоки `root.after`, дизайн-константы, проверка `design_check.py`).
+- **Очистка сборок (`Ветерок\`):** `Ветерок\SKILL_veterok_index.md` (вход), `SKILL_veterok_postregen.md`, `SKILL_veterok_creoson_gotchas.md`, `SKILL_veterok_program.md`.
+- **Плагины B&W (`B&W\`):** `B&W\SKILL_BW_PLUGINS.md` (модули SMART* к Creo через `protkdat`).
+- **Трейлы (`Трейлы\`):** `Трейлы\SKILL_trails_index.md` (журнал сессий Creo `TRAIL_JOURNAL.md`).
+- **Локальные модели (`OLAMA\`):** `LLM\SKILL_llm_ollama_index.md` (**critical**, раннер Ollama), `LLM\SKILL_llm_ollama_answer_measurement.md`, `LLM\SKILL_llm_ollama_answer_vs_thinking.md`, `LLM\SKILL_llm_ollama_num_predict_for_reasoning_models.md`.
+- **Проектирование промптов (`PROMPT\`):** `PROMPT\SKILL_prompt_index.md` (указатель правил проектирования промптов).
+- **DPI-обход (`FENnotKVN\`):** `FENnotKVN\SKILL_fennotkvn_index.md` (архитектура 3 ОС, движки ciadpi/winws, формат strategies.json, маркер NEED_ENGINE_UPDATE); находки — `FENnotKVN\SKILL_fennotkvn_findings.md` (свободные туннели, поведение линии, аудит).
 
-Каждый новый скилл должен следовать структуре:
-1. **Паспорт (Passport)**: Назначение, priority, когда применять.
-2. **Домен (Domain)**: К какому направлению относится.
-3. **Привычки (Habits/Rules)**: Конкретные правила работы с этим скиллом (напр. "всегда проверять X перед Y").
-4. **Инструменты (Tools/Methods)**: Список методов/команд, которые использует скилл.
-5. **Крах-протокол (Crash-Protocol)**: Специфические ошибки и как их фиксировать.
-6. **Проба (Probe)**: Как проверить, что скилл работает (Unit tests/Manual checks).
-7. **Указатель (Pointer)**: Указатель носит то же имя, что и закон, и живёт по старому пути; тело указателя = одна строка; одноимённость указателя и тела — норма, два одноимённых тела — нарушение (аудит 22.09).
+---
 
-## ИДЕЯ: SKILL_architect_reviewer
-Предложение: создание специализированного скилла для аудита соответствия новых скиллов и планов "Золотому стандарту" и "Закону трёх линий".
+### 5. Общее (Core), Аудит и Автономный Агент
+- **Ядро и управление (корень и `CORE\`):**
+  - `CORE\SKILL_anti_hallucination.md`, `CORE\SKILL_edit_gotchas.md`, `CORE\SKILL_parallel_legs.md`, `IDE\SKILL_ide_local_agent_cline.md`, `IDE\SKILL_ide_subagent_orchestration.md`, `IDE\SKILL_ide_noga_health.md`, `IDE\SKILL_ide_handover.md` — **critical**.
+  - `SKILL_CHARGE.md` и `SKILL_CHARGE_START.md` (автогенерируемая карта и стартовый набор).
+  - `CORE\CULTURE_files.md`, `CORE\company_conventions.md`, `CORE\strategy.md`, `CORE\PASSPORT.md`, `CORE\AGENT_MAP.md`, `CORE\AGENT_WORK_MAP.md`, `CORE\BACKLOG_tools.md`, `CORE\SKILL_api.md` (**точка входа темы «API дома»**: API-слой подпрограмм — управление без скриптов через `api\in|out`, каркас свой у каждой программы; ссылка на API Creo — `Creo\API\`; панель Агента: реестр-контракт + serve-слой — внутри `CORE\AGENT_MAP.md`, транспорт `api\in|out` — `CORE\SKILL_api.md`; эталон каркаса UP-017 — `D:\AI\tools\agent\frame_reference.json` (группы A–E, CLI-мост, витрина `ui\subprograms.html`, ручки реестра 5+run/apply, честные статусы 401/403; headless-мост `prog_api_start`/`prog_host.py`, матрица `prog_bridge_matrix` — запуск любой программы без окна)).
+- **Аудит (`AUDIT\`):**
+  - `AUDIT\SKILL_audit_protocol.md` (правила аудита репозитория).
+  - `AUDIT\SKILL_audit_program.md` (аудит программ дома: одна база, одни настройки, проверка ручек).
+- **Крахи и ошибки (`crash\`, `Ошибки\`):**
+  - `crash\SKILL_crash_constitution.md` (правило вылетов, шаблоны), `crash\SKILL_crash_index.md` (навигатор по всем крах-скиллам), `crash\SKILL_crash_reasoning-loop.md` (указатель).
+  - `Ошибки\SKILL_errors.md` (карта ошибок), `Ошибки\ERR_creoson.md`, `Ошибки\ERR_creoson_write_ops.md`.
+- **Внешние шаблоны агентов (`agents\`):**
+  - `agents\SKILL_authoring_standard.md`, `agents\rag-architect\SKILL_rag_architect.md`, `agents\skill-security-auditor\SKILL_skill_security_auditor.md`, `agents\zero-hallucination-coder\SKILL_zero_hallucination_coder.md`.
+- **Для автономного Python-агента (не для Cline):**
+  - `MANIFEST.md` (закон Python-агента), `AGENT_index.md` (вход агента), `Prog\SKILL_prog_agent_protocol.md` (формат `[TOOL]`/`[ANSWER]`).
+
+---
+
+## ЗОЛОТОЙ СТАНДАРТ НОВОГО СКИЛЛА
+
+Каждый новый скилл `SKILL_<имя>.md` обязан следовать структуре:
+1. **Паспорт (Passport):** шапка YAML (`name`, `system`, `description` с `Use when:`, `when`, `priority`, `date`).
+2. **Домен (Domain):** к какому направлению относится.
+3. **Привычки (Habits/Rules):** конкретные, однозначные правила работы без противоречий с `.clinerules`.
+4. **Инструменты (Tools/Methods):** список методов, скриптов и команд, которые использует скилл.
+5. **Крах-протокол (Crash-Protocol):** специфические ошибки и как их фиксировать.
+6. **Проба (Probe):** как проверить, что скилл или инструмент работает (тесты/проверки).
+7. **Указатель (Pointer):** если файл перенесен, по старому пути оставляется указатель в одну строку; дублирование тела запрещено.
+8. **Связи (Related):** задать вопрос «знание из какого скилла **меняет решение здесь**?»; раздел связей появляется **только если ответ есть** (по наличию, не по квоте); предусловия и границы — в голове файла после паспорта, родственные — в хвосте. Формат и критерий — `agents\SKILL_authoring_standard.md`, «Паттерн 4» (не дублируется здесь).

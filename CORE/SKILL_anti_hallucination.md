@@ -17,8 +17,8 @@ executor: Cline
 **Когда читать:** как только в задаче или в ответе появляется номер стандарта / путь /
 имя функции / имя переменной / ссылка БЕЗ живой цитаты из файла/команды.
 
-**Живые источники:** прогоны v4/v5/v6 (11.10.2026), `D:\AI\repo\SKILL_noga_health.md` ч.1 п.1–3,
-`PROMPT\SKILL_fewshot_as_template.md`, `SKILL_local_agent_cline.md` §9.
+**Живые источники:** прогоны v4/v5/v6 (11.10.2026), `D:\AI\repo\IDE\SKILL_ide_noga_health.md` ч.1 п.1–3,
+`PROMPT\SKILL_fewshot_as_template.md`, `SKILL_ide_local_agent_cline.md` §9.
 
 ## TL;DR (30 секунд)
 - **Нет источника — нет утверждения.** Факт без цитаты `<путь>:<строка>` или `<команда>` + вывод = нарушение.
@@ -146,8 +146,8 @@ executor: Cline
 - ❌ Не REVIVE-ить на отсутствие источника — это не краш.
 
 ## 15. РОДСТВЕННЫЕ СКИЛЛЫ
-- `D:\AI\repo\SKILL_noga_health.md` ч.1 п.1–3 (цитата, сырой близнец, бекап).
-- `D:\AI\repo\SKILL_local_agent_cline.md` §9 — анти-петля и «детские ошибки»: как дисциплина вызовов в Cline удерживает от выдумки (факт = свежая цитата) — частный случай правила этого скилла.
+- `D:\AI\repo\IDE\SKILL_ide_noga_health.md` ч.1 п.1–3 (цитата, сырой близнец, бекап).
+- `D:\AI\repo\IDE\SKILL_ide_local_agent_cline.md` §9 — анти-петля и «детские ошибки»: как дисциплина вызовов в Cline удерживает от выдумки (факт = свежая цитата) — частный случай правила этого скилла.
 - `D:\AI\AGENT_SETTINGS\PROMPT\SKILL_fewshot_as_template.md` (few-shot как шаблон).
 - `D:\AI\AGENT_SETTINGS\PROMPT\SKILL_prompt_index.md` (указатель).
 - `D:\AI\AGENT_SETTINGS\think_probe\log\` (прогоны v4/v5/v6).

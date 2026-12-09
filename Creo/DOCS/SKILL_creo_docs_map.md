@@ -41,7 +41,7 @@ date: 22.09.2026
 - VB API: `Common Files\vbapi\` — `vbug.pdf`, `VB_RelNotes.pdf`, `online_help\`, `vbapi_examples\`.
 - Web.Link: `Common Files\weblink\` — `weblinkug.pdf`, `Web_RelNotes.pdf`, `online_help\`, `weblinkexamples\`.
 - Creo.JS: `Common Files\creojs\` — `creojsug.pdf`, `Creojs_RelNotes.pdf`, `online_help\`,
-  SDK `creojsweb\` + примеры `creojsexamples\` (см. `SKILL_creojs_api.md`).
+  SDK `creojsweb\` + примеры `creojsexamples\` (см. `SKILL_creo_creojs_api.md`).
 
 ## 5. Производство (ЧПУ) и постпроцессоры
 - `Common Files\mfg_cmdsyn\`, `mfg_cmdsyn_ai\` — синтаксис команд ЧПУ (`.def`, `.syn`, `.ndx`;

@@ -26,7 +26,7 @@
 ### 🔴 ЗАКОН: ШАРУ `Z:` НЕ ТРОГАЕМ
 **Копию ПЛМ-ридера на шаре владелец обновляет САМ** (через GitHub) и **сам проверяет механизм
 обновления**. Агенты её **НЕ обновляют ни в каком виде** — это указано в нескольких местах.
-См. `repo\Powershell\SKILL_plm_reader_sync.md` (**critical**).
+См. `repo\Powershell\SKILL_powershell_plm_reader_sync.md` (**critical**).
 
 ---
 
@@ -255,7 +255,7 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
 5. **Эстафета:** `D:\AI\ЭСТАФЕТЫ\PLN_reaser_28.10.md`.
 6. **Скиллы формата:** `Creo\READ\SKILL_creo_dim_nominal.md` · `SKILL_creo_feattype_dict.md` ·
    `SKILL_creo_internal_props.md` · `SKILL_creo_read_mass_double.md` · `SKILL_creo_scanner_engine.md`.
-7. **ЗАКОН:** `Powershell\SKILL_plm_reader_sync.md` — **шару `Z:` не трогать**.
+7. **ЗАКОН:** `Powershell\SKILL_powershell_plm_reader_sync.md` — **шару `Z:` не трогать**.
 
 ### 6.8. 🔴 ПОДНИМАТЬ ВЕРСИЮ ПРИ ЛЮБОМ ИЗМЕНЕНИИ КОДА! (30.10.2026)
 

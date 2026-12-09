@@ -1392,7 +1392,7 @@
 
   `Z:\PTC\CREO-START\plm_reader` через `robocopy` (версии V133 и V134) — **потому что
 
-  НЕ НАШЁЛ ПОИСКОМ** скилл `repo\Powershell\SKILL_plm_reader_sync.md` (он есть в карте
+  НЕ НАШЁЛ ПОИСКОМ** скилл `repo\Powershell\SKILL_powershell_plm_reader_sync.md` (он есть в карте
 
   `SKILL_index.md` строка 78, **critical**, от 14.10.2026).
 
@@ -1792,7 +1792,7 @@ False` (и до, и после повторного открытия), `param_pi
 
 | Строить всё, обрубать только вывод | **§90** + README «ДОГМА» §4а |
 
-| Шару `Z:` агент не трогает | **§82** + `Powershell\SKILL_plm_reader_sync.md` |
+| Шару `Z:` агент не трогает | **§82** + `Powershell\SKILL_powershell_plm_reader_sync.md` |
 
 
 
@@ -1944,7 +1944,7 @@ False` (и до, и после повторного открытия), `param_pi
 
 - **99.3.5.** Проверка — **без человека** (headless): иначе её не запустят.
 
-- **99.3.6.** Релиз без прошедшего смоука — **не релиз** (совпадает с `SKILL_plm_reader_sync.md`).
+- **99.3.6.** Релиз без прошедшего смоука — **не релиз** (совпадает с `SKILL_powershell_plm_reader_sync.md`).
 
 
 
@@ -4458,7 +4458,7 @@ DRW всего: 12 363  |  с ИСТОРИЕЙ: 8 707 (70.4%)
 
 **Живая проверка** папки `Z:\PTC\CREO-START\НАСТРОЙКИ\МАТЕРИАЛЫ\Материалы общего вида`
 (**628 файлов**: `.mtl` 411 · `.mat` 208 · `.dmt` 8 · `.txt` 1; папок 1-го уровня 23, всего 76).
-Подробный разбор и числа: `STANDARDS\SKILL_material_parameters.md`.
+Подробный разбор и числа: `STANDARDS\SKILL_creo_material_parameters.md`.
 
 ### Грабля A — «каноничный словарь без `PTC_`» — ЛОЖНОЕ ПРАВИЛО
 

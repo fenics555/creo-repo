@@ -100,7 +100,7 @@ Creo сам подбирает штриховку к материалу моде
 
 ## 7. СВЯЗАННЫЕ СКИЛЛЫ
 
-- `STANDARDS\SKILL_material_parameters.md` — форматы `.mtl`/`.mat`/`.dmt`, словарь параметров, полнота.
+- `STANDARDS\SKILL_creo_material_parameters.md` — форматы `.mtl`/`.mat`/`.dmt`, словарь параметров, полнота.
 - `READ\SKILL_creo_materials.md` — чтение материала из файла МОДЕЛИ.
 - Хелп PTC: `D:\PTC\CREO12\Creo 12.4.2.0\creo_help_pma\russian\detail\Determining_Crosshatching_Patterns.html`
 - Живой конфиг: `Z:\PTC\CREO-START\START-STD\config.pro` (стр. 115 — `pro_crosshatch_dir`).

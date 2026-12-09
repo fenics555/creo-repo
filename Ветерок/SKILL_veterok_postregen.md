@@ -45,7 +45,7 @@ date: 04.10.2026
 (выгрузить модель из памяти и прочитать заново).
 
 ## 4. КУДА КОПАТЬ ДАЛЬШЕ
-В карте дома `Creo\CREOSON\SKILL_creoson_pfc_map.md` (строка 39) перечислены
+В карте дома `Creo\CREOSON\SKILL_creo_creoson_pfc_map.md` (строка 39) перечислены
 методы `pfcModel`: **`DeletePostRegenerationRelations`** и
 `RegeneratePostRegenerationRelations`. Их нет в обёртке CREOSON — значит путь
 прямой JLINK / Object TOOLKIT:

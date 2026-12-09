@@ -9,7 +9,7 @@ date: 22.09.2026
 # ЭКОСИСТЕМА API CREO: ОДИН `pfc*` — МНОГО КАНАЛОВ
 Все каналы автоматизации Creo опираются на ОДНУ объектную модель **`pfc*`** (pfcSession, pfcModel,
 pfcAssembly, pfcFamily, pfcDrawing, pfcFeature, …):
-- **Creo.JS** — JS-биндинг `pfc*` (см. `SKILL_creojs_api.md`);
+- **Creo.JS** — JS-биндинг `pfc*` (см. `SKILL_creo_creojs_api.md`);
 - **Object TOOLKIT C++** — заголовки `pfc*.h`;
 - **Object TOOLKIT Java** — пакеты `com.ptc.pfc.*`;
 - **VB API**, **Web.Link** — тот же pfc-слой (другие языки);
@@ -71,7 +71,7 @@ pfcAssembly, pfcFamily, pfcDrawing, pfcFeature, …):
 3. **Итог пробы:** CREOSON = свой слой `com.simplifiedlogic.nitro.jlink` ПОВЕРХ PTC JLINK
    (`pfcasync.jar`); функции CREOSON отвечают методам `com.ptc.pfc.*` (примеры `jlinkexamples`).
 4. Family/mfg-пробы через CREOSON (`familytable:*`, `bom:get_paths`, копия) — фактическая проверка
-   pfc-слоя (см. `..\COPY\SKILL_copy_assembly_project.md`).
+   pfc-слоя (см. `..\COPY\SKILL_creo_copy_assembly_project.md`).
 Файл пробы: `D:\AI\PROBA\creoson_jar_probe.txt`.
 
 ## ПРЯМОЕ УПРАВЛЕНИЕ CREO (без CREOSON) — ЖИВАЯ ПРОБА 22.09.2026
@@ -101,7 +101,7 @@ OK: disconnected (Creo left running)
 Давыдовка идёт ДРУГИМ прямым каналом — **Creo.JS** (JS во встроенном браузере Creo): мост `creojs.js`
 + серверные `*.creojs` зовут `pfcGetCurrentSession()` и тот же `pfc*`; свой Python-сервер на 8000
 делает не-Creo работу (BOM, XLSX, PDF). То есть «прямое управление + свой сервер» — уже
-реализованный образец (см. `..\DAVYDOVKA\SKILL_davydovka_creoson_map.md`).
+реализованный образец (см. `..\DAVYDOVKA\SKILL_creo_davydovka_creoson_map.md`).
 ### Сравнение каналов (итоговое резюме)
 
 | Канал | Архитектура | Лицензия | Скорость | Сложность | Когда выбирать |

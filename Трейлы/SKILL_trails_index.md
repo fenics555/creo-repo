@@ -18,4 +18,4 @@ date: 17.09.2026
 ЧТО ЗДЕСЬ: TRAIL_JOURNAL.md
 КОГДА ОТКРЫВАТЬ: теги [TRAIL], [HISTORY]
 КОГДА ПИСАТЬ: CRASH триггеры: [нет]
-универсальный закон — D:\AI\repo\SKILL_noga_health.md, специфика среды — в адаптерах
+универсальный закон — D:\AI\repo\IDE\SKILL_ide_noga_health.md, специфика среды — в адаптерах

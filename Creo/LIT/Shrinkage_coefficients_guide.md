@@ -120,7 +120,7 @@ This means: riser modulus ≥ 1.2 × casting modulus, and for reliability: ≥ 1
 - `Shrinkage_coefficients_guide.md` — comprehensive guide above
 - Key data integrated into `HTS_calculations_guide.md` (Section 14)
 - Supporting data in `liteika_hts_mm_relations.md` (SAFE, ST, PRIB blocks)
-- Regional skill files: `SKILL_lit_hts_china.md`, `SKILL_lit_hts_aws.md`, `SKILL_lit_hts_en.md`, `SKILL_lit_hts_turkey.md`
+- Regional skill files: `SKILL_creo_lit_hts_china.md`, `SKILL_creo_lit_hts_aws.md`, `SKILL_creo_lit_hts_en.md`, `SKILL_creo_lit_hts_turkey.md`
 
 ---
 *Guide created: 24.09.2026 by Cline*

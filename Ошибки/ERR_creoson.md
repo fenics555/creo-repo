@@ -57,7 +57,7 @@ file:erase, затем rename ОС-файла.
 даже если в другой папке лежит одноимённый файл.
 Лечение: чистить циклом file:erase по каждому имени из file:list, повторять до
 пустого списка; перед пробой печатать sess_start. Проверено 16.09.2026.
-См. Creo/CREOSON/SKILL_creoson_probe_method.md.
+См. Creo/CREOSON/SKILL_creo_creoson_probe_method.md.
 
 ### 1.9 file:relations_get — data бывает строкой, списком И словарём
 Симптом: агент отдаёт отношения в виде python-списка (`['Обозначение=rel_model_name ', ...]`)

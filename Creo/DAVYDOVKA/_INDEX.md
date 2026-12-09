@@ -8,4 +8,4 @@ priority: medium
 Вход темы — главный индекс: `..\SKILL_creo_index.md`.
 
 Скиллы:
-- `SKILL_davydovka_creoson_map.md` — карта операций Давыдовка ↔ CREOSON
+- `SKILL_creo_davydovka_creoson_map.md` — карта операций Давыдовка ↔ CREOSON

@@ -10,7 +10,7 @@ executor: Cline
 
 # БЫСТРЫЙ ВЫБОР КОМАНДЫ CREOSON
 
-Полная карта со всеми параметрами — в SKILL_creoson_complete.md.
+Полная карта со всеми параметрами — в SKILL_creo_creoson_complete.md.
 Здесь — «хочу сделать X -> какую команду вызвать».
 
 ## Узнать о Creo

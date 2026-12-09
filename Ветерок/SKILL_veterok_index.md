@@ -31,7 +31,7 @@ CREOSON, из-за которых это ломается. Сделано по �
    `postregen_relations_set` снимает их в памяти, `file:save` отвечает «ок»,
    но после выгрузки модели уравнение возвращается. Проверено тремя порядками
    сохранения. Правильный метод — прямой JLINK `pfcModel.DeletePostRegenerationRelations`
-   (`Creo\CREOSON\SKILL_creoson_pfc_map.md`, строка 39).
+   (`Creo\CREOSON\SKILL_creo_creoson_pfc_map.md`, строка 39).
 3. **Системные параметры `PTC_*` удалить нельзя** — ограничение Creo.
 4. **На складе файлы версионированы**: `00080-03.asm.1`, а имя модели для Creo —
    без номера версии. Маска `*.asm` по полному имени не видит ничего.
@@ -45,6 +45,6 @@ CREOSON, из-за которых это ломается. Сделано по �
 (`pfcModel.DeletePostRegenerationRelations`).
 
 ## СВЯЗЬ С ДРУГИМИ НАПРАВЛЕНИЯМИ
-Закон — `D:\AI\repo\SKILL_noga_health.md`. Creo-API и спеки CREOSON — `Creo\SKILL_creo_index.md`,
-`Creo\CREOSON\SKILL_creoson_write_rules.md`, `Creo\RELATIONS\SKILL_creo_relations.md`.
+Закон — `D:\AI\repo\IDE\SKILL_ide_noga_health.md`. Creo-API и спеки CREOSON — `Creo\SKILL_creo_index.md`,
+`Creo\CREOSON\SKILL_creo_creoson_write_rules.md`, `Creo\RELATIONS\SKILL_creo_relations.md`.
 Окна дома — `ОКНА\SKILL_WINDOWS_GUI.md`. Аудит программы — `AUDIT\SKILL_audit_program.md`.
