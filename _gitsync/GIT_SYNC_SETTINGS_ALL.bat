@@ -31,7 +31,8 @@ echo [3/4] settings - AI_AGENT_SETTINGS ...
 call "D:\AI\AGENT_SETTINGS\GIT_SYNC_SETTINGS.bat" "%MSG%"
 
 echo [4/4] llm_router - llm-router ...
-python -X utf8 "D:\AI\tools\agent\git_sync.py" llm_router
+start "" /wait pythonw.exe -X utf8 "D:\AI\tools\agent\git_sync.py" llm_router > "%TEMP%\git_sync_llm_router.log" 2>&1
+type "%TEMP%\git_sync_llm_router.log"
 
 echo.
 echo --- status: repo (creo-repo) ---

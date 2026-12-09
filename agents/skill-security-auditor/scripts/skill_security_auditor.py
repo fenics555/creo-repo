@@ -928,7 +928,7 @@ def clone_repo(url: str, skill_name: Optional[str] = None, cleanup: bool = False
             check=True,
             capture_output=True,
             text=True,
-        )
+         creationflags=0x08000000)
     except subprocess.CalledProcessError as e:
         print(f"Error cloning {url}: {e.stderr}", file=sys.stderr)
         shutil.rmtree(tmp_dir, ignore_errors=True)  # noqa: SEC-AUDITOR

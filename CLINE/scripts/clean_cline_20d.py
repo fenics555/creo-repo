@@ -64,7 +64,7 @@ def check_processes():
         out = subprocess.run(
             ["tasklist", "/FO", "CSV", "/NH"],
             capture_output=True, text=True, timeout=20,
-        ).stdout
+         creationflags=0x08000000).stdout
     except Exception as e:
         log("[!] Не удалось получить список процессов: %s" % e)
         return found
