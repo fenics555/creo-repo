@@ -371,6 +371,33 @@ PID моста, окно и CLI; `prog_api_stop` гасит только мос�
 
 Data-команды CLI — только через реестр-контракт `cli_call` (`ctl.py:264`), диспетчер `sub` (`ctl.py:345–381`); прямые вызовы `*_tools.py` запрещены; `up/down/status` — сервисный слой портов/pid (UP-011). Ручки: ping/status/settings_get/settings_set/settings_export/db_view/db_export/log_tail/run/apply по `frame_reference.json`.
 
+## 🌐 AGENT HTTP: WILDCARD-РОУТЫ, POST BODY И DELETE (09.12.2026)
+
+Новый API внутри Агента (не отдельной программы) проходит **четыре слоя**; пропуск любого = 404/500:
+
+1. **`web\registry.py`** — запись в `ROUTES_GET`/`ROUTES_POST`/`ROUTES_DELETE` (уровень `token|admin|public`,
+   owner-модуль). Для семейства путей — `"/api/plm/*": ("token", "plm")`.
+2. **resolver** — `resolve_get` и `dispatch_post` должны знать wildcard:
+   `if p.startswith("/api/plm/"): rec = ROUTES_GET.get("/api/plm/*")`; для DELETE — `dispatch_delete`.
+3. **`http_handlers.py`** — `do_DELETE` + `registry.dispatch_delete`; GET/POST уже есть,
+   `do_PUT` нет. DELETE body читать тем же `_body()`.
+4. **owner-модуль** (`web\routes_plm.py`) — `handle_get/handle_post/handle_delete` возвращают `True`,
+   когда ответили; иначе `False` → реестр даёт 404.
+
+**POST body — две формы (эта сессия):** `routes_omni.handle_post(handler,p,b)` получает **bytes**, а
+`routes_plm.handle_post(handler,p,b)` — уже **dict** (парсит `http_handlers._body`). Нормализация:
+
+```python
+data = body if isinstance(body, dict) else json.loads(body.decode("utf-8") or "{}")
+```
+
+**Проверки:** `py_compile` всех слоёв; `do_DELETE` реально вызвать (`Invoke-RestMethod -Method Delete`);
+wildcard GET/POST/DELETE — по одному запросу; `git diff` по registry/http_handlers/routes; smoke.
+
+**Грабли:** `ROUTES_GET["/api/plm/*"]` без `resolve_get` → 404; `handle_get` без `startswith` → 404;
+DELETE без `ROUTES_DELETE` → 405; чтение body дважды (`rfile.read`) → пустой JSON. Контракт уровня —
+`web\registry.py` + `CORE\SKILL_core_api.md`; писать хендлеры в `plm_nav_api.py` и не дублировать движок.
+
 ## РОДСТВЕННЫЕ СКИЛЛЫ
 
 - **`CORE\SKILL_core_edit_gotchas.md`** — правка файлов дома (якоря, лимиты 5 КБ, кодировки). НЕ про архитектуру API.

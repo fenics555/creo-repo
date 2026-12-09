@@ -274,3 +274,26 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
 ⇒ должна быть НОВАЯ версия (не та, что была).
 
 **ГРАБЛЯ:** `make_version_json.py` **стирает `notes`** — восстанавливать вручную!
+
+## §9. RELEASE-ЧЕКЛИСТ V228 (09.12.2026)
+
+Порядок обязателен; **все `migrate/check` — с `--db`**, иначе `_arg_db()` уйдёт на активную шару (`Z:`):
+
+1. `python plm_database.py schema --db D:\AI\tools\agent\plm_reader\db\plm_reader.db` → `7/7 OK`.
+2. `python plm_database.py migrate --db <локальная>` → бэкап `backup\pre_migrate_*_v6.db`; `6→7`.
+3. `python plm_database.py check --full --db <локальная>` → легаси-шум (`snapshots.pdata`) допустим,
+   `SCHEMA_VERSION`/MISSING_TABLE — блокер.
+4. `python plm_database.py selftest` → **SELFTEST OK** (эталон = 33 таблицы; hardcoded 31 исправлен).
+5. `python tests\test_schema_parity.py` → **33/33**; `python tests\*.py` (26) → 0 провалов.
+6. `python smoke_plm_reader.py` → **SMOKE OK** (33 core tables; FTS5 shadow `plm_search*` исключаются;
+   миграция `v3→v7`).
+7. `python dev\smoke_plm_nav.py` → **SMOKE OK** (`tops/facets/search/children/bom/occurrences/variants/
+   revisions/docx/compare`; `schema_expected=7`).
+8. `python make_version_json.py "<notes>"` → `python make_version_json.py --verify`:
+   `version=V228`, `schema_version=7`, `tool.json.version == APP_VERSION`, 37 files.
+9. Релизный гейт `dev\bridge_check.py` (pre-push) + `git push`; `Z:` и `sync_to_share.ps1` не трогать.
+
+**Схема 7:** `occurrences(parent,child,instance_path,refset,load_state,qty,transform,source)`;
+`graph_edges/nodes.status/system/confidence`; `plm_search` FTS5 — **не входит в `plm_database.SCHEMA`**
+(виртуальная), поэтому `check` её не аудирует; smoke отфильтровывает shadow-таблицы.
+**Миграция без `--db` — запрещена.**

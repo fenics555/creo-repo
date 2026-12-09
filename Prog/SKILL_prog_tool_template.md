@@ -140,6 +140,20 @@ tools\agent\<tool>\
       (баннер «есть обновление» гаснет); после пуша манифеста дать CDN/API ~минуту и свериться, а не «на глаз».
 - Приёмка: `py_compile` + самопроверка окна + `skills_check`/`culture_check` чисто.
 
+**Ветка В — НОВАЯ ФУНКЦИЯ ВНУТРИ АГЕНТА (не отдельная программа, 09.12.2026):**
+применяй Закон №7 без отдельного `tool.json` — функция живёт в Agent HTTP/UI, но мосты всё равно обязательны:
+
+* **CLI** — `python -m <module> --<cmd>` или `__main__` (пример: `plm_nav_api.py --tops|--compare`);
+* **HTTP** — `/api/<domain>/*` в `web\registry.py` + owner-модуль (`plm_nav_api.py`), GET/POST/DELETE
+  и `resolve/dispatch` (см. `CORE\SKILL_core_api.md` §Agent HTTP);
+* **UI** — кнопка/режим в `ui\*` (пример: `/plm/`, вкладки карточки, `.docx`);
+* **tool** — если функция нужна чату: инструмент в `<module>_tools.py` (пример `plm_top_assemblies`),
+  `TOOLS` с `kind/group/source`; `tool.json` нужен только отдельной программе;
+* **README/smoke** — README-раздел и `dev\smoke_<module>.py`, проверяющий каждый мост.
+
+Готовность = CLI + HTTP + UI + tool (если чат) + smoke зелёные; «есть только API» — долг. Пример полного
+пакета: `plm_nav_api.py`, `plm_nav_tools.py`, `web\routes_plm.py`, `ui\plm\*`, `dev\smoke_plm_nav.py`.
+
 ## ЧИСТЫЙ КОД И ВРЕМЕННЫЕ КОСТЫЛИ
 
 🔴 См. `SKILL_ide_handover.md` §3 п.3 — «Старый механизм — требует правки: <что>, до этапа <N>, причина: <почему>».

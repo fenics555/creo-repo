@@ -316,6 +316,29 @@ Creo может не читать `.mtl` без ошибок: карточка �
 
 ---
 
+## 29. POWERSHELL 5.1: BOM, HEREDOC, `&` И ЛОМАЮЩИЕСЯ JSON (09.12.2026)
+
+**ФАКТ (эта сессия):** `Set-Content -Encoding UTF8` в PowerShell 5.1 пишет **BOM**; `tool.json` перестал
+читаться (`Unexpected UTF-8 BOM`), smoke/версия упали. Лечение — только явный UTF-8 без BOM:
+
+```powershell
+$txt = [IO.File]::ReadAllText($p, [Text.Encoding]::UTF8)
+[IO.File]::WriteAllText($p, $txt, (New-Object Text.UTF8Encoding($false)))
+```
+
+- **Никаких heredoc** (`python - <<'PY'`) в PowerShell — синтаксис не поддерживается; писать `.py` во
+  временную папку и запускать файл.
+- **`python -c`** запрещён законом; для разведки БД/JSON — временный `.py` (см. §13).
+- **`&` в аргументах** (`git status -- B&W`) ломает парсер; пути с `&` — только в одинарных кавычках:
+  `git -C D:\AI\repo status -s -- 'B&W' 'ОКНА'`.
+- **Не писать JSON через `Set-Content`** (BOM/кодировка). После записи — `Get-Content -Raw |
+  ConvertFrom-Json` и/или `python -X utf8` проверка.
+- Если инструмент/тест уже создал `*.corrupt_*` — это **улика**, не удалять без слова владельца: в урну.
+- Проверять BOM программно: первые байты `123,13,10` (без BOM) против `239,187,191`.
+
+**ГРАБЛИ:** `-replace` в PowerShell регистронезависим; для точной замены использовать `-creplace`.
+Дробные числа — `InvariantCulture` (§21); кириллица в консоли — артефакт вывода (§4.4).
+
 ## РОДСТВЕННЫЕ СКИЛЛЫ
 - `LLM\SKILL_llm_ollama_index.md` — окно модели (`predict`/`ctx`/`timeout`): сверить лимиты перед запуском (§28 п.5). НЕ про правку файлов — про параметры прогона.
 - `Powershell\SKILL_powershell_plm_reader_sync.md` — закон шары `Z:` (PLM Reader): агенты не трогают её ни в каком виде (`.clinerules` §4.2). Граница: правка, задевающая `Z:\...\plm_reader`, — вне этого скилла.

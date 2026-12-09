@@ -3,12 +3,12 @@ name: CHARGE
 system: ЗНАНИЯ
 description: Use when: карта скиллов репо — что есть и когда брать (сборка dev\skills_charge.py)
 when: карта скиллов, заряд знаний, какие скиллы есть, индекс скиллов
-date: 09.12.2026 17:00
+date: 09.12.2026 20:34
 ---
 
 # ЗАРЯД ЗНАНИЙ АГЕНТА (карта скиллов репо)
 
-**Собрано:** 09.12.2026 17:00 · скиллов: 286
+**Собрано:** 09.12.2026 20:34 · скиллов: 288
 
 **Как этим пользоваться (агенту).** Это КАРТА: здесь каждый скилл одной строкой — «что это и когда брать».
 Тела скиллов в промпт не грузятся: нужный открывается `search_kb` (поиск) или `read_file` (по пути).
@@ -177,15 +177,17 @@ date: 09.12.2026 17:00
 - `Powershell\SKILL_powershell_plm_reader_sync.md` — Use when: PLM Reader и шара Z: — КТО имеет право трогать шару (закон владельца 14.10.2026) · когда: plm_reader, шара, Z:, CREO-START, sync_to_share, sync_check, синхронизация на ш…
 - `Powershell\SKILL_powershell_ps51_gotchas.md` — Use when: PowerShell-скрипт падает с ошибкой парсинга, не запускается или ломается на кириллице · когда: powershell, ps1, кириллица, UTF-8, encoding, кодировка, ExecutionPolicy, Bypass…
 
-## Prog (17)
+## Prog (19)
 - `Prog\SKILL_prog_agent_memory.md` — ## КОНЦЕПЦИЯ · когда: memory, context, long-term, agent, state, management, letta, memgpt, stateful
 - `Prog\SKILL_prog_agent_protocol.md` — Протокол инженера-напарника для агента: роль, русский язык, формат один блок [TOOL]/[ANSWER], против выдумыва… · когда: протокол агента, напарник, [ANSWER], [TOOL], формат ответа, агент Ollama
+- `Prog\SKILL_prog_agent_web_ui.md` — Use when: правится веб-витрина Агента v16 (ui/index.html, ui/app.js, ui/style.css), авторизация/токены, Maste… · когда: Агент v16, веб-витрина, index.html, app.js, authExpired, no token, Master-Detai…
 - `Prog\SKILL_prog_automated_validation.md` — ## КОНЦЕПЦИЯ · когда: lint, format, check, validate, verify, clean, type-check, static-analysis, pre…
 - `Prog\SKILL_prog_calc_script_architecture.md` — Use when: Ниже представлен готовый **System Skill / Instruction File** для размещения в репозитории (`.cursor… · когда: standard engineering calculation script architecture
 - `Prog\SKILL_prog_code_parsing.md` — ## КОНЦЕПЦИЯ · когда: ast, tree-sitter, parse, structure, syntax, query, grammar, bounds, precision
 - `Prog\SKILL_prog_count_files_template.md` — Use when: «сколько файлов», «посчитай файлы», «найди и посчитай по маске», «Сколько X в папке Y». Даёт ЕДИНСТ… · когда: посчитать файлы, сколько файлов, количество файлов, count, Count, Measure-Objec…
 - `Prog\SKILL_prog_cursor_rules_format.md` — ## КОНЦЕПЦИЯ · когда: cursor, rules, mdc, format, guidelines, awesome, .mdc
 - `Prog\SKILL_prog_diff_and_apply.md` — ## КОНЦЕПЦИЯ · когда: diff, patch, apply, edit, update, unified-diff, hunk, context, precision, robus…
+- `Prog\SKILL_prog_plm_nav.md` — Use when: строится или правится PLM Navigator /plm/ (P0-P2), API /api/plm/*, FTS5 plm_search, occurrences, co… · когда: PLM Navigator, /plm/, plm_nav_api, plm_top_assemblies, tops, facets, compare, o…
 - `Prog\SKILL_prog_python_fileexchange.md` — Use when: файловый обмен между процессами/программами дома (папка in/out, JSON-команды, poll, события каталог… · когда: файловый обмен, api in out, гонка файлов, атомарная запись, os.replace, tmp-фай…
 - `Prog\SKILL_prog_python_standard.md` — Стандарт расчётных python-скриптов: блочная архитектура, имена с единицами, защита операций, аудит A1-A15, ли… · когда: python, стандарт, расчёт, скрипт, блоки, суффиксы, аудит, префиксы, архитектура…
 - `Prog\SKILL_prog_repo_mapping.md` — ## КОНЦЕПЦИЯ · когда: repo_map, structure, skeleton, map, codebase, hierarchy, grep_ast, overview
