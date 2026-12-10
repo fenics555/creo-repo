@@ -100,6 +100,24 @@ executor: Kilo
 4. Эстафета ссылается на файл отчёта, а не пересказывает его.
 5. Спорное — на паузу владельцу; советник (внешний ИИ) — 0 полномочий.
 
+### 2.5 Механизмы вложений по платформам (проверено 10.12.2026)
+
+| Платформа | Точка входа | Input | Статус |
+|---|---|---|---|
+| DeepSeek | file-input в composer | `input[type=file]` (accept `.txt/.md`) | РАБОТАЕТ: `.txt`/`.md` читаются |
+| Google AI Mode | `+` (aria «Добавьте файлы, инструменты и выберите модель») → menuitem «Добавить файлы» | после клика два input: только-картинки и общий `accept=""`; ставить в `input[type=file]:not([accept^="image"])` | РАБОТАЕТ: `.md` → ответ по содержимому |
+| Qwen | `div.mode-select-open[aria-label="Выбрать режим"]` (иконка addBold) → пункт «Загрузить вложение» | `input#filesUpload` (aria «Upload files», multiple, accept="") | UI сайта есть; через мост DOM-set + `change` **не регистрирует** (n=0) → пока текстовый fallback |
+| GigaChat | `input[type=file]` (accept `.txt/.md/.pdf/.docx`) | DOM-set | UNSUPPORTED (нужен клик по кнопке) |
+| Алиса AI | drag-drop `FileOverlay` | input нет | UNSUPPORTED |
+| LongCat | `input[type=file]` (accept много) | DOM-set | ответ читается; вложение не тестировано |
+| Kimi | `input[type=file]` accept="" | чат за логином | не проверено |
+
+Правила вложений:
+- Лимит 5 за отправку; больше — пакетами с объявлением счёта.
+- Порядок: клик по UI-точке → `set_file_input` → проверить `files.length`/чип → только потом отправка.
+- Если файл не зарегистрирован — не выдавать отправку за «с файлом»: `ATTACHMENT_UNSUPPORTED` или текстовый fallback.
+- Подтверждение доставки — ответ по содержимому файла, а не `send_ok`.
+
 ## 3. Анти-петля и привязка окна Kilo Code
 - Жёсткая привязка к своей `session_id` (`bridge_session.json`), выбор по `time_created DESC`; глобальный `ORDER BY time_updated DESC` запрещён (формула и запрет — дом `IDE\SKILL_ide_window_measure.md` §2, здесь — ссылка).
 - Повторный хеш отправленного текста — отказ guard'ом (анти-петля, зафиксирована smoke).
