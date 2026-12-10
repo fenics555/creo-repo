@@ -213,7 +213,7 @@ versioned-файл + ротация 3 + зеркала). Перед запись
 
 ## ИНСТРУМЕНТ И УБОРКА
 
-Инструмент (архивная кампания): `C:\Users\User\.cline\data\workspaces\chat\plm-archive-scan\`
+Инструмент (архивная кампания): `%USERPROFILE%\.cline\data\workspaces\chat\plm-archive-scan\`
 (`archive_scan.py` — чтение, `arch_diff.py` — сверка, `arch_map.py` — карта,
 `arch_merge.py` — слияние, `check_live.py` — проверка). Один запуск на кампанию:
 `python archive_scan.py --all --skip-done --automerge` (переживает остановку).

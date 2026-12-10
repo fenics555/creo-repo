@@ -251,7 +251,7 @@ C-программа, а не JLink.
 creo_pdf.bat config-find
 cwd сессии: Z:\PTC\CREO-START\START-STD\
   ЕСТЬ  17125 б   Z:\PTC\CREO-START\START-STD\config.pro     ← боевой (папка старта Creo)
-  нет           C:\Users\User\config.pro
+  нет           %USERPROFILE%\config.pro
   нет           D:\PTC\CREO12\Creo 12.4.2.0\text\config.pro
 ```
 Логика: рабочая папка живой сессии (= где Creo стартовал, там его `config.pro`) → профиль пользователя →

@@ -33,7 +33,7 @@
 
 ## 🛰 Сторож петель ноги (`loop_watch.py`)
 
-**Что это:** внешняя программка — питон-скрипт `D:\AI\tools\agent\loop_watch.py`. Онлайн-детектор зацикливания ног Cline.
+**Что это:** внешняя программка — питон-скрипт `D:\AI\tools\agent\loop_watch\loop_watch.py`. Онлайн-детектор зацикливания ног Cline.
 
 **Зачем:** модель **в моменте не видит свою петлю** (каждый ход для неё «первый»). Сторож смотрит её историю **сбоку** и сигналит.
 
@@ -50,8 +50,8 @@
 
 **Запуск:**
 ```
-python D:\AI\tools\agent\loop_watch.py [--session <id>]   # цикл ~4 с
-python D:\AI\tools\agent\loop_watch.py --once             # разовая проверка (новейшая сессия)
+python D:\AI\tools\agent\loop_watch\loop_watch.py [--session <id>]   # цикл ~4 с
+python D:\AI\tools\agent\loop_watch\loop_watch.py --once             # разовая проверка (новейшая сессия)
 ```
 
 **Дополнительные детекторы (по умолчанию ВЫКЛЮЧЕНЫ — включаются флагами):**

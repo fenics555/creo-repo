@@ -38,9 +38,9 @@ executor: Cline
 5. **`VACUUM`** для сжатия файла БД.
 6. **Отчёт:** сколько папок/строк удалено, сколько осталось, сколько MB освобождено.
 
-**Инструмент:** `D:\AI\repo\CLINE\scripts\clean_cline_20d.py` (окно по умолчанию 20 дней).
-- Предпросмотр (ничего не меняет): `python "D:\AI\repo\CLINE\scripts\clean_cline_20d.py"`
-- Выполнить: `python "D:\AI\repo\CLINE\scripts\clean_cline_20d.py" --apply`
+**Инструмент:** `D:\AI\repo\IDE\scripts\clean_cline_20d.py` (окно по умолчанию 20 дней).
+- Предпросмотр (ничего не меняет): `python "D:\AI\repo\IDE\scripts\clean_cline_20d.py"`
+- Выполнить: `python "D:\AI\repo\IDE\scripts\clean_cline_20d.py" --apply`
 
 Скрипт сам: проверяет процессы, берёт эксклюзивную блокировку, делает бэкап, удаляет папки+строки, выполняет `VACUUM`, пишет отчёт `D:\AI\log\urn\cline\clean_cline_20d_report.txt`. Порог = момент запуска, поэтому число старых папок может отличаться на 1 при пересечении границы окна.
 
