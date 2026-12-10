@@ -26,7 +26,6 @@ executor: Cline
 | `..\SKILL_ide_window_measure.md` | **ЗАМЕР ОКНА НОГИ** (единая точка ветки IDE): Cline — `.cline\sessions` + `globalState.json`; Kilo Code — `kilo.db` mode=ro `step-finish` | старт ноги, футер `[НОГА: …]`, downshift/СТОП |
 | `..\crash\SKILL_crash_cline_longsession_context_death.md` | крах: окно Cline молча обрывается на длинной сессии | обрыв длинной сессии |
 | `..\IDE\SKILL_ide_local_agent_cline.md` | указатель (1 строка) | — |
-| `AGENT_SETTINGS\checks\agentic\SKILL_cline_scheme.md` | «работаем по схеме Cline»: где искать в `extension.js`, лимиты 48 000 | работа со стендом по схеме Cline |
 
 ## ГЛАВНЫЕ ФАКТЫ (схема Cline — эталон стенда)
 
@@ -47,4 +46,5 @@ REMEMBER (вкл. ПАРАЛЛЕЛИЗМ инструментов) → ОБРЯ�
 
 ## СВЯЗЬ СО СТЕНДОМ
 Стенд **имитирует Cline**: `HOUSE_SYSTEM` в `checks\loop_revive_test.py` приведён к этим 12 блокам
-(27.11.2026). Закон — `D:\AI\.clinerules`. Операции стенда — `..\AGENT_SETTINGS\skills\SKILL_stand_ops.md` §6г.
+(27.11.2026). Закон — `D:\AI\.clinerules`. Операции стенда — файл утрачен 10.12.2026.
+

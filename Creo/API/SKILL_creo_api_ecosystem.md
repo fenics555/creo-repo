@@ -120,7 +120,7 @@ OK: disconnected (Creo left running)
 - боевой `config.pro` дома: `protkdat D:\CGTech\VERICUT 9.0.1\windows64\proev\Creo60\protk.dat`
   (формат файла: `name` / `startup dll` / `exec_file` / `text_dir` / `revision` / `end`);
 - второй канал, разобранный 03.10.2026: набор **B&W Plugins Suite** (15 модулей SMART\*,
-  канал тот же — `protk.dat`, лицензия FlexNet на порту 6501). Конспект и карта — `D:\AI\repo\B&W\`,
+  канал тот же — `protk.dat`, лицензия FlexNet на порту 6501). Конспект и карта — `D:\AI\log\urn\bw\` (на диске 10.12.2026 папки `D:\AI\repo\B&W\` и урны `bw\` нет — конспект утрачен),
   скилл-заготовка `B&W\SKILL_bw_plugins.md`. **Ничего не установлено** (решение хозяина не давалось).
 - **Закон, который из этого выведен:** установка такого плагина = правка `config.pro` + новая
   служба/процесс в Creo + **риск для mapkey** (вендор B&W сам предупреждает: в 13.0.0.0

@@ -2578,7 +2578,7 @@ e3-поток БЕЗ фильтра: 442 «имени» в .asm · 120 в .prt
 
 ### ✅✅✅ ПЛОТНОСТЬ РАЗГАДАНА — ЧИТАЕТСЯ И СВЕРЕНА С J-LINK (29.10.2026, ФИНАЛ)
 
-**НАЙДЕН ГОТОВЫЙ КОД:** `D:\AI\repo\Creo\TOOLS\ftype_probe\creo_full.py::mass_properties`
+**НАЙДЕН ГОТОВЫЙ КОД:** `D:\AI\tools\agent\plm_reader\plm_creo_parse.py::creo_mass_props` (бывший `Creo\TOOLS\ftype_probe\creo_full.py` утрачен — папки на диске нет)
 (приёмка **6/6**, автор — прошлая нога). **Брать ЕГО, а не выводить заново.**
 
 **СХЕМА (из кода):**

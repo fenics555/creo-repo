@@ -57,7 +57,7 @@ date: 22.09.2026
   символы, таблицы допусков, стандарты.
 - `Common Files\demos\demo\` — демонстрации.
 
-## 7. Уже в доме (`D:\AI\repo\Creo\CREO_DOCS\`)
+## 7. Уже в доме (`D:\AI\repo\Creo\CREO_DOCS\` — папка отсутствует на диске 10.12.2026; PDF читать по месту `D:\PTC\CREO12`)
 `creojsug.pdf`, `Creojs_RelNotes.pdf`, `vbug.pdf`, `VB_RelNotes.pdf`, `weblinkug.pdf`,
 `Web_RelNotes.pdf`, `RUS_configoptions.pdf` + `creo_toolkit_online_help\` (перенесённая справка
 PTC Creo Parametric TOOLKIT + Creo JS API Wizard).

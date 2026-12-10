@@ -167,7 +167,7 @@ class App:
 ## 9. Приёмка окна
 
 ```powershell
-python -m py_compile <prog>\gui.py
+python -m py_compile <prog>\gui.py   # строго workdir=<prog> (.clinerules §КРАСНЫЕ ЛИНИИ)
 python dev\design_check.py      # 0 замечаний по окнам
 python dev\ui_check.py          # если окно/витрина связаны с UI
 ```
