@@ -17,7 +17,7 @@ executor: Kilo
 - Запрет: `session.json → usage` — кумулятивная сумма, не текущее окно.
 
 ## 2. Kilo Code
-- База: `C:\Users\User\.local\share\kilo\kilo.db`, строго `mode=ro` (write запрещён), корневая сессия (`parent_id IS NULL`), последний `step-finish`.
+- База: `%USERPROFILE%\.local\share\kilo\kilo.db`, строго `mode=ro` (write запрещён), корневая сессия (`parent_id IS NULL`), последний `step-finish`.
 - **Селект своей сессии (утверждено владельцем 10.12.2026):** первый шаг в новом окне — найти свою корневую сессию (`parent_id IS NULL`) по `time_created DESC` (или по уникальной строке стартового промпта в `part`); сохранить `ses_...` в футере `[НОГА: ... | ses_...]`; все последующие замеры — строго по сохранённому `session_id`, через индекс `part_session_step_finish_idx`. **Запрещён глобальный выбор по `ORDER BY time_updated DESC`** (штамп обновляется только по окончании хода и цепляет соседнее окно — доказано 10.12.2026, прогон `noga.py`: поймана чужая сессия 283% вместо своей 33.9%).
 - Формула: `% = (tokens.input + tokens.cache.read) / limit.context` строго по последнему `step-finish` своей сессии; знаменатель — `step.limit.context` при наличии → `limit` из `kilo.jsonc` → fallback `KILO_LIMIT_DEFAULT = 262144`. **Запрещён кумулятив `session.tokens_*`** (даёт абсурдные проценты: 20547%, 212178% на живых данных 10.12.2026).
 

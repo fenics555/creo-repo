@@ -191,7 +191,7 @@ $p='<файл>'; $b=[IO.File]::ReadAllBytes($p); $s=[IO.File]::ReadAllText($p)
 "BOM=$(($b[0] -eq 239)) CRLF=$([regex]::Matches($s,\"`r`n\").Count) LF0=$([regex]::Matches($s,\"(?<!`r)`n\").Count)"
 # НЕВЕРНО: git show ... | Out-File — Out-File ДОБАВЛЯЕТ CRLF → ложный регресс
 ```
-**Обход:** замерить EOL до правки; писать тем же EOL (читать `newline=""`, не нормализовать, либо `replace("\r\n","\n").replace("\n","\r\n")`); после — счётчик CR и `git diff --numstat` до `git add`; поймал регресс после коммита → вернуть CRLF и `git commit --amend --no-edit -- <paths>`.
+**Обход:** замерить EOL до правки; писать тем же EOL (читать `newline=""`, не нормализовать, либо `replace("\r\n","\n").replace("\n","\r\n")`); после — счётчик CR и `git diff --numstat` до `git add`; поймал регресс после коммита → вернуть CRLF и сделать **новый адресный коммит** (`git add -- <paths>`; `git commit -- <paths>`); `--amend` запрещён без прямого слова владельца (`CORE\SKILL_core_parallel_legs.md` §7).
 
 ---
 

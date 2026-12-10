@@ -20,7 +20,7 @@ executor: Кило
 - Владелец = PID из lock, а **не** первый/старый найденный процесс.
 - Проверка всех экземпляров:
   ```powershell
-  Get-CimInstance Win32_Process -Filter "Name='pythonw.exe'" |
+  Get-CimInstance Win32_Process -Filter "Name='python.exe' or Name='pythonw.exe'" |
     Where-Object CommandLine -like '*loop_watch*' |
     Select-Object ProcessId,CreationDate,CommandLine
   ```
@@ -46,6 +46,7 @@ executor: Кило
 ## 3. `INBOX.md`: архив → очистка, не удаление
 
 1. Проверить содержимое: `Get-Content D:\AI\INBOX.md -Encoding UTF8`.
+   **Усечение:** сторож режет INBOX при >2048 байт — пустой/короткий INBOX **не доказывает** отсутствие краха; архив снимать сразу.
 2. Если строки только `[СТОП]`/служебные — **архивировать**, не терять:
    ```powershell
    Copy-Item D:\AI\INBOX.md "D:\AI\log\urn\cline\INBOX_backup_YYYY-MM-DD_HHMM.md" -Force
