@@ -24,14 +24,20 @@ executor: Kilo
 - Селекторы ответа — только по живому факту DOM (§3.2 закона): DeepSeek — `.ds-markdown`, `.ds-assistant-message-main-content`, `.ds-message`; Qwen — `.chat-response-message`, `.response-message-content`, `.custom-qwen-markdown`.
 - Анти-футер guard при чтении: не цеплять дисклеймеры/футер страницы вместо ответа модели; `.chat-response-message` включает шапку «Завершено размышление» — для голового текста брать `.response-message-content`.
 
-### 2.1 Живая таблица платформ (факт 10.12.2026, Chrome 158 / CDP 9222)
+### 2.1 Живая матрица 5 рабочих платформ РФ (факт 10.12.2026)
 
-| Платформа | Ввод | Отправка | Чтение ответа | Вложения |
-|---|---|---|---|---|
-| Google AI Mode (`google.com/search.*udm=50`) | `textarea.ITIRGe` | native setter + Enter; на активном диалоге (`aep=26`) — **клик-фолбэк** по кнопке отправки | `.uMrZF` (не `.sJ0xEf`, не `div[role=listitem]` — мусор/футер) | `input[type=file]` нет → отказ |
-| DeepSeek (`chat.deepseek.com`) | `textarea._27c9245` / `textarea` (React tracker=true) | native setter + Enter | `.ds-assistant-message-main-content` (приоритет) → `.ds-markdown`; `.ds-message` содержит thinking | file-input есть; `.txt` и `.md` читаются |
-| Qwen (`chat.qwen.ai`) | `textarea.message-input-textarea` (tracker=true) | native setter + Enter | `.response-message-content` / `.custom-qwen-markdown`; `.chat-response-message` = «Завершено размышление» | скрытый file-input есть, но без клика по кнопке загрузки — честный `ATTACHMENT_UNSUPPORTED` |
-| Gemini | — | — | — | **ЗАБЛОКИРОВАН** (см. §1) |
+| Платформа | Ввод | Ответ (читать) | Вложения |
+|---|---|---|---|
+| Google AI Mode (`google.com/search.*udm=50`) | `textarea.ITIRGe` | `.uMrZF` (не `.sJ0xEf`, не `div[role=listitem]`) | нет `input[type=file]` → отказ |
+| DeepSeek (`chat.deepseek.com`) | `textarea._27c9245` (tracker=true) | `.ds-assistant-message-main-content` → `.ds-markdown` | file-input; `.txt` и `.md` читаются |
+| Qwen (`chat.qwen.ai`) | `textarea.message-input-textarea` | `.response-message-content` / `.custom-qwen-markdown` | скрытый file-input без клика → `ATTACHMENT_UNSUPPORTED` |
+| GigaChat (`giga.chat`) | `textarea[placeholder*="Спросите ГигаЧат"]` | `[class*="MessageItem-styled__AssistantContent"]` (→ `ResponseTextSegmentRoot`) | сайт: accept `.txt/.md/.pdf/.docx`; мост: DOM-set → `ATTACHMENT_UNSUPPORTED` (нужен клик) |
+| Алиса AI (`alice.yandex.ru`) | `textarea[placeholder*="Спросите"]` | `.MarkdownText` (→ `.MessageBubble-Container_type_text:not(...from-user)`) | drag-drop `FileOverlay`, `input[type=file]` нет → `ATTACHMENT_UNSUPPORTED` |
+
+- **Скорость чтения:** `read` со стабилизацией ~0.6 с (два замера через 0.6 с); живой замер GigaChat/Алиса — **~0.65 с**.
+- **Заблокированы без прокси** (guard `SITE_BLOCKED`): Gemini, ChatGPT, Claude, Grok, Perplexity. Guard ловит URL/тело/заголовок (`app-unavailable-in-region`, `not available in your region`, `не поддерживается…`) и короткую страницу у регион-хостов — ложная `textarea` (как на `claude.com`) больше не принимается за чат.
+- Отправка: native setter + Enter, клик-фолбэк; чистый текст без `[BRIDGE:]`, дедуп по `sha256+tab_id`.
+- DeepSeek/Qwen/Алиса требуют дождаться финала (thinking/«Завершено размышление»).
 
 - Платформенные правила — `PLATFORM_SELECTORS` / `platform_of()` в `cdp_chrome.py`; конфиг-селекторы — только fallback.
 - **Анти-стриминг:** `_stabilized_read` — два совпадающих замера через ~1.5 с и без незавершённого thinking; ранний read возвращает обрывок/«Размышление».
