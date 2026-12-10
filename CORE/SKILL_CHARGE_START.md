@@ -3,12 +3,12 @@ name: CHARGE_START
 system: ЗНАНИЯ
 description: Use when: стартовый набор знаний Creo/CREOSON — полные тексты главных скиллов (уже в промпте агента)
 when: стартовый набор, Creo, CREOSON, с чего начать задачу, индекс Creo
-date: 09.12.2026 22:10
+date: 10.12.2026 08:11
 ---
 
 # СТАРТОВЫЙ НАБОР ЗНАНИЙ (читать сразу, это в промпте агента)
 
-**Собрано:** 09.12.2026 22:10
+**Собрано:** 10.12.2026 08:11
 Порядок чтения: индекс Creo → индекс CREOSON → рутина CREOSON → природа модели → общая карта скиллов.
 
 
@@ -508,7 +508,7 @@ date: 30.11.2026
 - `Prog\SKILL_prog_tool_routing.md` (маршрутизация инструментов по намерениям) — **critical**.
 - `Prog\SKILL_prog_count_files_template.md` (шаблон подсчета файлов/строк счетчиком) — **critical**.
 - `Prog\SKILL_prog_agent_memory.md` (управление состоянием и памятью).
-- `Prog\SKILL_prog_automated_validation.md` (линтеры и автоматические гейты).
+- `Prog\SKILL_prog_automated_validation.md` — **critical**, линтеры и автоматические гейты + **Этап 7 «Живая приёмка»** (живой инстанс, `N/N` UI-кнопок через Playwright, сквозной прогон CLI/API/HTTP/UI с негативными сценариями, гейт `home_log --gate --since --program`, `console.error == 0`, запрет сдачи при `errors >= 1`) — триггеры: **приёмка / тестирование программы / сдача владельцу / итоговый отчёт / живая проверка**.
 - `Prog\SKILL_prog_code_parsing.md` (разбор кода через AST, без regex).
 - `Prog\SKILL_prog_cursor_rules_format.md` (форматы правил IDE).
 - `Prog\SKILL_prog_diff_and_apply.md` (применение патчей и диффов).

@@ -78,7 +78,7 @@ date: 30.11.2026
 - `Prog\SKILL_prog_tool_routing.md` (маршрутизация инструментов по намерениям) — **critical**.
 - `Prog\SKILL_prog_count_files_template.md` (шаблон подсчета файлов/строк счетчиком) — **critical**.
 - `Prog\SKILL_prog_agent_memory.md` (управление состоянием и памятью).
-- `Prog\SKILL_prog_automated_validation.md` (линтеры и автоматические гейты).
+- `Prog\SKILL_prog_automated_validation.md` — **critical**, линтеры и автоматические гейты + **Этап 7 «Живая приёмка»** (живой инстанс, `N/N` UI-кнопок через Playwright, сквозной прогон CLI/API/HTTP/UI с негативными сценариями, гейт `home_log --gate --since --program`, `console.error == 0`, запрет сдачи при `errors >= 1`) — триггеры: **приёмка / тестирование программы / сдача владельцу / итоговый отчёт / живая проверка**.
 - `Prog\SKILL_prog_code_parsing.md` (разбор кода через AST, без regex).
 - `Prog\SKILL_prog_cursor_rules_format.md` (форматы правил IDE).
 - `Prog\SKILL_prog_diff_and_apply.md` (применение патчей и диффов).

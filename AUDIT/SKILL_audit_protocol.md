@@ -108,7 +108,9 @@ purge и бекапов; pidfile и приёмка рестарта; сторо�
 → exit 0 = мосты целы; exit 1 = находка (список программ и отсутствующих мостов). Покрытие по всем
 программам: `prog_bridge_matrix` (CLI/API/HTTP/UI). Release-гейт: `make_version_json.py` и `pre-push`
 хук `D:\AI\tools` отменяют сборку/пуш при неполных мостах. Текст закона — `Prog\SKILL_prog_tool_template.md`
-(Закон №7, Ветки А/Б).
+(Закон №7, Ветки А/Б). Приёмка по §7Б считается пройденной только после Этапа 7 «Живая приёмка»
+(`Prog\SKILL_prog_automated_validation.md`): живой инстанс + `N/N` UI-элементов + гейт
+`python D:\AI\tools\agent\home_log.py --gate --since <ts> --program <name>` → `exit 0`.
 
 == 8. ФОРМАТ НАХОДКИ ==
 P<номер>. <заголовок>
