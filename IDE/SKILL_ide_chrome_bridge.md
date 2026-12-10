@@ -28,7 +28,7 @@ executor: Kilo
 
 | Платформа | Ввод | Ответ (читать) | Вложения |
 |---|---|---|---|
-| Google AI Mode (`google.com/search.*udm=50`) | `textarea.ITIRGe` | `.uMrZF` (не `.sJ0xEf`, не `div[role=listitem]`) | нет `input[type=file]` → отказ |
+| Google AI Mode (`google.com/search.*udm=50`) | `textarea.ITIRGe` | в диалоге — `.mZJni`; `.uMrZF` = заголовок чата (не ответ) | «+» (aria «Добавьте файлы…») → menuitem «Добавить файлы» → общий `input[type=file]` (accept=""); `.md` читается (живой тест: MANGO 8) |
 | DeepSeek (`chat.deepseek.com`) | `textarea._27c9245` (tracker=true) | `.ds-assistant-message-main-content` → `.ds-markdown` | file-input; `.txt` и `.md` читаются |
 | Qwen (`chat.qwen.ai`) | `textarea.message-input-textarea` | `.response-message-content` / `.custom-qwen-markdown` | скрытый file-input без клика → `ATTACHMENT_UNSUPPORTED` |
 | GigaChat (`giga.chat`) | `textarea[placeholder*="Спросите ГигаЧат"]` | `[class*="MessageItem-styled__AssistantContent"]` (→ `ResponseTextSegmentRoot`) | сайт: accept `.txt/.md/.pdf/.docx`; мост: DOM-set → `ATTACHMENT_UNSUPPORTED` (нужен клик) |
@@ -38,6 +38,8 @@ executor: Kilo
 
 - **Скорость чтения:** `read` со стабилизацией ~0.6 с (два замера через 0.6 с); живой замер GigaChat/Алиса — **~0.65 с**.
 - **Заблокированы без прокси** (guard `SITE_BLOCKED`): Gemini, ChatGPT, Claude, Grok, Perplexity. Guard ловит URL/тело/заголовок (`app-unavailable-in-region`, `not available in your region`, `не поддерживается…`) и короткую страницу у регион-хостов — ложная `textarea` (как на `claude.com`) больше не принимается за чат.
+- **Google AI Mode — вложения:** после клика «+» появляются два `input[type=file]`: только-картинки (`accept^="image"`) и общий `accept=""`; выбирать пункт «Добавить файлы», ставить файлы в `input[type=file]:not([accept^="image"])`.
+- **Google AI Mode — чтение ответа:** `.uMrZF` — заголовок чата; тело ответа — `.mZJni` (проверено: 6027 символов раунда).
 - Отправка: native setter + Enter, клик-фолбэк; чистый текст без `[BRIDGE:]`, дедуп по `sha256+tab_id`.
 - DeepSeek/Qwen/Алиса требуют дождаться финала (thinking/«Завершено размышление»).
 
