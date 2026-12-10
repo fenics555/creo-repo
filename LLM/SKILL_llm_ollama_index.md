@@ -10,7 +10,7 @@ date: 02.10.2026
 
 # НАПРАВЛЕНИЕ OLAMA — ЛОКАЛЬНЫЙ РАННЕР МОДЕЛЕЙ
 
-> **Замер заполнения окна (любой провайдер)** — метод `SKILL_ide_local_agent_cline.md` §8; `ollama ps` / `num_ctx` — только при `provider=ollama`.
+> **Замер заполнения окна (любой провайдер)** — метод `IDE\SKILL_ide_window_measure.md` §1 (Cline) / §2 (Kilo); `ollama ps` / `num_ctx` — только при `provider=ollama` и только как параметр прогона, не знаменатель окна ноги.
 
 **С чего начинать ноге:** `ollama help` → `ollama serve --help` → `ollama run --help`
 (закон направления: `PROMPT\SKILL_learning_new_direction.md` §1 — хелп ПЕРВЫМ, проба третьим).
