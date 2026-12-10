@@ -24,7 +24,7 @@ executor: Kilo
 - Селекторы ответа — только по живому факту DOM (§3.2 закона): DeepSeek — `.ds-markdown`, `.ds-assistant-message-main-content`, `.ds-message`; Qwen — `.chat-response-message`, `.response-message-content`, `.custom-qwen-markdown`.
 - Анти-футер guard при чтении: не цеплять дисклеймеры/футер страницы вместо ответа модели; `.chat-response-message` включает шапку «Завершено размышление» — для голового текста брать `.response-message-content`.
 
-### 2.1 Живая матрица 5 рабочих платформ РФ (факт 10.12.2026)
+### 2.1 Живая матрица платформ (факт 10.12.2026; Kimi — за логином)
 
 | Платформа | Ввод | Ответ (читать) | Вложения |
 |---|---|---|---|
@@ -33,6 +33,8 @@ executor: Kilo
 | Qwen (`chat.qwen.ai`) | `textarea.message-input-textarea` | `.response-message-content` / `.custom-qwen-markdown` | скрытый file-input без клика → `ATTACHMENT_UNSUPPORTED` |
 | GigaChat (`giga.chat`) | `textarea[placeholder*="Спросите ГигаЧат"]` | `[class*="MessageItem-styled__AssistantContent"]` (→ `ResponseTextSegmentRoot`) | сайт: accept `.txt/.md/.pdf/.docx`; мост: DOM-set → `ATTACHMENT_UNSUPPORTED` (нужен клик) |
 | Алиса AI (`alice.yandex.ru`) | `textarea[placeholder*="Спросите"]` | `.MarkdownText` (→ `.MessageBubble-Container_type_text:not(...from-user)`) | drag-drop `FileOverlay`, `input[type=file]` нет → `ATTACHMENT_UNSUPPORTED` |
+| LongCat (`longcat.ai/chat`) | `.chat-input [contenteditable="true"]` | `.v-chat-assistant-message` (→ `.md-show-container`) | file-input accept: `.png/.jpg/.pdf/.docx/.doc/.xlsx/.xls/.pptx/.txt` + видео → мост: DOM-set (проверено чтение ответа) |
+| Kimi (`kimi.com` / `kimi.moonshot.cn`) | `div.chat-input-editor[contenteditable="true"]` | **чат за логином**; кандидаты `[data-testid*="assistant"]` / `.segment-content .markdown` (live без аккаунта не подтверждено) | `input[type=file]` accept="" (все файлы), но чат недоступен без входа |
 
 - **Скорость чтения:** `read` со стабилизацией ~0.6 с (два замера через 0.6 с); живой замер GigaChat/Алиса — **~0.65 с**.
 - **Заблокированы без прокси** (guard `SITE_BLOCKED`): Gemini, ChatGPT, Claude, Grok, Perplexity. Guard ловит URL/тело/заголовок (`app-unavailable-in-region`, `not available in your region`, `не поддерживается…`) и короткую страницу у регион-хостов — ложная `textarea` (как на `claude.com`) больше не принимается за чат.
