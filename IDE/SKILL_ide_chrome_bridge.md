@@ -13,6 +13,7 @@ executor: Kilo
 0. Закон и маршруты: `D:\AI\.clinerules` (ссылка, не пересказ), карта `SKILL_index.md`. Дом программы — `D:\AI\tools\chrome_kilo_bridge`.
 
 ## 1. Порты и профили Chrome v158
+- 🔴 **GEMINI ЗАБЛОКИРОВАН (факт владельца, 10.12.2026):** `https://gemini.google.com/` в регионе недоступен — страница отдаёт «Gemini пока не поддерживается в вашей стране», поля ввода нет. **НЕ использовать Gemini как платформу моста.** Рабочий вход Google — **Google AI Mode: `https://www.google.com/search?udm=50&aep=11`** (эта же страница — `DEFAULT_CONFIG.start_url`).
 - На основном профиле `User Data` порт `--remote-debugging-port` заблокирован политикой Chrome. Рабочий обход: junction `chrome_profile_main` → `User Data` + порт 9222, либо отдельный профиль моста (`profile_mode`). Junction не дублировать.
 - Веб-пульт: `http://127.0.0.1:11520` (`ui_port` в `config.json`); при приёмке держит резерв `11521`. Сервер пульта — tracked background process, сервер грузит код при старте: после правки ядра пульт обязательно перезапустить.
 - UI-ответ всегда разбирать через корневой `ok`, содержимое — через `result`; `result.ok` не существует.
@@ -22,6 +23,19 @@ executor: Kilo
 - Статус `ok` — только после пост-фактум. Для чата с вложением (`input[type=file]`): **только «поле ввода очистилось»** — composer-зеркало вне input даёт ложное «отправлено». Для поисковых страниц (Google AI): поле очищено ИЛИ сообщение с текстом появилось в DOM вне input и вне composer (исключать предков кнопки отправки и элементы с `input` в классе). Без подтверждения — честный `NO POST-FACTUM`, UI не пишет «отправлено».
 - Селекторы ответа — только по живому факту DOM (§3.2 закона): DeepSeek — `.ds-markdown`, `.ds-assistant-message-main-content`, `.ds-message`; Qwen — `.chat-response-message`, `.response-message-content`, `.custom-qwen-markdown`.
 - Анти-футер guard при чтении: не цеплять дисклеймеры/футер страницы вместо ответа модели; `.chat-response-message` включает шапку «Завершено размышление» — для голового текста брать `.response-message-content`.
+
+### 2.1 Живая таблица платформ (факт 10.12.2026, Chrome 158 / CDP 9222)
+
+| Платформа | Ввод | Отправка | Чтение ответа | Вложения |
+|---|---|---|---|---|
+| Google AI Mode (`google.com/search.*udm=50`) | `textarea.ITIRGe` | native setter + Enter; на активном диалоге (`aep=26`) — **клик-фолбэк** по кнопке отправки | `.uMrZF` (не `.sJ0xEf`, не `div[role=listitem]` — мусор/футер) | `input[type=file]` нет → отказ |
+| DeepSeek (`chat.deepseek.com`) | `textarea._27c9245` / `textarea` (React tracker=true) | native setter + Enter | `.ds-assistant-message-main-content` (приоритет) → `.ds-markdown`; `.ds-message` содержит thinking | file-input есть; `.txt` и `.md` читаются |
+| Qwen (`chat.qwen.ai`) | `textarea.message-input-textarea` (tracker=true) | native setter + Enter | `.response-message-content` / `.custom-qwen-markdown`; `.chat-response-message` = «Завершено размышление» | скрытый file-input есть, но без клика по кнопке загрузки — честный `ATTACHMENT_UNSUPPORTED` |
+| Gemini | — | — | — | **ЗАБЛОКИРОВАН** (см. §1) |
+
+- Платформенные правила — `PLATFORM_SELECTORS` / `platform_of()` в `cdp_chrome.py`; конфиг-селекторы — только fallback.
+- **Анти-стриминг:** `_stabilized_read` — два совпадающих замера через ~1.5 с и без незавершённого thinking; ранний read возвращает обрывок/«Размышление».
+- **Без `[BRIDGE:]`:** исходящий текст уходит чистым; анти-эхо/дедуп — только по `sha256` в журнале (`recent_sent_sha`), обёртка `[ADVISOR_DATA]` в send не допускается (`strip_advisor_envelope`/`SEND_REFUSED`).
 
 ## 3. Анти-петля и привязка окна Kilo Code
 - Жёсткая привязка к своей `session_id` (`bridge_session.json`), выбор по `time_created DESC`; глобальный `ORDER BY time_updated DESC` запрещён (формула и запрет — дом `IDE\SKILL_ide_window_measure.md` §2, здесь — ссылка).
