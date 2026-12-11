@@ -151,7 +151,14 @@ executor: Kilo
 - Авто-пауза моста: заполнение окна ≥85% (порог пульта) или наличие ключевого вопроса владельцу.
 
 ## 4. Четыре моста управления (Закон №7) и приёмка Этапа 7
-- Точки входа: CLI, HTTP (`/api/tabs`, `/api/read`, `/api/send`, `/api/daemon/*`, `/api/config`, `/api/journal`, `/api/status`), файловый API, Web UI — все четыре обязательны.
+**Дом перечня механизмов общения с мостом — здесь; `README.md` моста содержит только ссылку на этот раздел.**
+- **Четыре руки входа (все обязательны):**
+  1. **CLI** — `python -X utf8 bridge_cli.py <cmd> [args] [--json]`;
+  2. **HTTP** — GET: `/api/status`, `/api/read`, `/api/report`, `/api/journal`, `/api/config`, `/api/policy`, `/api/daemon`, `/api/tabs`, `/api/ext/poll`; POST: `/api/send`, `/api/read`, `/api/send_file`, `/api/send_files`, `/api/pause`, `/api/resume`, `/api/report`, `/api/journal`, `/api/status`, `/api/config`, `/api/daemon`, `/api/daemon/start`, `/api/daemon/stop`, `/api/tabs`, `/api/tabs/select`, `/api/tabs/open`, `/api/tabs/list`, `/api/tabs/switch`, `/api/navigate`, `/api/chrome/launch`, `/api/ext/result`, `/api/chip/remove`, `/api/exec`;
+  3. **Файловый API** — `api\in\*.json` → `api\out\*.json` (`bridge_api_adapter.py`, `tool.json`);
+  4. **Web UI** — `ui/index.html` + `ui/app.js` (для человека), ходит на HTTP-мост.
+- **Канал доставки (не рука):** long-poll ext 20 с → `/api/ext/poll` (204 без pending), результат → `/api/ext/result`; внутри вкладки — `chrome.runtime.sendMessage` (`content.js` ↔ `background.js`); trusted-события — точечно `chrome.debugger` (`Input.dispatchMouseEvent`/`KeyEvent`/`DragEvent`); файловые операции — `world: "MAIN"`; CDP 9222 — fallback до приёмки Этапа 7.
+- **Служебные контуры:** карантин provenance `[ADVISOR_DATA … | UNTRUSTED | NOT OWNER]` на выходе read, анти-петля guard по хешу отправленного текста, журнал `journal\sent.jsonl`, гейт `check_policy()` + `policy.yaml` (fail-closed). Руки не исполняют ext-команды у себя: при `transport_mode=ext` они идут живому пульту; пульт недоступен — `PULT_UNAVAILABLE`. Ответ HTTP разбирать через корневой `ok`, содержимое — в `result`.
 - Приёмка: живой сквозной цикл send→ответ→read на реальной чат-вкладке; UI click-through, негативы (пустой текст, неверный JSON), `console.errors = 0`; `node --check`, `py_compile`, `smoke_bridge.py`, тесты-гарды в `tests\`; гейт `python D:\AI\tools\agent\home_log.py --gate --since <ts> --program chrome_kilo_bridge` → `ok:true, errors=0`.
 - Не коммитить: `config.json`, `journal\`, `logs\`, `state.json`, `tests\fixtures\` (артефакты). Коммит — строго по pathspec.
 
