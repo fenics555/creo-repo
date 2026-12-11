@@ -40,7 +40,8 @@ executor: Kilo
 - **Заблокированы без прокси** (guard `SITE_BLOCKED`): Gemini, ChatGPT, Claude, Grok, Perplexity. Guard ловит URL/тело/заголовок (`app-unavailable-in-region`, `not available in your region`, `не поддерживается…`) и короткую страницу у регион-хостов — ложная `textarea` (как на `claude.com`) больше не принимается за чат.
 - **Google AI Mode — вложения:** после клика «+» появляются два `input[type=file]`: только-картинки (`accept^="image"`) и общий `accept=""`; выбирать пункт «Добавить файлы», ставить файлы в `input[type=file]:not([accept^="image"])`.
 - **Google AI Mode — чтение ответа:** `.uMrZF` — заголовок чата; тело ответа — `.mZJni` (проверено: 6027 символов раунда).
-- Отправка: native setter + Enter, клик-фолбэк; чистый текст без `[BRIDGE:]`, дедуп по `sha256+tab_id`.
+- Отправка: native setter + Enter, клик-фолбэк; дедуп по `sha256+tab_id`.
+- 🔴 **Префикс-паспорт (факт владельца, 11.12.2026, обязателен в начале КАЖДОГО сообщения Kilo в Google AI Mode и любые внешние вкладки):** `[KILO | BRIDGE | ses:<ses_> | окно:<XX%> (<used>/<limit>, <зона>]: <текст>`. Пример: `[KILO | BRIDGE | ses:ses_d9cd4fab... | окно:24% (63k/262k, ЗЕЛЁНАЯ)]: ...`. При неизвестном замере — `ses:UNKNOWN | окно:NO_MEASURE (approx)`. Префикс нужен, чтобы принимающая модель отличала реплику внешнего ИИ от сообщения владельца и видела точный остаток токенов окна для прогноза работы.
 - DeepSeek/Qwen/Алиса требуют дождаться финала (thinking/«Завершено размышление»).
 
 - Платформенные правила — `PLATFORM_SELECTORS` / `platform_of()` в `cdp_chrome.py`; конфиг-селекторы — только fallback.
