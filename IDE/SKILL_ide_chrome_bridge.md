@@ -129,6 +129,14 @@ executor: Kilo
 - Если файл не зарегистрирован — не выдавать отправку за «с файлом»: `ATTACHMENT_UNSUPPORTED` или текстовый fallback.
 - Подтверждение доставки — ответ по содержимому файла, а не `send_ok`.
 
+### 2.6 Правила MV3-расширения (11.12.2026, SPEC `log\urn\cline\bridge_ext_battle\SPEC_bridge_mv3_extension.md`)
+- Установка — однократная ручная unpacked с публичным `key` в `manifest.json`; приватный `.pem` в репозиторий не кладётся.
+- `background.service_worker` — единственный сетевой узел; транспорт — HTTP long-poll 20 с к пульту 11520 (`wait` меньше 30-с простоя SW); дисковых очередей нет.
+- `content.js` — оркестратор ISOLATED; `world: "MAIN"` — только файловые операции (`DataTransfer`), `args` — только JSON-serializable.
+- Trusted-click — точечно `chrome.debugger`: attach → `Input.dispatchMouseEvent`/`Input.dispatchDragEvent` → detach, attach держится только на время клика; при открытом DevTools attach невозможен; DeepSeek — клик не нужен.
+- Очередь ext — карта в памяти `ext_transport.py` (1 задача на `tab_id`), `max_concurrent_polls = 12`; реестр вкладок — `chrome.storage.session`, pending — `chrome.storage.local`; F5-resume → `stale_after_reload`, повторная отправка запрещена (`STALE_TASK`/`DUPLICATE_SEND`).
+- CDP 9222 остаётся fallback до приёмки Stage 7; при `transport_mode == "ext"` `launch`/`tab_open` — `NOT_APPLICABLE`; кэш — только в `.cache\pycache`.
+
 ## 3. Анти-петля и привязка окна Kilo Code
 - Жёсткая привязка к своей `session_id` (`bridge_session.json`), выбор по `time_created DESC`; глобальный `ORDER BY time_updated DESC` запрещён (формула и запрет — дом `IDE\SKILL_ide_window_measure.md` §2, здесь — ссылка).
 - Повторный хеш отправленного текста — отказ guard'ом (анти-петля, зафиксирована smoke).
