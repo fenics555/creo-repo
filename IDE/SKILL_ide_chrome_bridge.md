@@ -19,6 +19,7 @@ executor: Kilo
 - UI-ответ всегда разбирать через корневой `ok`, содержимое — через `result`; `result.ok` не существует.
 
 ## 2. React value-tracker и отправка
+- 🔴 **Префикс-паспорт (факт владельца, 11.12.2026, обязательный ПЕРВЫМ пунктом в начале КАЖДОГО сообщения Kilo в Google AI Mode и любые внешние вкладки):** `[KILO | BRIDGE | ses:<ses_> | окно:<XX%> (<used>/<limit>, <зона>]: <текст>`. Пример: `[KILO | BRIDGE | ses:ses_d9cd4fab... | окно:24% (63k/262k, ЗЕЛЁНАЯ)]: ...`. При неизвестном замере — `ses:UNKNOWN | окно:NO_MEASURE (approx)`. Префикс нужен, чтобы принимающая модель отличала реплику внешнего ИИ от сообщения владельца и видела точный остаток токенов окна для прогноза работы.
 - В React-чатах (DeepSeek, Qwen, AI Studio) прямое `el.value = text` игнорируется value-tracker'ом. Только нативный сеттер: `Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set` (fallback `HTMLInputElement`) + события `input` и `change`.
 - Статус `ok` — только после пост-фактум. Для чата с вложением (`input[type=file]`): **только «поле ввода очистилось»** — composer-зеркало вне input даёт ложное «отправлено». Для поисковых страниц (Google AI): поле очищено ИЛИ сообщение с текстом появилось в DOM вне input и вне composer (исключать предков кнопки отправки и элементы с `input` в классе). Без подтверждения — честный `NO POST-FACTUM`, UI не пишет «отправлено».
 - Селекторы ответа — только по живому факту DOM (§3.2 закона): DeepSeek — `.ds-markdown`, `.ds-assistant-message-main-content`, `.ds-message`; Qwen — `.chat-response-message`, `.response-message-content`, `.custom-qwen-markdown`.
@@ -40,8 +41,7 @@ executor: Kilo
 - **Заблокированы без прокси** (guard `SITE_BLOCKED`): Gemini, ChatGPT, Claude, Grok, Perplexity. Guard ловит URL/тело/заголовок (`app-unavailable-in-region`, `not available in your region`, `не поддерживается…`) и короткую страницу у регион-хостов — ложная `textarea` (как на `claude.com`) больше не принимается за чат.
 - **Google AI Mode — вложения:** после клика «+» появляются два `input[type=file]`: только-картинки (`accept^="image"`) и общий `accept=""`; выбирать пункт «Добавить файлы», ставить файлы в `input[type=file]:not([accept^="image"])`.
 - **Google AI Mode — чтение ответа:** `.uMrZF` — заголовок чата; тело ответа — `.mZJni` (проверено: 6027 символов раунда).
-- Отправка: native setter + Enter, клик-фолбэк; дедуп по `sha256+tab_id`.
-- 🔴 **Префикс-паспорт (факт владельца, 11.12.2026, обязателен в начале КАЖДОГО сообщения Kilo в Google AI Mode и любые внешние вкладки):** `[KILO | BRIDGE | ses:<ses_> | окно:<XX%> (<used>/<limit>, <зона>]: <текст>`. Пример: `[KILO | BRIDGE | ses:ses_d9cd4fab... | окно:24% (63k/262k, ЗЕЛЁНАЯ)]: ...`. При неизвестном замере — `ses:UNKNOWN | окно:NO_MEASURE (approx)`. Префикс нужен, чтобы принимающая модель отличала реплику внешнего ИИ от сообщения владельца и видела точный остаток токенов окна для прогноза работы.
+- Отправка: native setter + Enter, клик-фолбэк; дедуп по `sha256+tab_id` (префикс-паспорт — п.1 §2).
 - DeepSeek/Qwen/Алиса требуют дождаться финала (thinking/«Завершено размышление»).
 
 - Платформенные правила — `PLATFORM_SELECTORS` / `platform_of()` в `cdp_chrome.py`; конфиг-селекторы — только fallback.
