@@ -1,7 +1,7 @@
 ---
 name: creo-crosshatch-material-link
 system: Creo
-description: СВЯЗЬ МАТЕРИАЛ ↔ ШТРИХОВКА в Creo: правило совпадения имён файлов, pro_crosshatch_dir (в config.pro он ЗАКОММЕНТИРОВАН), параметр PTC_XHATCH_FILE (доморощенный, Creo его не использует), формат .xch/.lsl, default_xhatch_angle/spacing. Замер 05.11.2026 по Z:\PTC\CREO-START\НАСТРОЙКИ\ШТРИХОВКА (52 файла) и МАТЕРИАЛЫ (409 .mtl).
+description: СВЯЗЬ МАТЕРИАЛ ↔ ШТРИХОВКА в Creo: правило совпадения имён файлов, pro_crosshatch_dir (в config.pro АКТИВЕН — исправлено 14.12.2026 по §3), параметр PTC_XHATCH_FILE (доморощенный, Creo его не использует), формат .xch/.lsl, default_xhatch_angle/spacing, hatch_pattern_cfg_file (файл масштаба/цветов .cfg, не шаблон). Факт 14.12.2026: Z:\PTC\CREO-START\НАСТРОЙКИ\МАТЕРИАЛЫ\07_ШТРИХОВКА (110 файлов); замер 05.11.2026 по папке НАСТРОЙКИ\ШТРИХОВКА (52 файла) — той папки уже нет; МАТЕРИАЛЫ — 409 .mtl.
 when: штриховка, crosshatch, xhatch, pro_crosshatch_dir, PTC_XHATCH_FILE, разрез, сечение, .xch, .lsl, материал и штриховка, default_xhatch_angle, default_xhatch_space
 priority: high
 date: 05.11.2026
