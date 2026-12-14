@@ -443,6 +443,12 @@ pro_material_dir») · `step_out_material`, `step_out_material_as_prod` · `vrml
 ```
 **Материалов: 2534** · **Читаемость Creo: 2534/2534** · Штриховок: 116 · Образов: 10
 
+**Свежий обход 14.12.2026 (Kilo):** `.mtl` — **2737** (в корню `МАТЕРИАЛЫ` — 0; `01_МЕТАЛЛЫ` 404 ·
+`02_НЕМЕТАЛЛЫ` 172 · `03_СЫПУЧИЕ_И_СТРОЙМАТЕРИАЛЫ` 10 · `04_ЖИДКОСТИ_И_ГАЗЫ` 17 · `05_ПРОЧИЕ` 3 ·
+`06_СОРТАМЕНТ` 1994 · `!_АРХИВ` 137); `07_ШТРИХОВКА` — **111** (ANSI 8 · PAT 4 · ГОСТ_2.306 33 ·
+ГОСТ_21.201 2 · ГОСТ_21.302_ГРУНТЫ 3 · `_НАШИ_СТАРЫЕ` 60 · ДОКУМЕНТАЦИЯ 0); совпадений имени
+материал↔штриховка — **5** (`steel`, `concrete`, `glass`, `titanium`, `zinc`).
+
 ### 🔴 ПРАВИЛО РАЗДЕЛЕНИЯ: МАРКА ≠ СОРТАМЕНТ
 
 **В папках металлов лежат ТОЛЬКО марки.** Всё, что имеет в имени сортамент, выносится в `06_СОРТАМЕНТ`:
@@ -465,7 +471,7 @@ pro_material_dir       Z:\PTC\CREO-START\НАСТРОЙКИ\МАТЕРИАЛЫ\
 mat_assign_appearance  yes
 global_appearance_file Z:\PTC\CREO-START\НАСТРОЙКИ\МАТЕРИАЛЫ\08_ОБРАЗЫ\global.dmt
 pro_crosshatch_dir     Z:\PTC\CREO-START\НАСТРОЙКИ\МАТЕРИАЛЫ\07_ШТРИХОВКА\
-hatch_pattern_cfg_file Z:\PTC\CREO-START\НАСТРОЙКИ\МАТЕРИАЛЫ\07_ШТРИХОВКА\PAT\hatch_pattern_scale.cfg
+hatch_pattern_cfg_file Z:\PTC\CREO-START\НАСТРОЙКИ\МАТЕРИАЛЫ\07_ШТРИХОВКА\hatch_pattern_scale.cfg
 default_hatch_type     XCH
 pro_colormap_path      Z:\PTC\CREO-START\НАСТРОЙКИ\configs\
 ```
@@ -478,6 +484,8 @@ pro_colormap_path      Z:\PTC\CREO-START\НАСТРОЙКИ\configs\
 | `global_appearance_file` | «Путь к файлам общих образов материала» | файл |
 
 **ВАЖНО:** `default_hatch_type` по умолчанию = **`pat`**! Мы поставили `XCH`, потому что все наши штриховки — `.xch`.
+
+**Сверка 14.12.2026 (Kilo):** блок выше — дословно по живому `config.pro`: `pro_crosshatch_dir` — строка 119, **активна** (без `!`), `hatch_pattern_cfg_file` — строка 121, путь **без `PAT\`**. Файл `hatch_pattern_scale.cfg` отсутствовал на шаре (нигде под `НАСТРОЙКИ`, ни в архивах `Y:\АРХИВЫ` — 26 снапотов CREO-START, 0 совпадений); 14.12.2026 по слову владельца положена копия штатного PTC-файла `Common Files\text\crosshatch\hatch_pattern_scale.cfg` (1519 байт, SHA256 `605BCEF25C9A1C44E217BE23A8EB5602A4C3A2AA307C2C81B650EC1D5785E23A`). `readme.txt` в папке штриховки нет.
 
 ### УДАЛЕНО (с бэкапами)
 | Что | Бэкап |
