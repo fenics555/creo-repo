@@ -94,7 +94,7 @@ pro_crosshatch_dir Z:\PTC\CREO-START\НАСТРОЙКИ\МАТЕРИАЛЫ\07_Ш
 
 ## 6. КАК ПОЧИНИТЬ (порядок)
 
-1. **Включить путь:** убрать `!` в строке `pro_crosshatch_dir` (`config.pro`) — с бэкапом файла.
+1. **Путь уже включён (замер 14.12.2026):** `pro_crosshatch_dir` активен — `config.pro`, строка 119, без `!` ⇒ шага «убрать `!`» больше нет. Правка `config.pro` — только по слову владельца и с бэкапом файла.
 2. **Свести имена к одному уровню:** штриховки в корень `ШТРИХОВКА\`, подпапки убрать;
    дубли развести (оставить один файл на смысл, лишние — в `_УБРАНО`).
 3. **Связать с материалами:** создать `.xch` с именами, **совпадающими** с именами `.mtl`
@@ -106,4 +106,4 @@ pro_crosshatch_dir Z:\PTC\CREO-START\НАСТРОЙКИ\МАТЕРИАЛЫ\07_Ш
 - `STANDARDS\SKILL_creo_material_parameters.md` — форматы `.mtl`/`.mat`/`.dmt`, словарь параметров, полнота.
 - `READ\SKILL_creo_materials.md` — чтение материала из файла МОДЕЛИ.
 - Хелп PTC: `D:\PTC\CREO12\Creo 12.4.2.0\creo_help_pma\russian\detail\Determining_Crosshatching_Patterns.html`
-- Живой конфиг: `Z:\PTC\CREO-START\START-STD\config.pro` (стр. 115 — `pro_crosshatch_dir`).
+- Живой конфиг: `Z:\PTC\CREO-START\START-STD\config.pro` (стр. 119 — `pro_crosshatch_dir` → `НАСТРОЙКИ\МАТЕРИАЛЫ\07_ШТРИХОВКА\`; стр. 121 — `hatch_pattern_cfg_file` → файл масштаба/цветов `.cfg` в той же папке, копия штатного PTC-файла положена 14.12.2026).
