@@ -64,6 +64,7 @@ date: 30.11.2026
 - **`LIT\` (литье в Relations):** `SKILL_creo_lit_analysis_patterns.md`, `SKILL_creo_lit_troubleshooting.md`, `SKILL_creo_lit_hts_aws.md`, `SKILL_creo_lit_hts_china.md`, `SKILL_creo_lit_hts_en.md`, `SKILL_creo_lit_hts_turkey.md`, `SKILL_creo_lit_hts_patents_summary_ru.md`.
 - **`DAVYDOVKA\`:** `SKILL_creo_davydovka_creoson_map.md` (карта моста Давыдовка ↔ CREOSON).
 - **`INFRA\`:** `SKILL_creo_creostart_fleet.md`, `SKILL_creo_object_creoson_tests-01_asm.md`, `SKILL_creo_z_drive.md`.
+- **`MFG\` (Creo Manufacturing / NC):** `SKILL_CREO_MFG_feeds_speeds.md` (штатный авторасчёт n/F из Vc·fz·z, `TOOL_ROUGH/FINISH_*`), `SKILL_CREO_MFG_relations_templates.md` (Relations шага, Process Table, шаблоны), `SKILL_CREO_MFG_tooling_holders.md` (`.tpm`, 3D-модели, патроны, единицы), `SKILL_CREO_MFG_post_vericut.md` (`uncx01`, `ncpost_type`, VERICUT), `SKILL_CREO_MFG_grabli.md` (коллизии пресетов) — вписано по факту 14.12.2026.
 - **Корень `Creo\`:** `CREO_MAP.md`, `SKILLS_MAP.md`, `SKILL_creo_index.md`, `SKILL_creo_grabli.md`, `README_jlink_direct.md`, (архивы склада `\\Backup\Public\АРХИВЫ`). Перенесены: `SKILL_creo_jlink_direct.md`→`API\`, `SKILL_creo_directions_mfg_gdt.md`/`SKILL_creo_mfg_parameter_blocks.md`/`SKILL_creo_parameter_graph_navigation.md`/`SKILL_creo_materials_creo_detailed.md`→`STANDARDS\`, `SKILL_creo_bit_level_anatomy.md`/`SKILL_creo_dependency_graph.md`/`SKILL_creo_entity_role_identification.md`/`SKILL_creo_reverse_engineering_toolkit.md`→`READ\`, `SKILL_creo_plmreader.md`→`PLM\`.
 
 ---

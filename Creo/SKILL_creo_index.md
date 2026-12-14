@@ -8,7 +8,7 @@ when: creo, creoson, parametric, assembly, part, drawing
 date: 22.09.2026
 ---
 
-ЧТО ЗДЕСЬ: см. раздел «СТРУКТУРА И КАРТА СКИЛЛОВ» ниже — 8 подразделов (API, DOCS, CREOSON, COPY, STANDARDS, RELATIONS, DAVYDOVKA, INFRA).
+ЧТО ЗДЕСЬ: см. раздел «СТРУКТУРА И КАРТА СКИЛЛОВ» ниже — 9 подразделов (API, DOCS, CREOSON, COPY, STANDARDS, RELATIONS, DAVYDOVKA, INFRA, MFG).
 КОГДА ОТКРЫВАТЬ: теги [CREO], [PARAMETRIC]
 КОГДА ПИСАТЬ: CRASH триггеры: SKILL_creo_creoson_probe_method, Ошибки\ERR_creoson_write_ops.md, D:\AI\repo\crash\SKILL_crash_creo-text-not-binary.md (ПОВТОРЫ 11 — искать по ТЕКСТУ заголовка `#UGC:2`, не по байтам-сигнатурам)
 универсальный закон — D:\AI\repo\IDE\SKILL_ide_noga_health.md, специфика среды — в адаптерах
@@ -76,6 +76,7 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davyd
 | `COPY\` | `SKILL_creo_copy_assembly_project.md` (умная копия проекта), `SKILL_creo_copy_rename.md` (методика копии/переименования) |
 | `STANDARDS\` | `SKILL_creo_company.md`, `SKILL_creo_company_config.md`, `SKILL_creo_naming_spec.md`, `SKILL_creo_drawings_eskd.md`, `SKILL_creo_templates.md`, `SKILL_creo_model_nature.md` (природа модели: деталь/сборка/производство), `SKILL_creo_parameters_guide.md`, `SKILL_creo_reference_limits.md`, `SKILL_creo_cards.md` |
 | `RELATIONS\` | `SKILL_creo_relations.md`, `SKILL_creo_relations_constitution.md`, `SKILL_creo_relations_basics.md`, `SKILL_creo_relations_examples.md`, `SKILL_creo_curves_from_equation.md`, `SKILL_creo_curves_examples.md`, `SKILL_creo_spring_compression_generator.md`, `SKILL_creo_spring_tension_master.md` |
+| `MFG\` | `SKILL_CREO_MFG_feeds_speeds.md` (авторасчёт n/F из Vc·fz·z по справке), `SKILL_CREO_MFG_relations_templates.md` (Relations шага, Process Table, шаблоны), `SKILL_CREO_MFG_tooling_holders.md` (tpm/3D-модели/патроны/единицы), `SKILL_CREO_MFG_post_vericut.md` (uncx01, ncpost_type, VERICUT), `SKILL_CREO_MFG_grabli.md` (коллизии и разнобой папки настроек) |
 
 ## 🔴🔴 ДОГМЫ CREO (читать ПЕРВЫМИ — закон владельца)
 
