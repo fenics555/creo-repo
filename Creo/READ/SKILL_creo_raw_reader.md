@@ -77,9 +77,24 @@ creo_read.simp_rep_props(raw)                # ['PRO_MP_AREA','PRO_MP_COGX',...,
 - **7-байтные значения (15.12.2026):** `e3 32 [tag][6 байт] f7 14` -> `top = 0x3E + (tag−0x23)//5`,
   value = `struct('>d', [top][body6][00])`; при `tag==0xF7` пропустить 2 байта (`f7 20`).
   Доказано: `mass/(density·volume)=1.000000000` (g4751, g8922); читатель `creo_read.mass_value()`.
-- **3D по файлу:** `SolidPrimdata` в `.prt` **отсутствует**; вершины — в строке `srf_array`:
-  `geom_id, geom_type, feat_id, orient, boundary_type, next_geom_ptr, envlp, outline, local_sys`;
-  point cloud по `outline`+`local_sys` origin, проверка bbox = `outline6()`.
+- **3D по файлу:** `SolidPrimdata` **есть в TOC** (`SolidPrimdata 3909 1ac`), но `parse_toc` её ПРОПУСКАЕТ
+  (TOC-строки с доп. полями — баг парсера). Блок 428 Б не double/float (zlib/lzma/gzip/xz НЕ распаковывают).
+  Строка `srf_array`: `geom_id, geom_type, feat_id, orient, boundary_type, next_geom_ptr, envlp, outline, local_sys`.
+
+## 0д. J-LINK ЭТАЛОНЫ (15.12.2026) — `D:\AI\tools\agent\creo_export\`
+
+```
+mass_probe.bat MODEL [MODEL...]   # Creo стартует сам; печатает MASS/VOLUME/AREA (%.17g)
+creo_export.bat step MODEL out    # B-rep STEP (текст); STL -> XToolkitNotFound на этой лицензии
+```
+Эталон масс (точное совпадение с `mass_value()`):
+- g4751: M=0.054731459399330790 V=6998.9078515768270 A=3251.4624954570140
+- g8922: M=0.089199957833190960 V=11350.039169511509 A=4322.1744870997060
+- gost_bolt_vzm.asm: M=0.14393141723252170 V=18348.947021088334 A=7573.6369825567200
+- G4751_OTV в `plm_reader.db` (V=23627) — **ДРУГОЙ объект**, не g4751.prt.
+
+**`outline6` ≠ bbox тела:** STEP g4751 даёт bbox (−18.42,−49.5,−5.08)…(18.35,30.18,5.08); `outline` — `disp_outline` (вид/отображение).
+Для габарита тела — STEP. Модели для J-Link копировать в ASCII-путь (`D:\AI\PROBA\jlink`): кириллица в аргументах запрещена (§4.5).
 - `PipeInfos` (`.prt`) = 43 Б метаданных: версия Creo, имя модели, USER, hostname.
 
 ## 1. Описание метода (The "How")
