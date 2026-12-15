@@ -1,4 +1,4 @@
-﻿---
+---
 name: index
 system: общее
 description: Карта всех скиллов репо по доменам: что где лежит и куда смотреть
@@ -29,12 +29,12 @@ date: 30.11.2026
 - **Подсмотр/аудит хода ноги Cline (`IDE\`):** `IDE\SKILL_ide_cline_session_audit.md` — чтение пошаговой истории другой сессии (`messages.json`), поиск сессии по модели, разбор шагов, ловля петель/угадываний/несоблюдения правил.
 - **Оркестрация субагентов (дом `IDE\`):** `IDE\SKILL_ide_subagent_orchestration.md` — **critical**, предполётный аудит перед `spawn_agent` (модель субагента, скилл движка, замер объёма счётчиком), бюджет окна субагента `SUBAGENT_TARGET_CTX=150000`, строгая очередь (1 за ход на локальной модели; параллельно — облако/слово владельца), входная пачка 150–200 vs выход ≤100 строк, накопительный файл, алгоритм при пустом `task_result`.
 - **Здоровье ноги (самопередача):** `IDE\SKILL_ide_noga_health.md` — **critical**, шкала окна от `MAX_CTX` (§2.1: 45/70/80%, зоны ЗЕЛЁНАЯ/ЖЁЛТАЯ/ОРАНЖЕВАЯ/КРАСНАЯ), страховочные пороги вызовов (40 / 55 / 70), три признака деградации, учёт сжатий, футер `[НОГА: ...]`.
-- **План и Эстафета (дорожная карта и передача смены):** `IDE\SKILL_ide_handover.md` — **critical**, триггеры `ПЛАН` / `СДЕЛАЙ ПЛАН` и `ЭСТАФЕТА` / `передай ногу`; адреса `D:\AI\ЭСТАФЕТЫ\PLAN_<ТЕМА>.md` и `ESTAFETA_<ТЕМА>.md`, обязательный состав из 10 пунктов; передача всех открытий и предложений по скиллам — §3 п.5 и §5 (БРАК при отсутствии).
+- **План и Эстафета (дорожная карта и передача смены):** `IDE\SKILL_ide_handover.md` — **critical**, триггеры `ПЛАН` / `СДЕЛАЙ ПЛАН` и `ЭСТАФЕТА` / `передай ногу`; адреса `D:\AI\ЭСТАФЕТЫ\PLAN_<ТЕМА>.md` и `ESTAFETA_<ТЕМА>.md`, обязательный состав из 11 пунктов; передача всех открытий и предложений по скиллам — §3 п.5 и §5 (БРАК при отсутствии).
 - **Стартовый промпт для новой ноги:** `IDE\SKILL_ide_start_prompt.md` — **critical**, сборка самодостаточного промпта (7 блоков, шаблон, анти-паттерны); НЕ путать с эстафетой.
 - **Kilo Code — индекс направления:** `IDE\SKILL_ide_kilo_index.md` — мост к закону (`AGENTS.md`), `.kilo`, отличия от Cline.
 - **Замер окна ноги (единая точка IDE):** `IDE\SKILL_ide_window_measure.md` — high, Cline: `.cline\sessions` + `globalState.json`; Kilo Code: `kilo.db` mode=ro `step-finish`; пороги — дом `IDE\SKILL_ide_noga_health.md` §2.1.
 - **Kilo Code ↔ браузерный чат:** `IDE\SKILL_ide_chrome_bridge.md` — high, chrome_kilo_bridge: Chrome v158 (порт 9222 только через junction/отдельный профиль), пульт 11520/11521, React native value-setter + input/change + пост-фактум, платформенные селекторы + анти-стриминг чтения, Gemini заблокирован (не использовать), чистый текст без `[BRIDGE:]`, анти-футер guard, привязка окна к `bridge_session.json` (`time_created DESC`), четыре моста Закона №7, приёмка Этапа 7 (`home_log.py --gate`). **Маршрут:** «консилиум», «обсуди/поспорь с внешним ИИ (DeepSeek/Qwen/…)», «дискуссия/полемика/дебаты по раундам», «браузерный чат», «мост» → этот скилл (решётка авторитета и три замка, §5–§6); голые «диалог/общение» — не триггер; «кросс-консилиум / обмен отчётами / дебаты моделей / Qwen4-Max» → §2.3. Живой протокол батла и лимит вложений — §2.2; механизмы вложений по платформам — §2.5; рабочий цикл — §2.4.
-- **Крахи и сбои:** `crash\SKILL_crash_constitution.md` (закон, шаблоны экземпляра и передачи) + `crash\SKILL_crash_index.md` (список всех крах-скиллов по группам). **Канон имени крах-скилла (09.12.2026):** `SKILL_crash_<симптом>.md`; проверка `dev\skills_check.py` для `crash\` — по этому шаблону (поля `executor`/`ОШИБКА` — рекомендательные).
+- **Крахи и сбои:** `crash\SKILL_crash_constitution.md` (закон, шаблоны экземпляра и передачи) + `crash\SKILL_crash_index.md` (список всех крах-скиллов по группам). **Канон имени крах-скилла (09.12.2026):** `SKILL_crash_<симптом>.md`; проверка `D:\AI\tools\agent\dev\skills_check.py` для `crash\` — по этому шаблону (поля `executor`/`ОШИБКА` — рекомендательные).
 - **Подсчет файлов и строк:** `Prog\SKILL_prog_count_files_template.md` — **critical**, счет только программным счетчиком с диска.
 - **Закон шары `Z:` (PLM Reader):** `Powershell\SKILL_powershell_plm_reader_sync.md` — **critical**, шару `Z:\PTC\CREO-START\plm_reader` агенты не трогают ни в каком виде.
 - **Локальный сервер Strata (модели Qwen3.8, порт 18500, ключ sk-strata, подключение Kilo/Cline):** `LLM\SKILL_llm_strata_index.md` — **critical**, где взять актуальный ключ, как поднять субагентов, что изучить для автоподгрузки/смены моделей «как Ollama», лимиты CPU/GPU и приоритет (`§7`: pool-workers, vram-reserve, профиль work, BelowNormal).
@@ -130,7 +130,7 @@ date: 30.11.2026
 - **Аудит (`AUDIT\`):**
   - `AUDIT\SKILL_audit_protocol.md` (правила аудита репозитория).
   - `AUDIT\SKILL_audit_program.md` (аудит программ дома: одна база, одни настройки, проверка ручек).
-  - **Аудит мостов → `AUDIT\SKILL_audit_protocol.md` §7Б / `dev\bridge_check.py`** (Закон №7 «Четыре Моста»: CLI+API+HTTP+UI+README+smoke; `prog_bridge_matrix`).
+  - **Аудит мостов → `AUDIT\SKILL_audit_protocol.md` §7Б / `D:\AI\tools\agent\dev\bridge_check.py`** (Закон №7 «Четыре Моста»: CLI+API+HTTP+UI+README+smoke; `prog_bridge_matrix`).
 - **Крахи и ошибки (`crash\`, `Ошибки\`):**
   - `crash\SKILL_crash_constitution.md` (правило вылетов, шаблоны), `crash\SKILL_crash_index.md` (навигатор по всем крах-скиллам), `crash\SKILL_crash_plan-loop-replan-no-exec.md` (указатель), `crash\SKILL_crash_unwired_command.md` (команда вне реестра — вписан 10.12.2026).
   - `Ошибки\SKILL_errors_index.md` (карта ошибок), `Ошибки\ERR_creoson.md`, `Ошибки\ERR_creoson_write_ops.md`.

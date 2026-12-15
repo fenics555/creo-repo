@@ -1,11 +1,13 @@
----date: 13.11.2026
+---
+date: 13.11.2026
 
 name: prog_python_standard
 system: Программирование
 description: Стандарт расчётных python-скриптов: блочная архитектура, имена с единицами, защита операций, аудит A1-A15, линт
 when: python, стандарт, расчёт, скрипт, блоки, суффиксы, аудит, префиксы, архитектура скрипта, lint, flake8, pyflakes, tree-sitter
 priority: high
-executor: Cline---
+executor: Cline
+---
 
 # СТАНДАРТ РАСЧЁТНЫХ PYTHON-СКРИПТОВ
 Область: Python-скрипты расчётов и автоматизации в VS Code.

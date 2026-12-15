@@ -5,7 +5,8 @@ description: Use when: PowerShell-скрипт падает с ошибкой п
 when: powershell, ps1, кириллица, UTF-8, encoding, кодировка, ExecutionPolicy, Bypass, NoProfile, парсинг, ошибка скрипта, policy
 date: 13.11.2026
 priority: high
-executor: Cline---
+executor: Cline
+---
 
 # ГРАБЛИ POWERSHELL 5.1 ДОМА
 

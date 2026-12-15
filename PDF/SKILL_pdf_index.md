@@ -4,7 +4,8 @@ system: INDEX
 description: Use when: задача с темой PDF
 when: pdf, pdf_tools, pdf_img, extraction, rendering, перепечать, дубли
 date: 13.11.2026
-executor: Cline---
+executor: Cline
+---
 
 ЧТО ЗДЕСЬ (папка `D:\AI\repo\PDF`, проверено 26.09.2026):
 - `SKILL_pdf_index.md` — этот вход направления;

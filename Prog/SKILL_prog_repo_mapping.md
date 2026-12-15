@@ -1,11 +1,13 @@
----date: 13.11.2026
+---
+date: 13.11.2026
 
 name: prog_repo_mapping
 system: Программирование
 description: ## КОНЦЕПЦИЯ
 when: repo_map, structure, skeleton, map, codebase, hierarchy, grep_ast, overview
 priority: critical
-executor: Cline---
+executor: Cline
+---
 
 ## СТАТУС: ЗАВЕРШЕНО (ЭТАП 2)
 

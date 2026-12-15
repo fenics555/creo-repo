@@ -5,7 +5,8 @@ description: Use when: «сколько файлов», «посчитай фа�
 when: посчитать файлы, сколько файлов, количество файлов, count, Count, Measure-Object, Get-ChildItem, подсчёт по маске, рекурсивно, «назови число», подсчёт строк
 priority: critical
 date: 13.11.2026
-executor: Cline---
+executor: Cline
+---
 
 # ПОИСК ПО ДЕРЕВУ И ПОДСЧЁТ — ШАБЛОН (не считать глазами!)
 

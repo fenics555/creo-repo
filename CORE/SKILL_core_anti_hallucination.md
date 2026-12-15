@@ -18,7 +18,7 @@ executor: Cline
 имя функции / имя переменной / ссылка БЕЗ живой цитаты из файла/команды.
 
 **Живые источники:** прогоны v4/v5/v6 (11.10.2026), `D:\AI\repo\IDE\SKILL_ide_noga_health.md` ч.1 п.1–3,
-`PROMPT\SKILL_fewshot_as_template.md`, `SKILL_ide_local_agent_cline.md` §9.
+`D:\AI\AGENT_SETTINGS\skills\SKILL_fewshot_as_template.md`, `SKILL_ide_local_agent_cline.md` §9.
 
 ## TL;DR (30 секунд)
 - **Нет источника — нет утверждения.** Факт без цитаты `<путь>:<строка>` или `<команда>` + вывод = нарушение.
@@ -105,7 +105,7 @@ executor: Cline
 - Слабые модели копируют few-shot как шаблон.
 - Замена формулировки ПЕРЕНОСИТ шаблон на соседнюю ситуацию.
 - Если провал переставляется между предметами — тема закрыта, а не переформулируется.
-- Источник: `D:\AI\AGENT_SETTINGS\PROMPT\SKILL_fewshot_as_template.md`.
+- Источник: `D:\AI\AGENT_SETTINGS\skills\SKILL_fewshot_as_template.md`.
 - Измерено 22:05–23:20 (01.10.2026): «не выдумывай проверку» → «Проверено:
   поиск не выявил»; пример с номером ГОСТ → «ПРЕДПОЛОЖЕНИЕ: ГОСТ…».
 
@@ -148,7 +148,7 @@ executor: Cline
 ## 15. РОДСТВЕННЫЕ СКИЛЛЫ
 - `D:\AI\repo\IDE\SKILL_ide_noga_health.md` ч.1 п.1–3 (цитата, сырой близнец, бекап).
 - `D:\AI\repo\IDE\SKILL_ide_local_agent_cline.md` §9 — анти-петля и «детские ошибки»: как дисциплина вызовов в Cline удерживает от выдумки (факт = свежая цитата) — частный случай правила этого скилла.
-- `D:\AI\AGENT_SETTINGS\PROMPT\SKILL_fewshot_as_template.md` (few-shot как шаблон).
+- `D:\AI\AGENT_SETTINGS\skills\SKILL_fewshot_as_template.md` (few-shot как шаблон).
 - `D:\AI\AGENT_SETTINGS\PROMPT\SKILL_prompt_index.md` (указатель).
 - `D:\AI\AGENT_SETTINGS\think_probe\log\` (прогоны v4/v5/v6).
 

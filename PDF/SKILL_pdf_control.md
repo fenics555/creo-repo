@@ -5,7 +5,8 @@ description: Use when: нужно проверить PDF-хозяйство — 
 when: дубли pdf, не рядом, pdf без модели, документация, корзина инструмента, пары, checklist, контроль pdf
 priority: high
 date: 13.11.2026
-executor: Cline---
+executor: Cline
+---
 # КОНТРОЛЬ PDF: ПАРЫ, ДУБЛИ, «НЕ РЯДОМ», PDF БЕЗ МОДЕЛИ
 
 ## 1. ЧТО СЧИТАЕТСЯ НОРМОЙ, А ЧТО ОШИБКОЙ

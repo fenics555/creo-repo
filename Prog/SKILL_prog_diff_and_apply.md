@@ -1,11 +1,13 @@
----date: 13.11.2026
+---
+date: 13.11.2026
 
 name: prog_diff_and_apply
 system: Программирование
 description: ## КОНЦЕПЦИЯ
 when: diff, patch, apply, edit, update, unified-diff, hunk, context, precision, robustness, surgical
 priority: critical
-executor: Cline---
+executor: Cline
+---
 
 ## СТАТУС: ЗАВЕРШЕНО (ЭТАП 2 + НОВЫЕ ПРАВИЛА)
 

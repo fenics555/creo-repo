@@ -135,7 +135,7 @@ Ollama же умеет просить **«думать НЕДОЛГО»** — `t
 | находка | где | зачем |
 |---|---|---|
 | `OLLAMA_LOAD_TIMEOUT` — «How long to allow model loads to stall before giving up (default 5m)» | `ollama serve --help` | **объясняет молчаливые обрывы прогонов** на моделях 10-15 ГБ: сервер бросает загрузку, а клиент-скрипт не пишет ни ошибки, ни traceback |
-| `OLLAMA_CONTEXT_LENGTH` — «Context length to use unless otherwise specified (default: 4k/32k/256k based on VRAM)» | `ollama serve --help` | отвечает на вопрос скилла `SKILL_ctx_limit_vs_section_limit.md`: дефолт окна зависит от VRAM и задаётся **переменной окружения**, а не строкой в `/api/show` |
+| `OLLAMA_CONTEXT_LENGTH` — «Context length to use unless otherwise specified (default: 4k/32k/256k based on VRAM)» | `ollama serve --help` | отвечает на вопрос скилла `D:\AI\AGENT_SETTINGS\skills\SKILL_ctx_limit_vs_section_limit.md`: дефолт окна зависит от VRAM и задаётся **переменной окружения**, а не строкой в `/api/show` |
 | `OLLAMA_NUM_PARALLEL`, `OLLAMA_MAX_QUEUE`, `OLLAMA_MAX_TRANSFER_STREAMS` | `ollama serve --help` | параметры очереди; в доме не используются (модели гоняются последовательно) |
 | `OLLAMA_DEBUG=1` | `ollama serve --help` | включать при разборе обрывов загрузки — сервер тогда пишет причину |
 | `ollama launch` | `ollama help` | новая команда (меню/интеграция), в доме не используется |

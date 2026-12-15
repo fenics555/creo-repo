@@ -9,7 +9,7 @@ task: V227 (Закон №7, Четыре Моста)
 ---
 
 ОШИБКА (дословно, для grep):
-`API: нет хендлеров для settings:get, settings:set, result` (dev\bridge_check.py)
+`API: нет хендлеров для settings:get, settings:set, result` (D:\AI\tools\agent\dev\bridge_check.py)
 
 СИМПТОМ:
 `tool.json → commands` объявляет команды, но в адаптере (`*_api_adapter.py::build_api()` →

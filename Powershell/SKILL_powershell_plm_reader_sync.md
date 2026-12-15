@@ -5,7 +5,8 @@ description: Use when: PLM Reader и шара Z: — КТО имеет прав�
 when: plm_reader, шара, Z:, CREO-START, sync_to_share, sync_check, синхронизация на шару, обновление шары, копия на шаре, PTС
 date: 13.11.2026
 priority: critical
-executor: Cline---
+executor: Cline
+---
 
 # PLM Reader: ПРАВИЛО ШАРЫ (закон владельца, 14.10.2026)
 

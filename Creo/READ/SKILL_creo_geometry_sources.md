@@ -82,7 +82,7 @@ $raw=[IO.File]::ReadAllBytes($p)
 
 - `SKILL_creo_geom_extraction.md` — **извлечение координат/double** (узкая задача, дополняет этот скилл);
 - `SKILL_creo_tree_jlink_etalon.md` — **карта 44 секций** + `srf_array`;
-- `SKILL_GRABLI.md` §131–133 — что НЕ читается в файле и почему;
+- `Creo\SKILL_creo_grabli.md` §131–133 — что НЕ читается в файле и почему;
 - `SKILL_creo_read_feat.md` §3в/§6 — размеры и массовые свойства (только J-Link).
 
 === END ===

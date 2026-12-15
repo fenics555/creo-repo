@@ -1,11 +1,13 @@
----date: 13.11.2026
+---
+date: 13.11.2026
 
 name: prog_cursor_rules_format
 system: Программирование
 description: ## КОНЦЕПЦИЯ
 when: cursor, rules, mdc, format, guidelines, awesome, .mdc
 priority: normal
-executor: Cline---
+executor: Cline
+---
 
 ## СТАТУС: ЗАВЕРШЕНО (ЭТАП 1 + НОВЫЕ ПРАВИЛА)
 

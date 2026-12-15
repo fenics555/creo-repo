@@ -279,7 +279,7 @@ D:\AI\                                   <- РАБОЧАЯ ПАПКА Cline (о�
 ## 9. ЧТО ИЗМЕНИТЬ В СКИЛЛАХ ПО ЭТОМУ РЕШЕНИЮ
 - Заменить все ссылки `D:\AI\repo\INDEX\find_skill.ps1` -> `tools\agent\skills_index\skills_index.py`.
 - Удалить `D:\AI\repo\INDEX\` целиком (PowerShell-референс; в `repo` не должно быть исполняющих).
-- СДЕЛАНО 15.10.2026: ссылки в `checks\README.md`, `README.md`, `SKILL_stand_single_and_seed.md`,
+- СДЕЛАНО 15.10.2026: ссылки в `checks\README.md`, `README.md`, `D:\AI\AGENT_SETTINGS\skills\SKILL_stand_single_and_seed.md`,
   `PROMPT\SKILL_prompt_rules_edit_loop_ai.md`, `SKILL_ide_cline_context_mechanism.md` -> заменены.
 - ОСТАЛОСЬ: `check_3_skills.ps1:90`, `SUITE.md:50,304,312`, `config\paths.ps1:13`,
   `laws\law_04.md:36` (закон — правка ТОЛЬКО с разрешения владельца), `tmp\scripts\_gen_variants.ps1:16`.

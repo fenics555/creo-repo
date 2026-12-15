@@ -5,7 +5,8 @@ description: Use when: проверка настроек агента, вопр�
 when: настройки, config.json, REGISTRY, set_val, model_for, get_for, PERSONAL_KEYS, audit_settings, io_map, dead_settings, таблица-призраки
 priority: critical
 date: 13.11.2026
-executor: Cline---
+executor: Cline
+---
 
 # АУДИТ НАСТРОЕК ДОМА: КАК ПРОВЕРЯТЬ ЧЕСТНО
 
@@ -137,6 +138,6 @@ executor: Cline---
 - сверить, что ВСЕ они зовут один валидатор и один писатель, а не `json.dump` напрямую;
 - расхождение (мост пишет мимо валидации) — находка: значения вне диапазона/типа попадут в файл;
 - команда записи обязана быть объявлена в `tool.json → commands` и иметь реальный хендлер
-  (`dev\bridge_check.py`), см. `AUDIT\SKILL_audit_protocol.md` §7Б.
+  (`D:\AI\tools\agent\dev\bridge_check.py`), см. `AUDIT\SKILL_audit_protocol.md` §7Б.
 
 === END ===

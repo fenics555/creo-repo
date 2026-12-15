@@ -5,7 +5,8 @@ description: Use when: работа с PLM Reader (D:\AI\tools\agent\plm_reader)
 when: plm_reader, smoke, самопроверка, make_version_json, version.json, выпуск версии, APP_VERSION, манифест, engine.py, count, check, tree, changes, rename-plan, load_settings_file, circular import, folders, settings.json
 date: 13.11.2026
 priority: high
-executor: Cline---
+executor: Cline
+---
 
 # PLM READER: ПОЛЕЗНЫЕ PYTHON-КОМАНДЫ
 
@@ -191,7 +192,7 @@ b'PTC_MASS'/'PTC_VOLUME'/'PTC_DENSITY' → масса/объём/плотнос�
 | Инструмент/приспособление в составе | `INLBS_MFG_NC`/`T00xx` | ✅ `INLBS_MFG_NC` — 11 из 60 |
 
 **Вывод:** для **литья** — цепочка `деталь → отливка → мастер-модель → знаки/ящики → обработка`
-(скилл `SKILL_creo_file_reading.md` §8.6). Для **мехобработки ЦТКД** — цепочка
+(скилл `Creo\READ\SKILL_creo_read_core.md` §8.6). Для **мехобработки ЦТКД** — цепочка
 `деталь → обработка ЧПУ → ПРИСПОСОБЛЕНИЕ → инструмент` (формула `компонент id`).
 
 ### Живой замер ЦТКД (`Z:\PTC\Work\001_15 ЦТКД Электон`, только чтение)

@@ -92,7 +92,7 @@ deepseek — 10.
 1. `TEMPLATE {{ .Prompt }}` — **пустой passthrough**: модель получает ровно то, что отправили.
    Никакой своей обёртки диалога у моделей дома нет.
 2. `SYSTEM` — **0 строк**: своего системного промпта у моделей нет вовсе.
-3. **Рычаг уже построен:** `tools\Apply-AgentParams.ps1` имеет ключ `-SystemPrompt`, который
+3. **Рычаг уже построен:** `D:\AI\AGENT_SETTINGS\tools\Apply-AgentParams.ps1` имеет ключ `-SystemPrompt`, который
    внедряет `SYSTEM` из `config\behavior.md`, а в `config\behavior.json` стоит
    `"systemPrompt": {"enabled": false, "file": "behavior.md"}` — то есть **механизм готов и
    выключен**.

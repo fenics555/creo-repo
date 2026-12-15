@@ -1,11 +1,13 @@
----date: 13.11.2026
+---
+date: 13.11.2026
 
 name: prog_code_parsing
 system: Программирование
 description: ## КОНЦЕПЦИЯ
 when: ast, tree-sitter, parse, structure, syntax, query, grammar, bounds, precision
 priority: critical
-executor: Cline---
+executor: Cline
+---
 
 ## СТАТУС: ЗАВЕРШЕНО (ЭТАП 2 + НОВЫЕ ПРАВИЛА)
 

@@ -1,11 +1,13 @@
----date: 13.11.2026
+---
+date: 13.11.2026
 
 name: prog_automated_validation
 system: Программирование
 description: ## КОНЦЕПЦИЯ
 when: lint, format, check, validate, verify, clean, type-check, static-analysis, pre-commit, anti-overengineering, приёмка, сдача владельцу, итоговый отчёт, живая проверка, тестирование программы
 priority: critical
-executor: Cline---
+executor: Cline
+---
 
 ## СТАТУС: ЗАВЕРШЕНО (ЭТАП 2 + НОВЫЕ ПРАВИЛА)
 

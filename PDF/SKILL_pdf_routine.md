@@ -5,7 +5,8 @@ description: Use when: нужно вывести или ОБНОВИТЬ PDF ч�
 when: pdf, чертёж, drw, вывод pdf, обновить pdf, перепечать, форматки, MY_ESKD, table.pnt, creo_pdf
 priority: critical
 date: 13.11.2026
-executor: Cline---
+executor: Cline
+---
 # РУТИНА ДОМА: ВЫВОД И ОБНОВЛЕНИЕ PDF ЧЕРТЕЖЕЙ CREO
 
 ## 1. ПРАВИЛО

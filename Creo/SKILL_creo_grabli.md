@@ -316,7 +316,7 @@
 
 `SKILL_creo_read_feat.md` (шапка + §5), `SKILL_creo_read_part.md`, `Creo\READ\_INDEX.md`,
 
-`Creo\SKILL_creo_file_reading.md` (разбор ролей перенаправлен на скилл ролей).
+`Creo\READ\SKILL_creo_read_core.md` (разбор ролей перенаправлен на скилл ролей).
 
 
 
@@ -2628,7 +2628,7 @@ info_arr → id_tab · has_complex_ref · info_checksum · checksum · body_chec
 
 |---|---|---|
 
-| **`SKILL_GRABLI.md`** | 2223–2227 | «Словарь `pfcFEATTYPE` (280 типов) — из живого заголовка» + путь `pfcFeature.h` |
+| **`Creo\SKILL_creo_grabli.md`** | 2223–2227 | «Словарь `pfcFEATTYPE` (280 типов) — из живого заголовка» + путь `pfcFeature.h` |
 
 | **`SKILL_creo_read_feat.md`** | 47 / 106 | «СЛОВАРЬ ТИПОВ — ЕСТЬ ЛОКАЛЬНО, СКАЧИВАТЬ НЕ НАДО» + таблица 1=HOLE, 3=ROUND, 13=DATUM_PLANE |
 

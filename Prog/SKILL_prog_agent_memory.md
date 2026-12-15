@@ -1,11 +1,13 @@
----date: 13.11.2026
+---
+date: 13.11.2026
 
 name: prog_agent_memory
 system: Программирование
 description: ## КОНЦЕПЦИЯ
 when: memory, context, long-term, agent, state, management, letta, memgpt, stateful
 priority: critical
-executor: Cline---
+executor: Cline
+---
 
 ## СТАТУС: ЗАВЕРШЕНО (ЭТАП 1)
 

@@ -4,7 +4,8 @@ system: Команды
 description: Use when: задача про запуск/python-команды инструментов дома (запуск, самопроверка, манифест версии)
 when: python, запуск скрипта, smoke, самопроверка, make_version_json, манифест версии, команда python
 date: 13.11.2026
-executor: Cline---
+executor: Cline
+---
 
 ЧТО ЗДЕСЬ (папка `D:\AI\repo\Python`, создана 14.10.2026):
 - `SKILL_python_index.md` — этот вход направления;

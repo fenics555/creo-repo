@@ -59,7 +59,7 @@ task: снятие долга по спецификации изделия (пр
 > 4. тип модели — **по расширению файла** (`.asm`/`.prt`/`.drw`), а не по факту чтения.
 >
 > Реализация: `D:\AI\tools\agent\plm_reader\plm_graph.py` (`_merge`), `plm_toolwin._graph_data`,
-> `engine.plm_up_data`/`plm_down_data` (SUM в SQL). Грабля — `SKILL_GRABLI.md` §7–8.
+> `engine.plm_up_data`/`plm_down_data` (SUM в SQL). Грабля — `Creo\SKILL_creo_grabli.md` §7–8.
 
 ## ГЛАВНОЕ: заголовок UGC — это ОТКРЫТЫЙ ТЕКСТ
 
