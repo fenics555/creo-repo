@@ -58,6 +58,8 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davyd
 **Порядок:** `READ\SKILL_creo_tree_jlink_etalon.md` → `READ\SKILL_creo_read_feature_types.md`
 → `READ\SKILL_creo_feature_tree.md` → `READ\SKILL_creo_feat_defs_deep_dive.md`
 → `Creo\READ\SKILL_creo_bit_level_anatomy.md`. **Только потом лезть в байты** (грабля §86).
+- **`READ\SKILL_creo_not_parsed.md`** — реестр 18 неразобранных секций; 15.12.2026 ✅ `outline` закрыт
+  (`f9 02 03` + 6 packed-чисел, читатель `creo_read.outline6()`), `matrix` — частично (теги `0x18`/`0x78`/`0x0f`).
 
 - **`READ\SKILL_creo_tree_jlink_etalon.md`** (новый, 28.10.2026) — **ЭТАЛОН из живого Creo**:
   `D:\AI\tools\agent\creo_export\tree_probe.bat` даёт `#FEAT <n> <feat_id> TYPE_<код> <имя>`,
