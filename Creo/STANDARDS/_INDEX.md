@@ -22,6 +22,7 @@ priority: medium
 - `SKILL_creo_crosshatch_material_link.md` — связь материалов и штриховки
 - `SKILL_creo_drawing_repeat_region_help.md` — справочник по справке CREO13: гибкие области данных (Repeat Region), фильтры, уравнения в таблицах (&rpt.rel), индексы, BOM-выноски
 - `SKILL_creo_drawing_symbols_gtol_help.md` — справочник по справке CREO13: символы и группы, шероховатость (ISO/ANSI), GTOL, линия резания ЕСКД
+- `SKILL_creo_modelcheck_common_files.md` — справочник Common Files: ModelCHECK (каталоги проверок, описания html, отчётные шаблоны) + таблицы посадок ISO `tol_tables` (15.12.2026)
 
 
 
