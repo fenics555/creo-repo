@@ -9,7 +9,7 @@ date: 22.09.2026
 # УМНАЯ КОПИЯ ПРОЕКТА (СБОРКИ) ЧЕРЕЗ CREOSON — рабочий алгоритм
 Источник метода: `SKILL_creo_copy_rename.md` (+ `SKILL_creo_creoson_write_rules.md`,
 `SKILL_creo_creoson_rename_mechanism.md`, `SKILL_creo_davydovka_creoson_map.md`).
-Живая реализация: `D:\AI\PROBA\smartcopy.py` (прогон в полигоне 22.09.2026).
+Живая реализация: `D:\AI\PROBA\smartcopy.py` (прогон в полигоне 22.09.2026). *(исторический пример, файла может не быть)*
 
 ## Шаги (семь)
 0. Корень открыть из рабочей папки; собрать состав: `bom:get_paths` (asm/prt рекурсивно;

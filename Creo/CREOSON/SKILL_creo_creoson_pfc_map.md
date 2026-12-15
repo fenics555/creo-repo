@@ -52,8 +52,8 @@ CREOSON есть родственный метод `pfc*`.
 **`SKILL_creo_jlink_direct.md`** — JLINK/Java: среда (`pfcasyncmt`, `PATH`, `PRO_COMM_MSG_EXE`, `pfcasync.jar`),
 подключение/запуск/`Disconnect`, рецепты, грабли, **717 классов API**, **69 классов экспорта**.
 - Живая проба: `DirectProbe2` прочитал **47 параметров** (в т.ч. русские) + `mass=0.002014…`,
-  `volume=256.562…`, `area=577.847…` с `pin_splitk.prt` — конспект `D:\AI\PROBA\jlink_direct_probe_notes.md`.
-- Полные карты: `D:\AI\PROBA\pfc_api_full_map.txt` (717 классов), `pfc_api_key_methods.txt`,
+  `volume=256.562…`, `area=577.847…` с `pin_splitk.prt` — конспект `D:\AI\PROBA\jlink_direct_probe_notes.md`. *(исторический пример, файла может не быть)*
+- Полные карты: `D:\AI\PROBA\pfc_api_full_map.txt` (717 классов), `pfc_api_key_methods.txt`, *(исторический пример, файла может не быть)*
   `pfc_methods_by_class.txt` (скрипты `parse_otk_v2.py`, `parse_otk_methods.py`).
 
 ## ПРИМЕРЫ JLINK ПО ТЕМАМ (готовые образцы, `otk_java_free\otk_java_appls\jlinkexamples\`)

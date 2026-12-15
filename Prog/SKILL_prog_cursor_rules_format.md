@@ -5,7 +5,7 @@ name: prog_cursor_rules_format
 system: Программирование
 description: ## КОНЦЕПЦИЯ
 when: cursor, rules, mdc, format, guidelines, awesome, .mdc
-priority: normal
+priority: medium
 executor: Cline
 ---
 

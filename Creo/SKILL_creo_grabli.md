@@ -292,9 +292,9 @@
 
 
 
-**Факт:** 11 скиллов ссылались на `D:\AI\PROBA\deep\*.py` (`deep_roles.py`, `db_roles.py`,
+**Факт:** 11 скиллов ссылались на `D:\AI\PROBA\deep\*.py` (`deep_roles.py`, `db_roles.py`, *(исторический пример, файла может не быть)*
 
-`schema_dump.py`, `deep_ops.py`, `opnames.py`, `feattype_dict.py` …). Папка `PROBA\deep` была
+`schema_dump.py`, `deep_ops.py`, `opnames.py`, `feattype_dict.py` …). Папка `PROBA\deep` была *(исторический пример, файла может не быть)*
 
 **временной** и **удалена** (подтвердил владелец). Скиллы выглядели как «готовые к запуску»,
 

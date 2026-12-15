@@ -235,7 +235,7 @@ executor: Cline
 - **Клиент `api_tools.api_call`** дополнительно удаляет прочитанный `out`-файл — **двойная защита**, но
   **не замена** каркасной чистке.
 - **Новая программа:** копируя каркас, **не вырезай** `_rotate_out`/`_purge_stale_in` — иначе копия начнёт копить мусор.
-- **Проверка чистоты:** `python D:\AI\log\urn\cline\roll_rotate.py` (dry-run покажет, у кого нет ротора).
+- **Проверка чистоты:** `python D:\AI\log\urn\cline\roll_rotate.py` (dry-run покажет, у кого нет ротора). *(исторический пример, файла может не быть)*
 
 **🔴 Красная линия (кратко):** *файлы API чистит ПИСАРЬ — каркас программы, а не клиент. Копия программы
 на любой машине должна оставаться чистой сама.*
@@ -243,19 +243,19 @@ executor: Cline
 ### ПРОГОН ТЕСТА API (шаблон)
 
 - Скрипты-шаблоны (бери ближайший по классу):
-  - `D:\AI\PROBA\agent_api_probe\_probe_api_all.py` — PLM (21 команда + проверки защиты) → `PROBE_API_ALL OK (N/N)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_ca_live.py` — config_audit (8 команд, класс Р) → `PROBE_CA_LIVE OK (10/10)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_dup_live.py` — dup_scan (6 команд, класс Р, **с `clean_api()`**) → `PROBE_DUP_LIVE OK (12/12)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_cmnm_live.py` — cmnm_scan (6 команд, класс Р, **с `clean_api()`**, фикстура с Creo-заголовком CMNM) → `PROBE_CMNM_LIVE OK (11/11)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_orphan_live.py` — orphan_scan (6 команд, класс Р, **с `clean_api()`**, фикстура: .drw с моделью рядом и без) → `PROBE_ORPHAN_LIVE OK (13/13)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_hol_live.py` — hol_check (6 команд, класс Р, **с `clean_api()`**, фикстура: .hol с разорванным именем колонки) → `PROBE_HOL_LIVE OK (12/12)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_drw_live.py` — drawing_audit (6 команд, класс Р, **с `clean_api()`**, фикстура: настоящий PDF через pymupdf) → `PROBE_DRW_LIVE OK (11/11)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_lc_live.py` — log_clean (7 команд, класс Р, **с `clean_api()`**, фикстура: старый лог 60 дней + свежий; проверка write+apply) → `PROBE_LC_LIVE OK (13/13)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_ml_live.py` — make_lst (7 команд, класс Р, **с `clean_api()`**, запись в ВРЕМЕННУЮ папку, не на Z:; проверка build read + write apply) → `PROBE_ML_LIVE OK (13/13)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_pv_live.py` — purge_versions (7 команд, класс Р, **с `clean_api()`**, фикстура: model.prt.1/2/3; проверка preview read + execute apply+бэкап) → `PROBE_PV_LIVE OK (12/12)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_nv_live.py` — navigator (9 команд, класс Р, **с `clean_api()`**, поиск на реальных базах дома) → `PROBE_NV_LIVE OK (13/13)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_rl_live.py` — rules (9 команд, класс Р, **с `clean_api()`**, читает реальный rules.json) → `PROBE_RL_LIVE OK (11/11)`.
-  - `D:\AI\PROBA\agent_api_probe\_probe_chk_live.py` — checks (5 команд, класс Р, **с `clean_api()`**, прогон `scope=house` — число проверок не фиксировать, требовать свежей пробы по UP-018) → `PROBE_CHK_LIVE OK`.
+  - `D:\AI\PROBA\agent_api_probe\_probe_api_all.py` — PLM (21 команда + проверки защиты) → `PROBE_API_ALL OK (N/N)`. *(исторический пример, файла может не быть)*
+  - `D:\AI\PROBA\agent_api_probe\_probe_ca_live.py` — config_audit (8 команд, класс Р) → `PROBE_CA_LIVE OK (10/10)`. *(исторический пример, файла может не быть)*
+  - `D:\AI\PROBA\agent_api_probe\_probe_dup_live.py` — dup_scan (6 команд, класс Р, **с `clean_api()`**) → `PROBE_DUP_LIVE OK (12/12)`. *(исторический пример, файла может не быть)*
+  - `D:\AI\PROBA\agent_api_probe\_probe_cmnm_live.py` — cmnm_scan (6 команд, класс Р, **с `clean_api()`**, фикстура с Creo-заголовком CMNM) → `PROBE_CMNM_LIVE OK (11/11)`. *(исторический пример, файла может не быть)*
+  - `D:\AI\PROBA\agent_api_probe\_probe_orphan_live.py` — orphan_scan (6 команд, класс Р, **с `clean_api()`**, фикстура: .drw с моделью рядом и без) → `PROBE_ORPHAN_LIVE OK (13/13)`. *(исторический пример, файла может не быть)*
+  - `D:\AI\PROBA\agent_api_probe\_probe_hol_live.py` — hol_check (6 команд, класс Р, **с `clean_api()`**, фикстура: .hol с разорванным именем колонки) → `PROBE_HOL_LIVE OK (12/12)`. *(исторический пример, файла может не быть)*
+  - `D:\AI\PROBA\agent_api_probe\_probe_drw_live.py` — drawing_audit (6 команд, класс Р, **с `clean_api()`**, фикстура: настоящий PDF через pymupdf) → `PROBE_DRW_LIVE OK (11/11)`. *(исторический пример, файла может не быть)*
+  - `D:\AI\PROBA\agent_api_probe\_probe_lc_live.py` — log_clean (7 команд, класс Р, **с `clean_api()`**, фикстура: старый лог 60 дней + свежий; проверка write+apply) → `PROBE_LC_LIVE OK (13/13)`. *(исторический пример, файла может не быть)*
+  - `D:\AI\PROBA\agent_api_probe\_probe_ml_live.py` — make_lst (7 команд, класс Р, **с `clean_api()`**, запись в ВРЕМЕННУЮ папку, не на Z:; проверка build read + write apply) → `PROBE_ML_LIVE OK (13/13)`. *(исторический пример, файла может не быть)*
+  - `D:\AI\PROBA\agent_api_probe\_probe_pv_live.py` — purge_versions (7 команд, класс Р, **с `clean_api()`**, фикстура: model.prt.1/2/3; проверка preview read + execute apply+бэкап) → `PROBE_PV_LIVE OK (12/12)`. *(исторический пример, файла может не быть)*
+  - `D:\AI\PROBA\agent_api_probe\_probe_nv_live.py` — navigator (9 команд, класс Р, **с `clean_api()`**, поиск на реальных базах дома) → `PROBE_NV_LIVE OK (13/13)`. *(исторический пример, файла может не быть)*
+  - `D:\AI\PROBA\agent_api_probe\_probe_rl_live.py` — rules (9 команд, класс Р, **с `clean_api()`**, читает реальный rules.json) → `PROBE_RL_LIVE OK (11/11)`. *(исторический пример, файла может не быть)*
+  - `D:\AI\PROBA\agent_api_probe\_probe_chk_live.py` — checks (5 команд, класс Р, **с `clean_api()`**, прогон `scope=house` — число проверок не фиксировать, требовать свежей пробы по UP-018) → `PROBE_CHK_LIVE OK`. *(исторический пример, файла может не быть)*
   - `_probe_ex_live.py` — excel (7, класс Р, цикл build→read XLSX) → 9/9.
   - `_probe_dbp_live.py` — db_profile (7, класс B, профиль реальных баз) → 9/9.
   - `_probe_svc_live.py` — services_live (6, класс B, проверка портов) → 8/8.
@@ -264,7 +264,7 @@ executor: Cline
   - `_probe_prc_live.py` — postregen_clean (7, класс Ж, plan на пустой папке) → 7/7.
 - Запуск: `Start-Process python -ArgumentList '-X','utf8','<путь>\_probe_api_all.py'` (фоном, лог в урну).
 - 🔴 **ПЕРЕД ПРОБОЙ — ЧИСТИТЬ `api\in` и `api\out`** (иначе `raw()` прочитает старый ответ из `out` и соврёт). См. `clean_api()` в `_probe_dup_live.py`.
-- **ПРОВЕРКА ВСЕХ НОСИТЕЛЕЙ СРАЗУ:** `D:\AI\PROBA\agent_api_probe\_probe_all_tools.py` — гоняет все 7 проб подпроцессами,
+- **ПРОВЕРКА ВСЕХ НОСИТЕЛЕЙ СРАЗУ:** `D:\AI\PROBA\agent_api_probe\_probe_all_tools.py` — гоняет все 7 проб подпроцессами, *(исторический пример, файла может не быть)*
   печатает `ALL_PROBES OK (7/7)`. Запускать **фоном** (PLM-проба ~48 с, лимит консоли 30 с): `Start-Process python -ArgumentList '-X','utf8','<путь>\_probe_all_tools.py'` + лог в урну.
 - Что проверять обязательно: `schema` = число команд; write-без-`apply` → отказ; `db_query` не-SELECT → отказ;
   `db_info.writable` = `False` для `Z:`; `settings_set` → есть `backup`; **реальный поиск/действие на временной фикстуре** (не только `ok:true`).

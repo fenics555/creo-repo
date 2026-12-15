@@ -44,4 +44,4 @@ date: 22.09.2026
 
 ## Связь
 Соответствие CREOSON↔`pfc*` — `SKILL_creo_creoson_pfc_map.md`; выгрузка методов —
-`D:\AI\PROBA\pfc_methods_by_class.txt`; карта документации — `SKILL_creo_docs_map.md`.
+`D:\AI\PROBA\pfc_methods_by_class.txt`; карта документации — `SKILL_creo_docs_map.md`. *(исторический пример, файла может не быть)*

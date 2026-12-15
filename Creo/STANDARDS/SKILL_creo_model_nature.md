@@ -65,7 +65,7 @@ priority: high
   читать иначе (через `pfcMFG.MFG.GetSolid()`/признаки наладки); это долг пробы.
 
 ## 2в. ДАВЫДОВКА — где это уже решено (кто и что)
-Давыдовка (`D:\AI\ИЗУЧИТЬ\ДАВЫДОВКА\creoJS\creo_bom_js`, карта дома `Creo\DAVYDOVKA\SKILL_creo_davydovka_creoson_map.md`,
+Давыдовка (`D:\AI\ИЗУЧИТЬ\ДАВЫДОВКА\creoJS\creo_bom_js`, карта дома `Creo\DAVYDOVKA\SKILL_creo_davydovka_creoson_map.md`, *(исторический пример, файла может не быть)*
 конспект `STUDY_NOTES.md`) — единственный источник в доме, где производство разобрано по фактам:
 | Что | Где |
 |---|---|

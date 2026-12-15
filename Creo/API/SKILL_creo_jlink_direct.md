@@ -82,7 +82,7 @@ mp.GetMass(); mp.GetVolume(); mp.GetSurfaceArea();
 `pfcFamilyMember` 25 · `pfcTable` 25 · `pfcSession` 24 · `pfcFeature` 21 · `pfcSelection` 21 ·
 `pfcMassProperty` 21 · `pfcView2D` 20 · `pfcModel2D` 19 · `pfcWindow` 19 · `pfcServer` 19 ·
 `pfcDimension2D` 18 · `pfcSheetOwner` 17 · `pfcAssembly` 13.
-Полные карты: `D:\AI\PROBA\pfc_api_full_map.txt`, `pfc_api_key_methods.txt` (скрипт `parse_otk_v2.py`).
+Полные карты: `D:\AI\PROBA\pfc_api_full_map.txt`, `pfc_api_key_methods.txt` (скрипт `parse_otk_v2.py`). *(исторический пример, файла может не быть)*
 
 ## ЭКСПОРТ/ИМПОРТ: 69 классов `*Export*`
 Формат = свой класс `pfc*ExportInstructions`, передаётся в `Model.Export(...)`:
@@ -117,7 +117,7 @@ model.Export("D:\\out\\pin_splitk.dxf", dxf);          // ✗ XToolkitGeneralErr
                                                       //   DXF/2D-форматы нужен ЧЕРТЁЖ, а не деталь
 ```
 Вывод: **программка-экспортёр на Java работает** (Creo остаётся жив после `Disconnect`).
-Проба: `D:\AI\PROBA\jlink_probe\DirectProbe3.java` (+ `.class`), результат — `out6.txt`, файлы в `out\`.
+Проба: `D:\AI\PROBA\jlink_probe\DirectProbe3.java` (+ `.class`), результат — `out6.txt`, файлы в `out\`. *(исторический пример, файла может не быть)*
 
 ### Варианты `_Create` (точные сигнатуры из `javap`)
 - 3D с конфигурацией сборки: `*_Create(AssemblyConfiguration, GeometryFlags)` — STEP3D, IGES3DNew, JT3D,
@@ -150,7 +150,7 @@ model.Export("D:\\out\\pin_splitk.dxf", dxf);          // ✗ XToolkitGeneralErr
 ## КАК САМОМУ РАЗВЕДАТЬ ЛЮБОЙ МЕТОД (методология дома)
 1. **Справочник**: `...\Common Files\otk_cpp_doc\otk_methods.txt` — 4165 строк, **717 классов**,
    столбцы `C++ Header | C++ Class | C++ Method | Java Package | Java Class | Java Method | Exposure | Description`.
-   Разбор: `D:\AI\PROBA\parse_otk_v2.py` → `pfc_api_full_map.txt`, `pfc_api_key_methods.txt`.
+   Разбор: `D:\AI\PROBA\parse_otk_v2.py` → `pfc_api_full_map.txt`, `pfc_api_key_methods.txt`. *(исторический пример, файла может не быть)*
 2. **Файл НЕ полный**: у `pfcDrawing`/`pfcUnits` методов почти нет — чертёжное API в `pfcModel2D`(19),
    `pfcView2D`(20), `pfcSheetOwner`(17), `pfcDimension2D`(18), `pfcDrawingDimCreateInstructions`(14),
    `wfcDrawingViewDisplay`(13).
@@ -168,7 +168,7 @@ Model d = s.RetrieveModel(pfcModel.ModelDescriptor_CreateFromFileName(
 d.Display();                                                        // 3) ОБЯЗАТЕЛЬНО показать
 d.Export(out + "knockout_1.pdf", pfcExport.PDFExportInstructions_Create());   // ✓ 26 276 б
 ```
-Живой вывод: `cd=D:\AI\PROBA\drw_pdf\`, `model=knockout_1.drw fullname=KNOCKOUT_1`, `displayed`,
+Живой вывод: `cd=D:\AI\PROBA\drw_pdf\`, `model=knockout_1.drw fullname=KNOCKOUT_1`, `displayed`, *(исторический пример, файла может не быть)*
 `OK knockout_1.pdf 26276 bytes`, `EXPORT OK` (файл `%PDF-1.7`).
 
 **Три условия, иначе отказ:**
@@ -347,7 +347,7 @@ CREOSON остаётся нужен инструментам агента (`creo
 
 ## ФАЙЛЫ
 **Разбор исследования целиком:** `D:\AI\repo\Creo\README_jlink_direct.md` (README: пробы, среда, API, экспорт, грабли).
-Конспект: `D:\AI\PROBA\jlink_direct_probe_notes.md`. Пробы: `D:\AI\PROBA\jlink_probe\{DirectProbe,DirectProbe2,DirectProbe3}.java`.
+Конспект: `D:\AI\PROBA\jlink_direct_probe_notes.md`. Пробы: `D:\AI\PROBA\jlink_probe\{DirectProbe,DirectProbe2,DirectProbe3}.java`. *(исторический пример, файла может не быть)*
 Карты API: `pfc_api_full_map.txt`, `pfc_api_key_methods.txt`, `pfc_methods_by_class.txt` (скрипт `parse_otk_v2.py`).
 Инструмент: `D:\AI\tools\agent\creo_export\` (+ его `README.md`).
-Соответствие CREOSON↔`pfc*`: `Creo\CREOSON\SKILL_creo_creoson_pfc_map.md`. Конспект полигона: `D:\AI\PROBA\POLYGON_NOTES.md` §17, §19, §20.
+Соответствие CREOSON↔`pfc*`: `Creo\CREOSON\SKILL_creo_creoson_pfc_map.md`. Конспект полигона: `D:\AI\PROBA\POLYGON_NOTES.md` §17, §19, §20. *(исторический пример, файла может не быть)*

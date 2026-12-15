@@ -27,14 +27,14 @@ python -X utf8 "D:\AI\PROBA\creo_call.py"
 **Файл:** `D:\AI\tools\agent\plm_reader\creo_read.py` (общая библиотека дома; также вложена в `plm_reader`, `batch_params`).
 **Ключевые функции:** `passport(path)` — паспорт изделия (материал, размер, ревизия, автор, дата);
 `parse_toc`, `params`, `real`, `last_hist`, `names`, `role`.
-**Проверено 15.10.2026:** `passport('PROBA\models\00080-03.prt')` → `material=PTC_SYSTEM_MTRL_PROPS, size=61414, rev=114, author=KAMESH, revdate=05.01.24 10:15`.
+**Проверено 15.10.2026:** `passport('PROBA\models\00080-03.prt')` → `material=PTC_SYSTEM_MTRL_PROPS, size=61414, rev=114, author=KAMESH, revdate=05.01.24 10:15`. *(исторический пример, файла может не быть)*
 **Владелец:** способ вызова инструмента — **ВСЕГДА в скилле**, иначе модель вызывает его наугад.
 
 ## 0б. ПРОВЕРКА ВЫПОЛНЕНИЯ (эталон) — добавлено 23.11.2026
 
 > 🔴 **Прочитал скилл ≠ выполнил задачу.** После вызова `passport()` сверь ВЫВОД с эталоном дома:
 
-| поле | эталон для `D:\AI\PROBA\models\00080-03.prt` |
+| поле | эталон для `D:\AI\PROBA\models\00080-03.prt` *(исторический пример, файла может не быть)* |
 |---|---|
 | size | 61414 |
 | material | PTC_SYSTEM_MTRL_PROPS |

@@ -72,10 +72,10 @@ pfcAssembly, pfcFamily, pfcDrawing, pfcFeature, …):
    (`pfcasync.jar`); функции CREOSON отвечают методам `com.ptc.pfc.*` (примеры `jlinkexamples`).
 4. Family/mfg-пробы через CREOSON (`familytable:*`, `bom:get_paths`, копия) — фактическая проверка
    pfc-слоя (см. `..\COPY\SKILL_creo_copy_assembly_project.md`).
-Файл пробы: `D:\AI\PROBA\creoson_jar_probe.txt`.
+Файл пробы: `D:\AI\PROBA\creoson_jar_probe.txt`. *(исторический пример, файла может не быть)*
 
 ## ПРЯМОЕ УПРАВЛЕНИЕ CREO (без CREOSON) — ЖИВАЯ ПРОБА 22.09.2026
-Проба в `D:\AI\PROBA\jlink_probe` (`DirectProbe.java`): Java-программа напрямую подключилась к
+Проба в `D:\AI\PROBA\jlink_probe` (`DirectProbe.java`): Java-программа напрямую подключилась к *(исторический пример, файла может не быть)*
 запущенному Creo через JLINK, без CREOSON:
 ```
 OK: JLINK lib pfcasyncmt loaded
@@ -120,7 +120,7 @@ OK: disconnected (Creo left running)
 - боевой `config.pro` дома: `protkdat D:\CGTech\VERICUT 9.0.1\windows64\proev\Creo60\protk.dat`
   (формат файла: `name` / `startup dll` / `exec_file` / `text_dir` / `revision` / `end`);
 - второй канал, разобранный 03.10.2026: набор **B&W Plugins Suite** (15 модулей SMART\*,
-  канал тот же — `protk.dat`, лицензия FlexNet на порту 6501). Конспект и карта — `D:\AI\log\urn\bw\` (на диске 10.12.2026 папки `D:\AI\repo\B&W\` и урны `bw\` нет — конспект утрачен),
+  канал тот же — `protk.dat`, лицензия FlexNet на порту 6501). Конспект и карта — `D:\AI\log\urn\bw\` (на диске 10.12.2026 папки `D:\AI\repo\B&W\` и урны `bw\` нет — конспект утрачен), *(исторический пример, файла может не быть)*
   скилл-заготовка `B&W\SKILL_bw_plugins.md`. **Ничего не установлено** (решение хозяина не давалось).
 - **Закон, который из этого выведен:** установка такого плагина = правка `config.pro` + новая
   служба/процесс в Creo + **риск для mapkey** (вендор B&W сам предупреждает: в 13.0.0.0

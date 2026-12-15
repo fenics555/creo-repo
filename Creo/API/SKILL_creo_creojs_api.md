@@ -17,7 +17,7 @@ priority: critical
 | `vbug.pdf` | 346 | `7e1bf856593d7aaa` | VB API (тот же pfc-объект на VB) |
 | `RUS_configoptions.pdf` | 384 | `8f1b149a3d611025` | опции конфигурации (bookmarks нет — искать по тексту) |
 | `VB_RelNotes.pdf`, `Web_RelNotes.pdf` | 75 / — | — | релиз-ноты |
-Полный TOC Creo.JS и выжимки разделов: `D:\AI\log\urn\cline\creojsug_toc.txt` (15638 б) и
+Полный TOC Creo.JS и выжимки разделов: `D:\AI\log\urn\cline\creojsug_toc.txt` (15638 б) и *(исторический пример, файла может не быть)*
 `creojsug_excerpts.txt` (22910 б); общий TOC всех PDF — `creo_docs_toc.txt` (32450 б).
 
 ## Как это работает
@@ -145,6 +145,6 @@ priority: critical
   (`creojs.js`, `browser.creojs`, `creojsbridge.js`) + примеры `…\creojsexamples\`
   (в т.ч. `otk\` — Object TOOLKIT: `test_parameters.js`, `assembly_structure.js`, `feature_tree_explore.js`).
 - Веб-справка PTC (Creo Parametric TOOLKIT `api/`+`user_guide/` + Creo JS API Wizard) —
-  `D:\AI\ИЗУЧИТЬ\CREO\creo_toolkit_online_help` (2950 файлов, 27.8 МБ) снята пользователем 22.09.2026 — в скиллах на неё не опираться; источник — установка `D:\PTC\CREO12` и онлайн-справка PTC.
+  `D:\AI\ИЗУЧИТЬ\CREO\creo_toolkit_online_help` (2950 файлов, 27.8 МБ) снята пользователем 22.09.2026 — в скиллах на неё не опираться; источник — установка `D:\PTC\CREO12` и онлайн-справка PTC. *(исторический пример, файла может не быть)*
 - **Нативная справка PTC TOOLKIT/OTK и Creo.JS SDK**: `D:\PTC\CREO12\Creo 12.4.2.0\Common Files\apps\creojs` (creojsexamples, creojsweb, otk_api_spec); читать по надобности диапазонами и grep, в гит не входить, в репо не копировать.
 - PDF-копии PTC (7 файлов: `creojsug.pdf`, `vbug.pdf`, `weblinkug.pdf`, `RUS_configoptions.pdf`, релиз-ноты) удалены из репо словом пользователя 22.09.2026 — в гит не возвращать; восстанавливать из установки PTC при задаче.

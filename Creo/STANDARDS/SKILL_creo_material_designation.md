@@ -250,7 +250,7 @@ executor: Cline
 
 ## 11. СОЗДАНИЕ НОВОГО МАТЕРИАЛА
 
-Образец: `D:\AI\log\urn\cline\mat_fix\p59_generate.ps1` (+ каталоги `new_materials*.json`).
+Образец: `D:\AI\log\urn\cline\mat_fix\p59_generate.ps1` (+ каталоги `new_materials*.json`). *(исторический пример, файла может не быть)*
 Грабли генератора: функция PowerShell **не выводит `{`** — нужен `AppendLine("{")` явно;
 числа — только `InvariantCulture`; `Real` без кавычек; последний блок `}` без запятой + `}` `PARAMETERS` + `}` корня.
 
@@ -279,7 +279,7 @@ executor: Cline
 **не читался**. После правки (25 файлов) владелец: «**ГСМ стал виден!**» ✅
 При этом Медь M1/M2/M3 читалась сразу — у неё `UTS = 220000 kPa`, нулей не было.
 
-**ПРОВЕРКА ПАРТИИ:** `D:\AI\log\urn\cline\mtl_check\help_rules.ps1` → `rules.csv`
+**ПРОВЕРКА ПАРТИИ:** `D:\AI\log\urn\cline\mtl_check\help_rules.ps1` → `rules.csv` *(исторический пример, файла может не быть)*
 (проверяет знаки, нули, длину строк, длину имени). На 06.11.2026: 2534 файла, нарушений 274
 (из них блокирующих «нули/знак» — **0**).
 
@@ -325,7 +325,7 @@ executor: Cline
 опций Creo Parametric на русском (643 647 символов текста).
 **Как читать:** `pdftotext` в системе НЕТ; **PyMuPDF (`import pymupdf`) ЕСТЬ** —
 `C:\Users\User\AppData\Local\Programs\Python\Python314\python.exe`.
-Скрипт: `D:\AI\log\urn\cline\mtl_check\pdf_extract.py` → `pdf_text.txt` (UTF-8).
+Скрипт: `D:\AI\log\urn\cline\mtl_check\pdf_extract.py` → `pdf_text.txt` (UTF-8). *(исторический пример, файла может не быть)*
 
 ### 14.1. ОПЦИИ МАТЕРИАЛОВ (дословно из PDF)
 | Опция | Описание (дословно) | Значения | По умолч. |

@@ -70,7 +70,7 @@ executor: Cline
    Правильно: WinAPI `SetClipboardData(CF_UNICODETEXT)` → PowerShell → буфер окна;
    проверять **чтением из другого процесса**. Обязательны `restype = c_void_p`
    у `GlobalAlloc/GlobalLock/GetClipboardData`, иначе 64-битный указатель обрезается.
-   Пробы: `D:\AI\log\urn\cline\TEST_clipboard.py` (write/read), `TEST_clip_read.py`.
+   Пробы: `D:\AI\log\urn\cline\TEST_clipboard.py` (write/read), `TEST_clip_read.py`. *(исторический пример, файла может не быть)*
    если в окне задана отдельная папка вывода, то PDF по замыслу лежит в другом месте, и каждая такая
    находка — ложная. Перед уборкой смотреть поле «Папка PDF»: пустое — можно убирать; задано — нельзя.
 

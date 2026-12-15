@@ -76,9 +76,9 @@ priority: critical
   по сессии в доме: CREOSON `file:list`.
 ## 6. ЖИВЫЕ ПРОБЫ УПРАВЛЕНИЯ CREO (17.09.2026)
 - `creo:cd {dirname}` переключает рабочую папку: `pwd before = D:/AI/ПРОБА/23-1017GRI 2кап…''/`
-  → `pwd after = D:/AI/PROBA/23-1017GRI/`; 13 загруженных моделей остались в сессии
+  → `pwd after = D:/AI/PROBA/23-1017GRI/`; 13 загруженных моделей остались в сессии *(исторический пример, файла может не быть)*
   (cd никого не выгружает и не перепривязывает).
-- Полигон `D:\AI\PROBA\23-1017GRI` — чистая площадка: `list_files count=2` (`test.drw`,
+- Полигон `D:\AI\PROBA\23-1017GRI` — чистая площадка: `list_files count=2` (`test.drw`, *(исторический пример, файла может не быть)*
   `test.pdf`), `*.asm -> 0`, `*.prt -> 0`, `*.drw -> 1`, `list_dirs: []`. Настоящий проект
   рядом: `D:\AI\ПРОБА\23-1017GRI 2кап чистовой BDF 5 1_2''`.
 - `connection:start_creo`:
@@ -114,7 +114,7 @@ priority: critical
    не та папка — сначала `creo:cd`, потом операция. Иначе автоматика правит чужие модели.
 3. Рабочие папки дома (для сверки): литейка/оснастка —
    `Z:\PTC\Work\000_03 401-LIT Литейное производство\…`; полигон проб —
-   `D:\AI\PROBA\23-1017GRI` (2 файла) и проект `D:\AI\ПРОБА\23-1017GRI 2кап чистовой BDF 5 1_2''`.
+   `D:\AI\PROBA\23-1017GRI` (2 файла) и проект `D:\AI\ПРОБА\23-1017GRI 2кап чистовой BDF 5 1_2''`. *(исторический пример, файла может не быть)*
 4. Непонятно, к какому инстансу прицеплен CREOSON — не гадать: сверять `pwd` + `file:list`;
    два инстанса на машине = признак, что автоматику может «снести» чужая правка.
 
@@ -127,7 +127,7 @@ priority: critical
 - Пока Creo мёртв, `is_creo_running` сам по себе рискован: именно на нём JVM и падал.
   Безопасный порядок: сначала поднять Creo, потом спрашивать состояние.
 - `connection:start_creo` в доме: обёртка `nitro_proe_remote.bat` создана 18.09.2026 в
-  `D:\AI\PROBA\23-1017GRI` (`cd /d D:\AI\PROBA\23-1017GRI` + `start "" parametric.exe`).
+  `D:\AI\PROBA\23-1017GRI` (`cd /d D:\AI\PROBA\23-1017GRI` + `start "" parametric.exe`). *(исторический пример, файла может не быть)*
   Живые ответы API: при живом Creo — `"Creo is already running"`; чужое имя файла —
   `"You may only specify 'nitro_proe_remote.bat' for the startCommand parameter"`.
 - Убить ОДИН нужный инстанс средствами CREOSON НЕЛЬЗЯ (kill бьёт по имени = все). Путь:
@@ -141,15 +141,15 @@ priority: critical
   адресное убийство — только `Stop-Process` по PID, и только по слову пользователя.
 
 ## 9. ЭКСПЕРИМЕНТ «НЕСКОЛЬКО CREO — УБИТЬ ТОЛЬКО НУЖНЫЙ» (19.09.2026)
-Полигон: свои папки `D:\AI\PROBA\23-1017GRI` и `D:\AI\PROBA\creo2` с маркерами
+Полигон: свои папки `D:\AI\PROBA\23-1017GRI` и `D:\AI\PROBA\creo2` с маркерами *(исторический пример, файла может не быть)*
 `marker_creo1.txt` / `marker_creo2.txt`; на Z: не ходили; согласие пользователя получено.
 1. **`connection:start_creo` РАБОТАЕТ** (первая успешная проба дома): обёртка
-   `nitro_proe_remote.bat` (`cd /d D:\AI\PROBA\23-1017GRI` + `start "" parametric.exe`),
+   `nitro_proe_remote.bat` (`cd /d D:\AI\PROBA\23-1017GRI` + `start "" parametric.exe`), *(исторический пример, файла может не быть)*
    вызов `{start_dir, start_command:"nitro_proe_remote.bat", retries:0}` → `{"error": false}`,
    через ~20 с поднялся `xtop` (PID 8292, 13:12:28). При живом Creo тот же вызов отказывает:
    `"Creo is already running"`.
-2. Второй инстанс поднят НАПРЯМУЮ (обёртка в `D:\AI\PROBA\creo2`) — два `xtop` (8292 и 21940).
-3. **Привязка определяется только фактами**: `creo:pwd = D:/AI/PROBA/23-1017GRI/` и в
+2. Второй инстанс поднят НАПРЯМУЮ (обёртка в `D:\AI\PROBA\creo2`) — два `xtop` (8292 и 21940). *(исторический пример, файла может не быть)*
+3. **Привязка определяется только фактами**: `creo:pwd = D:/AI/PROBA/23-1017GRI/` и в *(исторический пример, файла может не быть)*
    `creo:list_files` виден `marker_creo1.txt` → CREOSON держит инстанс №1; второй ему не виден.
 4. **Адресное убийство работает и безопасно**: `Stop-Process -Id 21940 -Force` убрал ТОЛЬКО
    второй инстанс; CREOSON (8080) остался жив, `is_creo_running: true`, `creo:pwd` не изменился.
@@ -187,9 +187,9 @@ priority: critical
 
 ### Полигонный Creo с конфигом (проверенный приём)
 1. `config.pro` кладётся в **start-in папку** — туда, куда делает `cd /d` обёртка запуска
-   (`D:\AI\PROBA\23-1017GRI\nitro_proe_remote.bat`); источник — локальный КБ-конфиг
+   (`D:\AI\PROBA\23-1017GRI\nitro_proe_remote.bat`); источник — локальный КБ-конфиг *(исторический пример, файла может не быть)*
    `D:\PTC\CREO-LOCAL-SETUP\CREO-LOCAL-START\config.pro` (строки `Z:` уже вырезаны).
-2. Запуск: `cmd /c "D:\AI\PROBA\23-1017GRI\nitro_proe_remote.bat"` (внутри `start "" parametric.exe`).
+2. Запуск: `cmd /c "D:\AI\PROBA\23-1017GRI\nitro_proe_remote.bat"` (внутри `start "" parametric.exe`). *(исторический пример, файла может не быть)*
 3. ПРИЗНАК, ЧТО КОНФИГ ПРОЧИТАН (read-only проверка): новый трейл появляется в `trail_dir`
    из конфига (`D:\PTC\CREO-LOCAL-SETUP\TEMP\trails\trail.txt.N`), а НЕ в папке старта; в трейле
    видна загрузка модулей из конфига (Vericut `cgtproev` по `protkdat`, AFX по `afx_enabled`).

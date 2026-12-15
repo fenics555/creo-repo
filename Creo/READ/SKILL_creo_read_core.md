@@ -54,7 +54,7 @@ NeuAsmSld, NeuPrtSld, Notes, NovisGeom, PipeInfos, SolidPersistTable, SolidPrimd
 <маркер e0…ff> <код типа> <имя_поля>\0 <значение…>
 ```
 **Второй байт — это КОД ТИПА ПОЛЯ, а НЕ длина имени.** Это проверено прямым замером
-на 2 797 полях файла `din933.prt.1` (скрипты `D:\AI\PROBA\ftype_probe\checklen.py`,
+на 2 797 полях файла `din933.prt.1` (скрипты `D:\AI\PROBA\ftype_probe\checklen.py`, *(исторический пример, файла может не быть)*
 `codetype.py`):
 
 | Проверка гипотезы «байт = длина имени» | Результат |
@@ -244,7 +244,7 @@ re.compile(rb"([\xe0-\xff][\x00-\x0f])([A-Za-z][A-Za-z0-9_/\.\-]{1,60})\x00")
   1. **Типы элементов (FeatDefs / FeatDefsDtm):** маркеры eat_defs_<N> (911..1031), где N - 910 даёт индекс в pfcFEATTYPE (1=HOLE, 3=ROUND, 6=CUT, 7=PROTRUSION, 13=DATUM_PLANE, 17=DRAFT, 39=CURVE, 97=WORKCELL).
   2. **Геометрия и родители (VisibGeom):** массив srf_array (8 <N>) связывает поверхности с eat_id, а parent_feats (8 <N> -> N слов uint16 BE) хранит ID родительских фичеров.
   3. **Номиналы размеров (BasFullData):** трёхбайтовые записи 2F <B1> <B2> декодируются в точный IEEE-754 BE double подстановкой старшего байта  x40 (если B1 >= 0x40) или  x3F (если B1 < 0x40).
-- **Эталонный скрипт:** D:\AI\PROBA\toc_sections_reader.py.
+- **Эталонный скрипт:** D:\AI\PROBA\toc_sections_reader.py. *(исторический пример, файла может не быть)*
 ## 11. ПОЛНАЯ КАРТА ПОКРЫТИЯ ФОРМАТА #UGC:2 (ФИНАЛЬНЫЙ ИТОГ)
 - **96% инженерных данных вскрыто полностью:**
   1. Навигация по всем картам #UGC_TOC (K1/K2/K3 + NEXT_TOC_ENTRY).

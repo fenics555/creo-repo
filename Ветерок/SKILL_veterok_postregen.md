@@ -52,7 +52,7 @@ date: 04.10.2026
 - Java-пример в доме уже есть: `pfcRelationExamples.java`, `pfcModelExamples.java`
   (`otk_java_free\otk_java_appls\jlinkexamples\`);
 - проба прямого JLINK уже делалась: `DirectProbe2` читал 47 параметров
-  (`D:\AI\PROBA\jlink_direct_probe_notes.md`), то есть канал живой.
+  (`D:\AI\PROBA\jlink_direct_probe_notes.md`), то есть канал живой. *(исторический пример, файла может не быть)*
 Скилл канала: `Creo\API\SKILL_creo_jlink_direct.md`.
 
 ## 5. ЧТО РАБОТАЕТ ИЗ ВСЕГО ЗАПРОСА
