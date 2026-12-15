@@ -93,7 +93,7 @@ creo_export.bat step MODEL out    # B-rep STEP (текст); STL -> XToolkitNotF
 - gost_bolt_vzm.asm: M=0.14393141723252170 V=18348.947021088334 A=7573.6369825567200
 - G4751_OTV в `plm_reader.db` (V=23627) — **ДРУГОЙ объект**, не g4751.prt.
 
-**`outline6` ≠ bbox тела:** STEP g4751 даёт bbox (−18.42,−49.5,−5.08)…(18.35,30.18,5.08); `outline` — `disp_outline` (вид/отображение).
+**`outline6` ≈ bbox тела (мм) — подтверждено VRML:** `creo_export.bat vrml` даёт mesh (g4751: 589 вершин, 12 IndexedFaceSet); bbox VRML×1000 = (−17.9,−24,−10)…(17.9,29.9,10) ≈ `outline6`. STEP-точки включают construction geometry (bbox шире) — для сверки тесселяции брать VRML, не STEP. STL недоступен (XToolkitNotFound).
 Для габарита тела — STEP. Модели для J-Link копировать в ASCII-путь (`D:\AI\PROBA\jlink`): кириллица в аргументах запрещена (§4.5).
 - **STEP → placements (эталон матриц):** в STEP сборки искать `AXIS2_PLACEMENT_3D('',#p,#z,#x)`; point = origin, DIRECTION = оси.
   Для `gost_bolt_vzm.stp`: 99 placements, origins (0,−24,0), (0,−49.5,0), (0,−2.994927,0), оси ±1 — сверять с `f9 04 04`.
