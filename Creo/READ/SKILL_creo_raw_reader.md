@@ -95,6 +95,10 @@ creo_export.bat step MODEL out    # B-rep STEP (текст); STL -> XToolkitNotF
 
 **`outline6` ≠ bbox тела:** STEP g4751 даёт bbox (−18.42,−49.5,−5.08)…(18.35,30.18,5.08); `outline` — `disp_outline` (вид/отображение).
 Для габарита тела — STEP. Модели для J-Link копировать в ASCII-путь (`D:\AI\PROBA\jlink`): кириллица в аргументах запрещена (§4.5).
+- **STEP → placements (эталон матриц):** в STEP сборки искать `AXIS2_PLACEMENT_3D('',#p,#z,#x)`; point = origin, DIRECTION = оси.
+  Для `gost_bolt_vzm.stp`: 99 placements, origins (0,−24,0), (0,−49.5,0), (0,−2.994927,0), оси ±1 — сверять с `f9 04 04`.
+- **`parse_toc` FIX (15.12.2026):** второй регексп для TOC-строк с доп. полями (`SolidPrimdata 3909 1ac 2a0 1911 a 1 afb7 f9eb`).
+  Теперь секций 53 (было 44), `SolidPrimdata` = (14601, 428) в `g4751.prt`, `BasicData` не изменился.
 - `PipeInfos` (`.prt`) = 43 Б метаданных: версия Creo, имя модели, USER, hostname.
 
 ## 1. Описание метода (The "How")
