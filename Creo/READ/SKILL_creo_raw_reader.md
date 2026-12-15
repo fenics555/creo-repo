@@ -71,9 +71,15 @@ creo_read.simp_rep_props(raw)                # ['PRO_MP_AREA','PRO_MP_COGX',...,
 - **ТЕГИ ЧИСЕЛ (15.12.2026, known-plaintext):** `0x0F = 1.0`, `0x18 = 0.0` — **однобайтовые** константы.
   Доказано identity `PRO_MP_TRF_11..TRF_43` (диагональ = `0f`, вне = `18`) на `g4751`/`g8922`/`gost_bolt_vzm`;
   после правки `read_creo_num()` `outline6()` читает **3/3** (`g8922` → (0,−13.5,−13.5)…(0,13.5,13.5)).
-  `0x78` (первый слот `matrix`) — **не раскрыт**; в `matrix` есть вложенные `e2`-структуры.
-  Консилиум DeepSeek (3 раунда, 15.12.2026): `0x78` — не длина (шаг `f9 04 04` = 78 Б); `e2/e4/e6` — структуры;
-  `matrix` остаётся OPEN до получения полного hex записи с известными 16 значениями (или эталона J-Link).
+  `0x78`/`0x10`/`0xE6` — **не раскрыты**; консилиум DeepSeek (10 раундов, 15.12.2026): `0x78` — не длина и не 7-байт;
+  `local_sys = f9 04 03 + 12 чисел` (3×4; `2f 28 00`=12.0), `envlp = f9 02 02 + 6`, `outline = f9 02 03 + 6`;
+  `matrix` OPEN до полного `srf_array` row с известной СК.
+- **7-байтные значения (15.12.2026):** `e3 32 [tag][6 байт] f7 14` -> `top = 0x3E + (tag−0x23)//5`,
+  value = `struct('>d', [top][body6][00])`; при `tag==0xF7` пропустить 2 байта (`f7 20`).
+  Доказано: `mass/(density·volume)=1.000000000` (g4751, g8922); читатель `creo_read.mass_value()`.
+- **3D по файлу:** `SolidPrimdata` в `.prt` **отсутствует**; вершины — в строке `srf_array`:
+  `geom_id, geom_type, feat_id, orient, boundary_type, next_geom_ptr, envlp, outline, local_sys`;
+  point cloud по `outline`+`local_sys` origin, проверка bbox = `outline6()`.
 - `PipeInfos` (`.prt`) = 43 Б метаданных: версия Creo, имя модели, USER, hostname.
 
 ## 1. Описание метода (The "How")
