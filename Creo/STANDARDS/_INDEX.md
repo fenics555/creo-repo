@@ -20,6 +20,8 @@ priority: medium
 - `SKILL_creo_material_parameters.md` — **материалы Creo: `.mtl` (рабочий, `PTC_*`, 76 ключей) / `.mat` (старый, без `PTC_`, 20 ключей, 8/20 заполнено) / `.dmt` (палитра)**, полнота заполнения, единицы, чек-лист (замер 05.11.2026)
 - `SKILL_creo_parameters.md` — описание параметров моделей, связь с отношениями и штампом
 - `SKILL_creo_crosshatch_material_link.md` — связь материалов и штриховки
+- `SKILL_creo_drawing_repeat_region_help.md` — справочник по справке CREO13: гибкие области данных (Repeat Region), фильтры, уравнения в таблицах (&rpt.rel), индексы, BOM-выноски
+- `SKILL_creo_drawing_symbols_gtol_help.md` — справочник по справке CREO13: символы и группы, шероховатость (ISO/ANSI), GTOL, линия резания ЕСКД
 
 
 
