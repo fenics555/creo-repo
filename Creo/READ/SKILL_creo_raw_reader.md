@@ -50,6 +50,22 @@ python -X utf8 "D:\AI\PROBA\creo_call.py"
 → ожидается `CURRENT | ETALON match: {'rev': True, 'author': True, 'revdate': True, 'material': True, 'size': True}`.
 История: `passport()` был потерян в `f3fcfb4` (Release V181, 16.11.2026) и возвращён 23.11.2026.
 
+## 0в. ИЗВЛЕЧЕНИЕ СТРУКТУР (15.12.2026) — `record_numbers` / `section_fields` / `simp_rep_props`
+
+```python
+import sys
+sys.path.insert(0, r"D:\AI\tools\plm_reader")   # 15.12.2026: каталог переехал agent\plm_reader -> plm_reader
+import creo_read
+raw = creo_read.read(r"D:\AI\PROBA\...\g4751.prt")
+creo_read.outline6(raw)                      # (min_xyz, max_xyz): f9 02 03 + 6 packed-чисел
+creo_read.section_fields(raw, b"page_id")    # ['orig_page_id','saved_pro_dls','eye','matrix','position',...]
+creo_read.section_fields(raw, b"S2D0001")    # ['segtab_ptr','type','dir','pointid','cntrid','arcorient',...]
+creo_read.simp_rep_props(raw)                # ['PRO_MP_AREA','PRO_MP_COGX',...,'PRO_MP_TRF_43']
+```
+- `outline6` — читает, где числа в тегах `read_creo_num`; у `g8922.prt`/`.drw` первое число — тег `0x18` (не раскрыт).
+- `section_fields(raw, anchor)` — упорядоченные текстовые ключи структуры после якоря (e0-строки), ≤40.
+- `simp_rep_props` — массовый паспорт из `simp_rep` (27 полей в `.asm`: COG/IXX..IZZ/TRF/MASS/VOLUME).
+
 ## 1. Описание метода (The "How")
 Метод основан на прямом бинарном анализе файлов `.prt`, `.asm`, `.drw` с использованием регулярных выражений (`re`) и работы со структурами (`struct`). Это обеспечивает максимальную скорость и автономность.
 
