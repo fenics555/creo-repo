@@ -34,7 +34,7 @@ date: 03.10.2026
 | `SKILL_creo_read_feature_types.md` | ✅ **FEATTYPE закрыт**: типы лежат в файле (`cutextrude`, `featround`, `protrevolve`, `dtmplane`) рядом с русскими именами; схема `MTTyped_CreateData`, поле `prev_feat_id` = дерево | дерево построений, типы операций |
 | **`SKILL_creo_file_format.md`** | ⭐ **АНАТОМИЯ ФАЙЛА**: оглавление `#UGC_TOC` — 28 секций со смещениями и длинами (`SolidPrimdata`=геометрия, `AllFeatur`=все фичи, `FeatDefs`=типы, `MdlRefInfo`=BOM, `LargeText`=уравнения); формат записи `typed_data(<КЛАСС>)`; история ревизий в тексте | где что лежит в файле |
 | `Creo\READ\SKILL_creo_reverse_engineering_knowledge.md` | **РЕВЕРС-ИНЖИНИРИНГ**: Полная логика разбора Creo UGC, 5 слоев, эндианизм, связь BOM/Генеалогия | база для всех новых задач |
-| `SKILL_creo_not_parsed.md` | **реестр неразобранного (18)**: ✅ п.2 `outline` закрыт — `f9 02 03` + 6 packed-чисел, читатель `creo_read.outline6()`; п.1 `matrix` — частично (теги `0x18`/`0x78`/`0x0f` не раскрыты) | что ещё не читается |
+| `SKILL_creo_not_parsed.md` | **реестр неразобранного (18)**: ✅ п.2 `outline` (`f9 02 03`+6 packed, `outline6()`), п.13 `PipeInfos` (метаданные); ⚠️ п.3/5/6/8/12/14/16/18 — структуры полей (`section_fields()`, `simp_rep_props()`); ❌ п.4 `first_instr_ptr` в `.mfg` Creo 13 отсутствует; п.1 `matrix` — теги `0x18`/`0x78`/`0x0f` не раскрыты | что ещё не читается |
 
 ## 🗄️ АРХИВ (`READ\ARCHIVE\`)
 
