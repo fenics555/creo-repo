@@ -16,3 +16,7 @@ priority: medium
 - `SKILL_creo_curves_examples.md` — рецепты кривых
 - `SKILL_creo_spring_compression_generator.md` — генератор пружины сжатия
 - `SKILL_creo_spring_tension_master.md` — эталон пружины растяжения
+- `SKILL_creo_relations_reference_help.md` — функции/операторы уравнений по справке CREO13 (справочник)
+- `SKILL_creo_relations_system_parameters_help.md` — системные параметры CREO13 (справочник)
+- `SKILL_creo_relations_family_table_help.md` — правила Family Table по справке CREO13 (справочник)
+- `SKILL_creo_relations_pro_program_help.md` — структура Pro/PROGRAM по справке CREO13 (справочник)
