@@ -10,6 +10,7 @@ priority: medium
 Скиллы:
 - `SKILL_creo_creojs_api.md` — Creo.JS — родной API `pfc*`, карта по страницам руководства
 - `SKILL_creo_api_ecosystem.md` — экосистема API: один `pfc*` у Creo.JS/OTK/VB/Web.Link/JLINK/CREOSON
+- `SKILL_creo_api_overview_help.md` — справочник по справке CREO13: регистрация приложений TOOLKIT (creotkdat/protkdat/toolkit_registry_file), раскладка Common Files, PDF-руководства
 
 > 🔗 **Смежная тема — API дома (подпрограммы):** `D:\AI\repo\CORE\SKILL_core_api.md` — точка входа темы «API дома»
 > (управление подпрограммами без вспомогательных скриптов через `api\in|out`). Здесь — API **Creo** (`pfc*`),

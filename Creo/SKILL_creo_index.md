@@ -70,12 +70,13 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davyd
   (97 частей против 19 элементов) — `split` по нему НЕ режет фичи.
 - **`Creo\READ\SKILL_creo_bit_level_anatomy.md`** — «**KEYS OVER WINDOWS**»: искать КЛЮЧИ
   (`type\0`, `ref_id\0`, `sub_feat_id\0`), а не окна.
-| `API\` | `SKILL_creo_creojs_api.md` (Creo.JS/`pfc*`), `SKILL_creo_api_ecosystem.md` (каналы: OTK/JLINK/VB/Web.Link/CREOSON) |
+| `API\` | `SKILL_creo_creojs_api.md` (Creo.JS/`pfc*`), `SKILL_creo_api_ecosystem.md` (каналы: OTK/JLINK/VB/Web.Link/CREOSON), `SKILL_creo_api_overview_help.md` (обзор API CREO13 по справке: опции TOOLKIT, PDF-руководства) |
 | `DOCS\` | `SKILL_creo_docs_map.md` (где хелпы/PDF/API-руководства в `D:\PTC\CREO12`), `SKILL_creo_dtl_options_help.md` (.dtl-настройки чертежа по справке CREO13) |
 | `CREOSON\` | `SKILL_creo_creoson_workflow.md` (цикл, переключение папок), `SKILL_creo_creoson_complete.md` (карта API), `SKILL_creo_creoson_sessions_workdirs.md` (сессии/папки), `SKILL_creo_commands.md` (подбор команды), `SKILL_creo_creoson_write_rules.md` (пишущие), `SKILL_creo_creoson_rename_mechanism.md` (rename), `SKILL_creo_creoson_probe_method.md` (пробы) |
 | `COPY\` | `SKILL_creo_copy_assembly_project.md` (умная копия проекта), `SKILL_creo_copy_rename.md` (методика копии/переименования) |
 | `STANDARDS\` | `SKILL_creo_company.md`, `SKILL_creo_company_config.md`, `SKILL_creo_naming_spec.md`, `SKILL_creo_drawings_eskd.md`, `SKILL_creo_templates.md`, `SKILL_creo_model_nature.md` (природа модели: деталь/сборка/производство), `SKILL_creo_parameters_guide.md`, `SKILL_creo_reference_limits.md`, `SKILL_creo_cards.md`, справочники по справке CREO13: `SKILL_creo_drawing_repeat_region_help.md`, `SKILL_creo_drawing_symbols_gtol_help.md` |
 | `RELATIONS\` | `SKILL_creo_relations.md`, `SKILL_creo_relations_constitution.md`, `SKILL_creo_relations_basics.md`, `SKILL_creo_relations_examples.md`, `SKILL_creo_curves_from_equation.md`, `SKILL_creo_curves_examples.md`, `SKILL_creo_spring_compression_generator.md`, `SKILL_creo_spring_tension_master.md`, `SKILL_creo_relations_reference_help.md` (функции/операторы по справке CREO13), `SKILL_creo_relations_system_parameters_help.md` (системные параметры CREO13), `SKILL_creo_relations_family_table_help.md` (Family Table CREO13), `SKILL_creo_relations_pro_program_help.md` (Pro/PROGRAM CREO13) — вписано 15.12.2026 |
+| `TOOLS\` | `SKILL_creo_config_pro_help.md` (config.pro по справке CREO13), `SKILL_creo_mapkey_help.md` (mapkey по справке CREO13) — вписано 15.12.2026 |
 | `MFG\` | `SKILL_CREO_MFG_feeds_speeds.md` (авторасчёт n/F из Vc·fz·z по справке), `SKILL_CREO_MFG_relations_templates.md` (Relations шага, Process Table, шаблоны), `SKILL_CREO_MFG_tooling_holders.md` (tpm/3D-модели/патроны/единицы), `SKILL_CREO_MFG_post_vericut.md` (uncx01, ncpost_type, VERICUT), `SKILL_CREO_MFG_grabli.md` (коллизии и разнобой папки настроек) |
 
 ## 🔴🔴 ДОГМЫ CREO (читать ПЕРВЫМИ — закон владельца)
