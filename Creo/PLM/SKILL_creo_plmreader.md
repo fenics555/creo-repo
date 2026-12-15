@@ -11,15 +11,15 @@
 
 | Что | Где |
 |---|---|
-| **Программа** | `D:\AI\tools\agent\plm_reader\` |
+| **Программа** | `D:\AI\tools\plm_reader\` |
 | **Главный движок (пока)** | `engine.py` (**4 031 строка**, 153 функции) — **постепенно худеет** |
 | **Новый сканер (цель)** | `scanner_new.py` — 1 чтение + 1 проход + ящики |
 | **Обслуживание базы** | `plm_database.py` (**Database**) |
 | **Связи** | `plm_build_links.py` (**CONNECTION builder**) |
 | **Граф** | `plm_graph.py` (**GRAPH builder**) |
-| **Живое состояние** | `tools\agent\plm_reader\STATE.md` |
-| **Стратегия** | `tools\agent\plm_reader\STRATEGY_PLM.md` (§0.0 — архитектура) |
-| **Описание** | `tools\agent\plm_reader\README.md` |
+| **Живое состояние** | `tools\plm_reader\STATE.md` |
+| **Стратегия** | `tools\plm_reader\STRATEGY_PLM.md` (§0.0 — архитектура) |
+| **Описание** | `tools\plm_reader\README.md` |
 | **Эстафета темы** | `D:\AI\ЭСТАФЕТЫ\PLN_reaser_28.10.md` |
 | **База** | `plm_reader.db` (1.25 ГБ) · `db\backup\` · `db\media\` (превью) |
 
@@ -249,9 +249,9 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
 ## §8. ЧТО ЧИТАТЬ (маршрут для следующей ноги)
 
 1. **Этот скилл** (архитектура + знания + грабли).
-2. `tools\agent\plm_reader\STRATEGY_PLM.md` **§0.0** (полная архитектура и план).
-3. `tools\agent\plm_reader\README.md` (окно + правила обновления).
-4. `tools\agent\plm_reader\STATE.md` (живое состояние).
+2. `tools\plm_reader\STRATEGY_PLM.md` **§0.0** (полная архитектура и план).
+3. `tools\plm_reader\README.md` (окно + правила обновления).
+4. `tools\plm_reader\STATE.md` (живое состояние).
 5. **Эстафета:** `D:\AI\ЭСТАФЕТЫ\PLN_reaser_28.10.md`.
 6. **Скиллы формата:** `Creo\READ\SKILL_creo_dim_nominal.md` · `SKILL_creo_feattype_dict.md` ·
    `SKILL_creo_internal_props.md` · `SKILL_creo_read_mass_double.md` · `SKILL_creo_scanner_engine.md`.
@@ -279,7 +279,7 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
 
 Порядок обязателен; **все `migrate/check` — с `--db`**, иначе `_arg_db()` уйдёт на активную шару (`Z:`):
 
-1. `python plm_database.py schema --db D:\AI\tools\agent\plm_reader\db\plm_reader.db` → `7/7 OK`.
+1. `python plm_database.py schema --db D:\AI\tools\plm_reader\db\plm_reader.db` → `7/7 OK`.
 2. `python plm_database.py migrate --db <локальная>` → бэкап `backup\pre_migrate_*_v6.db`; `6→7`.
 3. `python plm_database.py check --full --db <локальная>` → легаси-шум (`snapshots.pdata`) допустим,
    `SCHEMA_VERSION`/MISSING_TABLE — блокер.

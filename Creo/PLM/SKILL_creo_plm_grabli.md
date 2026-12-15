@@ -974,7 +974,7 @@
 
   ```
 
-  D:\AI\tools\agent\plm_reader\db\plm_reader_20261024_092045.db   63 МБ   links 24 372  ← ЭТУ читает страница/окно (файл утрачен 10.12.2026; живая база — `db\plm_reader.db`)
+  D:\AI\tools\plm_reader\db\plm_reader_20261024_092045.db   63 МБ   links 24 372  ← ЭТУ читает страница/окно (файл утрачен 10.12.2026; живая база — `db\plm_reader.db`)
 
   Z:\PTC\CREO-START\plm_reader\db\plm_reader_20261026_131723.db  187 МБ   links 50 612  ← «боевая», её читал агент
 
@@ -1488,7 +1488,7 @@
 
 ```powershell
 
-cd 'D:\AI\tools\agent\plm_reader'
+cd 'D:\AI\tools\plm_reader'
 
 Get-ChildItem *.py | ForEach-Object { Select-String -Path $_.FullName -Pattern 'FROM links|FROM derived' } |
 
@@ -1722,7 +1722,7 @@ False` (и до, и после повторного открытия), `param_pi
 
 **Место правил:** это **правила темы PLM Reader** — живут здесь и в README инструмента
 
-(`tools\agent\plm_reader\README.md`, раздел «ТРИ НОГИ»). **В `.clinerules` их НЕТ и быть не должно:**
+(`tools\plm_reader\README.md`, раздел «ТРИ НОГИ»). **В `.clinerules` их НЕТ и быть не должно:**
 
 закон дома — общие правила поведения агентов, правила одного инструмента в него не пишутся
 
@@ -2266,7 +2266,7 @@ git  plm_reader.py : 15442 Б, CRLF=0,   sha=266DC685…
 
 ```powershell
 
-cd D:\AI\tools\agent\plm_reader
+cd D:\AI\tools\plm_reader
 
 python _test_set.py          # «СЕТ: ЗЕЛЁНЫЙ», проверок 32, провалов 0  (код выхода 0)
 
