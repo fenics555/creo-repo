@@ -290,7 +290,9 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
 7. `python dev\smoke_plm_nav.py` → **SMOKE OK** (`tops/facets/search/children/bom/occurrences/variants/
    revisions/docx/compare`; `schema_expected=7`).
 8. `python make_version_json.py "<notes>"` → `python make_version_json.py --verify`:
-   `version=V228`, `schema_version=7`, `tool.json.version == APP_VERSION`, 37 files.
+    `version=V243`, `schema_version=10`, `tool.json.version == APP_VERSION` (поле `version` в `tool.json`
+    синхронизируется из `APP_VERSION` в `make_version_json.py`, вручную не правится), 52 files
+    (витрина `ui/plm/*` входит в манифест с V243).
 9. Релизный гейт `D:\AI\tools\agent\dev\bridge_check.py` (pre-push) + `git push`; `Z:` и `sync_to_share.ps1` не трогать.
 
 **Схема 7:** `occurrences(parent,child,instance_path,refset,load_state,qty,transform,source)`;
