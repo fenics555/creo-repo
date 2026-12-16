@@ -190,6 +190,19 @@ creo_read.mass_value(raw,key) # 7-байт, только теги 0x23/0x28/0x2D
 constraints (`place_instruction_ptrs`: `type=0x8F`, `geometry1_id`, `memb_num1/2`, `sel_assem_pnt/sel_comp_pnt`),
 `offset=0`. `−24.0` в `.asm` — таблица ±значений, не placement.
 
+## 0з. РЕГЕНЕРАЦИЯ И ИСПОЛНЕНИЯ (16.12.2026)
+
+- **Флаг регенерации:** `reg_status\0` + 1 байт: **`0x00` = CLEAN** (не требует регенерации).
+  Найден в формате **1911** (`g4751.prt @0x4a635`, байт 0x00). В формате **2128** (`00080-04.prt`)
+  ключа `reg_status` **НЕТ** — искать иной маркер. Рядом: `last_regen_feat_id`, `incr_time_stamp`,
+  `topol_state` (regen-блок @0x19e21).
+- **Исполнения:** `Sld_FamilyInfo` → `drv_tbl_ptr, prt_type, name, simpl_rep, inherit_rep,
+  p_foreign_source, ext, long_name, model_type`; таблица — `info_values` с ячейками
+  `e2 32` (число) / `e2 33` (строка). В g4751 видны `e2 32 f7 22 2f 20 00 …` и имя **`G4751_M8`**.
+  Точный stride/колонки таблицы — **OPEN** (алгоритм «e2 32 после ключа» дал 0 ячеек).
+- `Sld_MdlStatus` → `mdl_status_ptr, orig_name, mod_track_data, rec_arr, mtrack_record_ptr`
+  (`action_type`, `u_item type/aux_type/id`) — история изменений.
+
 ## 1. Описание метода (The "How")
 Метод основан на прямом бинарном анализе файлов `.prt`, `.asm`, `.drw` с использованием регулярных выражений (`re`) и работы со структурами (`struct`). Это обеспечивает максимальную скорость и автономность.
 
