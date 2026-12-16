@@ -136,6 +136,15 @@ ruled_srf 2, tab_cyl 2, torus 1, fillet_srf 1, cone 1):
 **parse_toc фикс:** TOC-`length` может быть завышена (read_core §25) — реальная граница секции =
 следующий offset; `parse_toc` теперь урезает длины (off не меняет).
 
+**Функции-экстракторы (`creo_read.py`, 16.12.2026):**
+```python
+creo_read.i_point_lines(raw)  # [[(x,y,z),...], ...] — полилинии сплайнов (z1: 28 и 26 точек, мм)
+creo_read.srf_prims(raw)      # [(type, radius_hex, height_hex)] — plane/cylinder/torus/ruled_srf/...
+creo_read.mass_value(raw,key) # 7-байт, только теги 0x23/0x28/0x2D
+```
+Приёмка: z1.prt `i_point_lines` -> 2 линии (28/26 точек), первая точка (3051.126, 423.432, 528.280);
+`srf_prims` -> 15 (splsrf, torus, plane, fillet_srf, cylinder radius=2f0000, ruled_srf height=18e000).
+
 ## 1. Описание метода (The "How")
 Метод основан на прямом бинарном анализе файлов `.prt`, `.asm`, `.drw` с использованием регулярных выражений (`re`) и работы со структурами (`struct`). Это обеспечивает максимальную скорость и автономность.
 
