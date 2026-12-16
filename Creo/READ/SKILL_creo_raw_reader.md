@@ -185,9 +185,13 @@ creo_read.mass_value(raw,key) # 7-байт, только теги 0x23/0x28/0x2D
    (0x1ab4,0x1b28,0x3da3,0x409d,0x4278,0x42ac) → связь mate↔поверхность = поиск varint-id в VisibGeom.
    `SolidPrimdata` — **display-cache** (старый 1911: `f2 46…`, новый 2128: `77 86…`; НЕ zlib/raw) —
    вне области парсера; B-rep/точки/СК берутся из `VisibGeom/NovisGeom/BasicData/BasFullData`.
-5. **OPEN (финал):** (а) solver mates: коды `type` (`0x8F`=?) и сборка 4×4 из `local_sys`+`transf`;
-   (б) 1-байтовые микро-константы 1911 (`0x04/0x01..0x0E`); (в) count в `f9 82 37 03` (pre-48 поле
-   пусто — не `0x1C`); (г) `f9 92 48 03` — второй вариант заголовка i_points.
+5. **ПОДТВЕРЖДЕНО 16.12.2026 (solver-зацепка):** origin `local_sys` поверхности детали =
+   placement компонента в сборке: `local_sys` @0x33dcc даёт `(0, −49.5, 0)` = STEP-origin `(0,−49.5,0)`.
+   Т.е. при R=identity `t = P_asm − R·P_part` сводится к origin поверхности; для поворотов — `R` из `transf`.
+6. **OPEN (финал):** (а) коды `type` mates (`0x8F`=?) и общий solver при поворотах; (б) микро-константы
+   1911 (`0x04/0x01..0x0E`); (в) `i_points` count НЕ нужен (header = `f9 <owner_id varint> <cols>`);
+   (г) привязка строк `info_values`: 22 блока `f8 1b` в окне FamilyInfo — 1:1 не подтверждено;
+   (д) архив `PART 797`: простых `>d` не найдено (иной формат).
 **Ассембли:** готовых матриц в `.asm` нет (`MdlStatus`/`NeuAsmSld` тоже); placement решается по
 constraints (`place_instruction_ptrs`: `type=0x8F`, `geometry1_id`, `memb_num1/2`, `sel_assem_pnt/sel_comp_pnt`),
 `offset=0`. `−24.0` в `.asm` — таблица ±значений, не placement.
