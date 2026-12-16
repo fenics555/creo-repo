@@ -205,6 +205,8 @@ constraints (`place_instruction_ptrs`: `type=0x8F`, `geometry1_id`, `memb_num1/2
   формат `PART 2784 2280 804`. В 1911 (`g4751 @0x4a635`) — 0x00 (clean). В `00080-04.prt` (`PART 2128`)
   ключа `reg_status` нет — проверять наличие ключа, иначе иной маркер.
   Рядом в 1911: `last_regen_feat_id`, `incr_time_stamp`, `topol_state` (regen-блок @0x19e21).
+  **Проверено на 120 файлах библиотеки:** `reg_status` = `00` — 69 (clean), `66` — 3 (dirty, напр. `v2-0-0.prt`),
+  `none` — 48 (все — архив `PART 797`). Версии: 1911 — 72, 797 — 48.
 - **Исполнения:** `Sld_FamilyInfo` → `drv_tbl_ptr, prt_type, name, simpl_rep, inherit_rep,
   p_foreign_source, ext, long_name, model_type`; имя исполнения — `G4751_M8`.
   **`info_values` = 27 mass-свойств экземпляра** (НЕ таблица параметров): после ключа `f8 1b` (count=27),
