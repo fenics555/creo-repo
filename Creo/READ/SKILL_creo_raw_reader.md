@@ -179,9 +179,13 @@ creo_read.mass_value(raw,key) # 7-байт, только теги 0x23/0x28/0x2D
    geometry2_id, memb_num1/2, memb_id_tab1, attr, sel_assem_pnt/sel_comp_pnt(f8 03)`.
    **Алгоритм без ядра:** `geometry1_id` → компонент `memb_num1` → `local_sys`+параметры поверхности
    в `VisibGeom` его `.prt` → применить `offset` и ориентацию `transf`.
-4. **OPEN:** таблица `B_top` (0x27/0x28/0x04 вне 0x3C/0x40/0xC0); битовая разметка `SolidPrimdata`
-   (display-дескрипторы: geom_id/флаги/offset — НЕ массивы вершин, 428 Б физически мало для сетки);
-   формальный индекс `geometry1_id ↔ запись VisibGeom`.
+4. **ЗАКРЫТО 16.12.2026:** `geometry1_id` — **varint**; `0x81F2` найден 6 раз в `VisibGeom` g4751
+   (0x1ab4,0x1b28,0x3da3,0x409d,0x4278,0x42ac) → связь mate↔поверхность = поиск varint-id в VisibGeom.
+   `SolidPrimdata` — **display-cache** (старый 1911: `f2 46…`, новый 2128: `77 86…`; НЕ zlib/raw) —
+   вне области парсера; B-rep/точки/СК берутся из `VisibGeom/NovisGeom/BasicData/BasFullData`.
+5. **OPEN (финал):** (а) solver mates: коды `type` (`0x8F`=?) и сборка 4×4 из `local_sys`+`transf`;
+   (б) 1-байтовые микро-константы 1911 (`0x04/0x01..0x0E`); (в) count в `f9 82 37 03` (pre-48 поле
+   пусто — не `0x1C`); (г) `f9 92 48 03` — второй вариант заголовка i_points.
 **Ассембли:** готовых матриц в `.asm` нет (`MdlStatus`/`NeuAsmSld` тоже); placement решается по
 constraints (`place_instruction_ptrs`: `type=0x8F`, `geometry1_id`, `memb_num1/2`, `sel_assem_pnt/sel_comp_pnt`),
 `offset=0`. `−24.0` в `.asm` — таблица ±значений, не placement.
