@@ -139,6 +139,8 @@ ruled_srf 2, tab_cyl 2, torus 1, fillet_srf 1, cone 1):
 **Функции-экстракторы (`creo_read.py`, 16.12.2026):**
 ```python
 creo_read.i_point_lines(raw)  # [[(x,y,z),...], ...] — полилинии сплайнов (z1: 28 и 26 точек, мм)
+creo_read.ipoints_meta(raw)   # [(owner_id, cols, pts)]: header f9 <owner_id varint> <cols>; count НЕ нужен
+                              # (self-delimited). z1: owner 567 (28 pts) и 4680 (26); g4751: owner 18 (1 pt)
 creo_read.srf_prims(raw)      # [(type, radius_hex, height_hex)] — plane/cylinder/torus/ruled_srf/...
 creo_read.mass_value(raw,key) # 7-байт, только теги 0x23/0x28/0x2D
 ```
