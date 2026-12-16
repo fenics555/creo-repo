@@ -166,6 +166,19 @@ creo_read.mass_value(raw,key) # 7-байт, только теги 0x23/0x28/0x2D
 
 **`local_sys` = 3×4 СК ПОВЕРХНОСТИ внутри детали** (9 ориентации + 3 origin). Torus @0x33df8
 (`g4751.prt`): origin ≈ (−2.559, **−49.5**, 0) — координаты живут ЗДЕСЬ; в `.asm` — только `geom_id`.
+
+**КОНСОЛИДИРОВАНО (Google R11, 16.12.2026):**
+1. `local_sys` = 3×4 `[R|T]` в СК детали (тор: T=(0,−49.5,0)).
+2. `transf` (`#FeatDefsCmp→trf_arr`, `f9 04 03`): в `.asm` **не** END-placement, а базовая ориентация;
+   `0f 18 e5`×3 — сжатая единичная запись (E5-счётчик нулей; примечание: как row-major 3×4 даёт
+   вырожденную матрицу — противоречие, требует known-plaintext СК).
+3. `place_instruction_ptrs` (`f8 07`): `type, offset(0x18=0.0), dim_id/ref_id, geometry1_id(0x81F2),
+   geometry2_id, memb_num1/2, memb_id_tab1, attr, sel_assem_pnt/sel_comp_pnt(f8 03)`.
+   **Алгоритм без ядра:** `geometry1_id` → компонент `memb_num1` → `local_sys`+параметры поверхности
+   в `VisibGeom` его `.prt` → применить `offset` и ориентацию `transf`.
+4. **OPEN:** таблица `B_top` (0x27/0x28/0x04 вне 0x3C/0x40/0xC0); битовая разметка `SolidPrimdata`
+   (display-дескрипторы: geom_id/флаги/offset — НЕ массивы вершин, 428 Б физически мало для сетки);
+   формальный индекс `geometry1_id ↔ запись VisibGeom`.
 **Ассембли:** готовых матриц в `.asm` нет (`MdlStatus`/`NeuAsmSld` тоже); placement решается по
 constraints (`place_instruction_ptrs`: `type=0x8F`, `geometry1_id`, `memb_num1/2`, `sel_assem_pnt/sel_comp_pnt`),
 `offset=0`. `−24.0` в `.asm` — таблица ±значений, не placement.
