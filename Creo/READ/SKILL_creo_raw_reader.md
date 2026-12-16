@@ -204,6 +204,10 @@ constraints (`place_instruction_ptrs`: `type=0x8F`, `geometry1_id`, `memb_num1/2
   IXX 11.3856, IZZ 15.09** — совпадают с `mass_value()`. Значит каждое исполнение несёт свой mass-паспорт.
 - `Sld_MdlStatus` → `mdl_status_ptr, orig_name, mod_track_data, rec_arr, mtrack_record_ptr`
   (`action_type`, `u_item type/aux_type/id`) — история изменений.
+- **Батч 100 деталей (16.12.2026, `D:\PTC\Библиотека 5v3\libraries`):** TOC **72/100**, outline 72,
+  mass 70, `reg_status` 72, `srf_prims` 72, `i_point_lines` 1. **28/100 — архивный `PART 797 ...`**
+  без `#UGC_TOC` (нет и `#- CMNM`/`#P_object`; есть `@revnum`) — старый mold-library формат,
+  нужен отдельный парсер. Отчёт: `D:\AI\PROBA\battle16\batch100.txt`.
 
 ## 1. Описание метода (The "How")
 Метод основан на прямом бинарном анализе файлов `.prt`, `.asm`, `.drw` с использованием регулярных выражений (`re`) и работы со структурами (`struct`). Это обеспечивает максимальную скорость и автономность.
