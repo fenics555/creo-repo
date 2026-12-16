@@ -190,8 +190,9 @@ creo_read.mass_value(raw,key) # 7-байт, только теги 0x23/0x28/0x2D
    Т.е. при R=identity `t = P_asm − R·P_part` сводится к origin поверхности; для поворотов — `R` из `transf`.
 6. **OPEN (финал):** (а) коды `type` mates (`0x8F`=?) и общий solver при поворотах; (б) микро-константы
    1911 (`0x04/0x01..0x0E`); (в) `i_points` count НЕ нужен (header = `f9 <owner_id varint> <cols>`);
-   (г) привязка строк `info_values`: 22 блока `f8 1b` в окне FamilyInfo — 1:1 не подтверждено;
-   (д) архив `PART 797`: простых `>d` не найдено (иной формат).
+   (г) `info_values`: блоков `f8 1b` много (`g4751`=**31**: M10…M100; `g7805`=**41**; `g7808`=42) —
+   привязка блок↔имя инстанса по порядку **вероятна**, но не доказана; (д) архив `PART 797`:
+   числа читаются как **`>f` (float32 BE)** и **`<d` (double LE)** — подтверждено (`n1010a`: 36.92, 384.37, 1162.39).
 **Ассембли:** готовых матриц в `.asm` нет (`MdlStatus`/`NeuAsmSld` тоже); placement решается по
 constraints (`place_instruction_ptrs`: `type=0x8F`, `geometry1_id`, `memb_num1/2`, `sel_assem_pnt/sel_comp_pnt`),
 `offset=0`. `−24.0` в `.asm` — таблица ±значений, не placement.
