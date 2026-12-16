@@ -199,11 +199,12 @@ constraints (`place_instruction_ptrs`: `type=0x8F`, `geometry1_id`, `memb_num1/2
 
 ## 0з. РЕГЕНЕРАЦИЯ И ИСПОЛНЕНИЯ (16.12.2026)
 
-- **Флаг регенерации:** `reg_status\0` + 1 байт: **`0x00` = CLEAN** (не требует регенерации).
-  Найден в формате **1911** (`g4751.prt @0x4a635`, байт 0x00). В формате **2128** (`00080-04.prt`)
-  НЕ найдены ни `reg_status`, ни `mdl_geom_rev`, ни `vis_revnum`/`invis_revnum`/`inactive_geom`
-  в окне `#MdlStatus` — маркер регенерации в 2128 иной (**OPEN**). Рядом в 1911: `last_regen_feat_id`,
-  `incr_time_stamp`, `topol_state` (regen-блок @0x19e21).
+- **Флаг регенерации (ЗАКРЫТО 16.12.2026, эталон владельца):** `reg_status\0` + 1 байт:
+  **`0x00` = CLEAN** (регенерирована); **ненулевой (`0x66`) = требует регенерации**.
+  Доказано diff'ом `213f203900-01-otlivka.prt.28` (до, byte=**0x66**) → `.29` (регенерирована, byte=**0x00**),
+  формат `PART 2784 2280 804`. В 1911 (`g4751 @0x4a635`) — 0x00 (clean). В `00080-04.prt` (`PART 2128`)
+  ключа `reg_status` нет — проверять наличие ключа, иначе иной маркер.
+  Рядом в 1911: `last_regen_feat_id`, `incr_time_stamp`, `topol_state` (regen-блок @0x19e21).
 - **Исполнения:** `Sld_FamilyInfo` → `drv_tbl_ptr, prt_type, name, simpl_rep, inherit_rep,
   p_foreign_source, ext, long_name, model_type`; имя исполнения — `G4751_M8`.
   **`info_values` = 27 mass-свойств экземпляра** (НЕ таблица параметров): после ключа `f8 1b` (count=27),
