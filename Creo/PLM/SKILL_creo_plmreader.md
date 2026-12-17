@@ -216,6 +216,13 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
    db_path · media_dir · max_size_mb
 ```
 **Правило:** в коде — **только ЛОГИКА**. Всё «на этой машине иначе» — **в настройках**.
+
+**Слово владельца 17.12.2026 — НИКАКОГО хардкода:** ни одна настройка, папка сканирования или
+папка-исключение не захардкожена в коде — **100% параметров живут в `settings.json`** и
+редактируются во вкладке «Настройки» `/plm/`. Блоки вкладки: «ПАПКИ СКАНИРОВАНИЯ» ·
+«ПАПКИ ИСКЛЮЧЕНИЯ» · «РАЗРЕШЁННЫЕ КОРНИ» · «ПУТИ И ВСЕ ОСТАЛЬНЫЕ НАСТРОЙКИ»
+(`ui/plm/plm.js:926–928,1056`). Ключ `scan_roots` — алиас хранящего `folders` (V251:
+`plm_settings.py:321` `KEY_ALIAS`, `scan_roots_of()` `plm_settings.py:326–329` — один дом, один ключ).
 **Проверка перед коммитом:** `Select-String -Pattern 'D:\\|Z:\\|C:\\'` по файлам кода → **должно быть 0**.
 
 ### 6.7. ГРАБЛИ ПРАВКИ КОДА (мои, 30.10.2026)
@@ -225,6 +232,16 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
 | **K2** | `re.match(pat, raw, pos)` падает / не работает | **3-й аргумент = `flags`**, НЕ позиция! | `re.compile(pat).match(raw, pos)` |
 | **K3** | Слепая замена `load_feat_dict()` → `FEATTYPE` сломала `def load_feat_dict():` | замена по подстроке попала в **определение функции** | заменять **точные вызовы** (`= load_feat_dict()`), не подстроку; после — **проверять синтаксис** |
 | **K4** | Вставка блока «не сработала» (маркер не совпал) | `t.replace(marker, ...)` молча ничего не сделал | **проверять результат** (`if block in t`), а не надеяться |
+
+### 6.9. ТЕСТЫ — ПЕСОЧНИЦА `%TEMP%` (conftest, 17.12.2026)
+
+- `tests\conftest.py` — единая песочница pytest: `%TEMP%` берётся **явно из окружения**
+  (`conftest.py:8–11,19`) — `TMPDIR` указывает на `D:\PTC\CREO-LOCAL-SETUP\TEMP` и уводил
+  песочницу с боевого `%TEMP%` (ERROR 16.12.2026 на `test_plm.db`); conftest возвращает
+  `TMPDIR` на `%TEMP%` (`conftest.py:31–33`). Боевые `settings.json` и журнал не пишутся:
+  тесты получают копию настроек и свой журнал (`PLM_SETTINGS`/`PLM_LOG`, `conftest.py:23–29`).
+- **Тесты по одному:** совместный прогон ломается на модульном `sys.exit` скриптовых тестов,
+  пример — `tests\test_analog_breakdown_v240.py:131` (`sys.exit(1 if fails else 0)`).
 
 ---
 
@@ -284,7 +301,8 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
 3. `python plm_database.py check --full --db <локальная>` → легаси-шум (`snapshots.pdata`) допустим,
    `SCHEMA_VERSION`/MISSING_TABLE — блокер.
 4. `python plm_database.py selftest` → **SELFTEST OK** (эталон = 33 таблицы; hardcoded 31 исправлен).
-5. `python tests\test_schema_parity.py` → **33/33**; `python tests\*.py` (26) → 0 провалов.
+5. `python tests\test_schema_parity.py` → **33/33**; `python tests\*.py` (26) — **по одному** (с `-s`),
+   0 провалов; совместный прогон ломается на модульном `sys.exit` — см. §6.9.
 6. `python smoke_plm_reader.py` → **SMOKE OK** (33 core tables; FTS5 shadow `plm_search*` исключаются;
    миграция `v3→v7`).
 7. `python dev\smoke_plm_nav.py` → **SMOKE OK** (`tops/facets/search/children/bom/occurrences/variants/

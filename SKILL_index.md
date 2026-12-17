@@ -53,7 +53,7 @@ date: 30.11.2026
 Управление Creo идет через объектный слой `pfc*` (Creo.JS, OTK/JLINK, Pro/TOOLKIT, VB API, Web.Link) или JSON-сервер CREOSON поверх JLINK.
 
 Подразделы `Creo\` (в каждом есть свой `_INDEX.md`):
-| - **PLM Core & Archives:** `Creo\PLM\SKILL_creo_plm_core.md`, `Creo\PLM\SKILL_creo_plm_archives.md` |
+| - **PLM Core & Archives:** `Creo\PLM\SKILL_creo_plm_core.md` (§26 — единый дом `allowed_roots`, гейт `network_blocked`; §27 — Река/Цветок-Роза вкладки PLM; §23 — статус `plm_toolwin`), `Creo\PLM\SKILL_creo_plm_archives.md` |
 - **`API\`:** `SKILL_creo_creojs_api.md` (Creo.JS / `pfc*`), `SKILL_creo_api_ecosystem.md` (каналы API: OTK, JLINK, VB, Web.Link, CREOSON), справочник по справке CREO13 (вписано 15.12.2026): `SKILL_creo_api_overview_help.md` — **critical**; справочник Common Files (Этап 5, 15.12.2026): `SKILL_creo_sdk_examples_common_files.md`. Смежная тема (API **программ дома**) — `CORE\SKILL_core_api.md`.
 - **`DOCS\`:** `SKILL_creo_docs_map.md` (карта документации, хелпов и PDF в установке Creo) — **high**; справочник по справке CREO13 (вписано 15.12.2026): `SKILL_creo_dtl_options_help.md`.
 - **`CREOSON\`:** `SKILL_creo_creoson_workflow.md`, `SKILL_creo_creoson_complete.md`, `SKILL_creo_creoson_sessions_workdirs.md`, `SKILL_creo_commands.md`, `SKILL_creo_creoson_write_rules.md`, `SKILL_creo_creoson_rename_mechanism.md`, `SKILL_creo_creoson_probe_method.md`, `SKILL_creo_creoson_routine.md`, `SKILL_creo_creoson_pfc_map.md` — **critical**.
@@ -66,7 +66,7 @@ date: 30.11.2026
 - **`DAVYDOVKA\`:** `SKILL_creo_davydovka_creoson_map.md` (карта моста Давыдовка ↔ CREOSON).
 - **`INFRA\`:** `SKILL_creo_creostart_fleet.md`, `SKILL_creo_object_creoson_tests-01_asm.md`, `SKILL_creo_z_drive.md`.
 - **`MFG\` (Creo Manufacturing / NC):** `SKILL_CREO_MFG_feeds_speeds.md` (штатный авторасчёт n/F из Vc·fz·z, `TOOL_ROUGH/FINISH_*`), `SKILL_CREO_MFG_relations_templates.md` (Relations шага, Process Table, шаблоны), `SKILL_CREO_MFG_tooling_holders.md` (`.tpm`, 3D-модели, патроны, единицы), `SKILL_CREO_MFG_post_vericut.md` (`uncx01`, `ncpost_type`, VERICUT), `SKILL_CREO_MFG_grabli.md` (коллизии пресетов) — вписано по факту 14.12.2026.
-- **Корень `Creo\`:** `CREO_MAP.md`, `SKILLS_MAP.md`, `SKILL_creo_index.md`, `SKILL_creo_grabli.md`, `README_jlink_direct.md`, (архивы склада `\\Backup\Public\АРХИВЫ`). Перенесены: `SKILL_creo_jlink_direct.md`→`API\`, `SKILL_creo_directions_mfg_gdt.md`/`SKILL_creo_mfg_parameter_blocks.md`/`SKILL_creo_parameter_graph_navigation.md`/`SKILL_creo_materials_creo_detailed.md`→`STANDARDS\`, `SKILL_creo_bit_level_anatomy.md`/`SKILL_creo_dependency_graph.md`/`SKILL_creo_entity_role_identification.md`/`SKILL_creo_reverse_engineering_toolkit.md`→`READ\`, `SKILL_creo_plmreader.md`→`PLM\`.
+- **Корень `Creo\`:** `CREO_MAP.md`, `SKILLS_MAP.md`, `SKILL_creo_index.md`, `SKILL_creo_grabli.md`, `README_jlink_direct.md`, (архивы склада `\\Backup\Public\АРХИВЫ`). Перенесены: `SKILL_creo_jlink_direct.md`→`API\`, `SKILL_creo_directions_mfg_gdt.md`/`SKILL_creo_mfg_parameter_blocks.md`/`SKILL_creo_parameter_graph_navigation.md`/`SKILL_creo_materials_creo_detailed.md`→`STANDARDS\`, `SKILL_creo_bit_level_anatomy.md`/`SKILL_creo_dependency_graph.md`/`SKILL_creo_entity_role_identification.md`/`SKILL_creo_reverse_engineering_toolkit.md`→`READ\`, `SKILL_creo_plmreader.md`→`PLM\` (дом: настройки/блоки UI 17.12.2026 §6.6, песочница тестов §6.9).
 
 ---
 
