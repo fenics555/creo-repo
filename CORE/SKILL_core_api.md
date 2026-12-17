@@ -33,7 +33,7 @@ executor: Cline
 > - `D:\AI\tools\agent\batch_params\batch_params_api.py` + `batch_params_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/plan/apply/log_list/log_tail; `plan` read, `apply` write+Creo) — семнадцатый носитель, класс Ж. **Особенность:** адаптер даёт движку путь к `creo_read` (в `plm_reader`) — сам `plan.py` падает.
 > - `D:\AI\tools\agent\plan_run\plan_run_api.py` + `plan_run_api_adapter.py` (v1, **6 команд**: status/validate/from_bp/run/log_list/log_tail; `validate`/`from_bp` read, `run` write+Creo) — восемнадцатый носитель, класс Ж.
 > - `D:\AI\tools\agent\postregen_clean\postregen_clean_api.py` + `postregen_clean_api_adapter.py` (v1, **7 команд**: status/settings_get/settings_set/plan/apply/log_list/log_tail; `plan`/`apply` требуют Creoson при моделях) — девятнадцатый носитель, класс Ж.
-> Эталон-первоисточник: `D:\AI\AGENT_SETTINGS\checks\stand_gui_v2.py` (методы `_api_*`, строки ~2546–2760).
+> Эталон-первоисточник: `D:\AI\tools\agent_settings\checks\stand_gui_v2.py` (методы `_api_*`, строки ~2546–2760).
 > Эталонный каркас темы UP-017 (факт 27/27): `D:\AI\tools\agent\frame_reference.json` (v1, 07.12.2026).
 > Дорожная карта и эстафета темы: `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_API.md`, `ESTAFETA_AGENT_API.md`.
 

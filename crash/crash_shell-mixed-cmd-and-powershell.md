@@ -18,7 +18,7 @@ operable program or batch file.`
 
 **Симптом (01.10.2026, ~22:48, задача AGENT_SETTINGS):**
 ```
-cmd /c 'cd /d D:\AI\AGENT_SETTINGS && git push origin master 2>&1 | Select-Object -Last 2'
+cmd /c 'cd /d D:\AI\tools\agent_settings && git push origin master 2>&1 | Select-Object -Last 2'
 [Command exited with code 1]
 [stderr] 'Select-Object' is not recognized as an internal or external command
 ```

@@ -31,7 +31,7 @@ crash_command_timeout_kills_process_tree: Command failed: Command timed out afte
 **Лечение (смена метода, работает):** детач запускать **отдельным** `Start-Process`, а не внутри
 команды с ожиданием:
 ```powershell
-Start-Process -FilePath 'cmd' -ArgumentList '/c','D:\AI\AGENT_SETTINGS\checks\RUN_night_core.bat' -WindowStyle Hidden -PassThru
+Start-Process -FilePath 'cmd' -ArgumentList '/c','D:\AI\tools\agent_settings\checks\RUN_night_core.bat' -WindowStyle Hidden -PassThru
 ```
 Этот же приём спасён приёмку 9 моделей (PID 24116) — он отработал 19,5 минуты без убийства.
 

@@ -42,7 +42,7 @@ date: 30.11.2026
 - **Единый вход LLM (Ollama + Strata + router):** `LLM\SKILL_llm_index.md` — **critical**
 
 | - **Общие грабли:** `CORE\SKILL_core_grabli_general.md` |
-| - **Грабли СТЕНДА (журнал ошибок стенда):** `D:\AI\AGENT_SETTINGS\ГРАБЛИ\ГРАБЛИ.md` (вне git — отдельное направление) |
+| - **Грабли СТЕНДА (журнал ошибок стенда):** `D:\AI\tools\agent_settings\ГРАБЛИ\ГРАБЛИ.md` (свой git-репо) |
 | - **Грабли PLM:** `Creo\PLM\SKILL_creo_plm_grabli.md` |
 | - **Грабли Creo:** `Creo\SKILL_creo_grabli.md` |
 

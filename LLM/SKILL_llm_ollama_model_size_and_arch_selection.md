@@ -48,6 +48,6 @@ date: 24.11.2026
 | `GLM-5.3-Flash` | glm5-next | 321B / 18B | мин. 76,8 ГБ | **не влезает** |
 
 ## §4. Связи
-- Замеры и шортлист стенда: `D:\AI\AGENT_SETTINGS\skills\SKILL_models_stack.md` (разделы 24.11.2026).
-- Грабли закачки: `D:\AI\AGENT_SETTINGS\ГРАБЛИ\ГРАБЛИ.md` (4 записи от 24.11.2026).
+- Замеры и шортлист стенда: `D:\AI\tools\agent_settings\skills\SKILL_models_stack.md` (разделы 24.11.2026).
+- Грабли закачки: `D:\AI\tools\agent_settings\ГРАБЛИ\ГРАБЛИ.md` (4 записи от 24.11.2026).
 - Инструменты: `D:\AI\tools\agent\hf_search.py`, `hf_info.py`, `hf_download.py`.

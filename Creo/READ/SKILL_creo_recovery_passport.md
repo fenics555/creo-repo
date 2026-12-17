@@ -51,7 +51,7 @@ Alt нужен для строк с доп. полями (`SolidPrimdata 3909 1a
 
 ```
 python -m py_compile creo_read.py
-python -X utf8 D:\AI\AGENT_SETTINGS\tmp\run_2026-11-23\selftest_creo.py
+python -X utf8 D:\AI\tools\agent_settings\tmp\run_2026-11-23\selftest_creo.py
    -> ETALON match: {rev:True, author:True, revdate:True, material:True, size:True}
 mass_value: g4751 M=0.054731459399330790 V=6998.9078515768270 A=3251.4624954570140
             g8922 M=0.089199957833190960 V=11350.039169511509 A=4322.1744870997060

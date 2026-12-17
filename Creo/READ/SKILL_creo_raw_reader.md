@@ -46,7 +46,7 @@ python -X utf8 "D:\AI\PROBA\creo_call.py"
 - не совпало — назови, что именно не совпало: `НЕТ ДАННЫХ: <поле>`, а не пересказывай метод;
 - **пересказ метода без вызова инструмента = задача НЕ выполнена** (стенд ставит за это `READ_ONLY`).
 
-Регресс инструмента после релизов `plm_reader`: запустить `python -X utf8 D:\AI\AGENT_SETTINGS\tmp\run_2026-11-23\selftest_creo.py`
+Регресс инструмента после релизов `plm_reader`: запустить `python -X utf8 D:\AI\tools\agent_settings\tmp\run_2026-11-23\selftest_creo.py`
 → ожидается `CURRENT | ETALON match: {'rev': True, 'author': True, 'revdate': True, 'material': True, 'size': True}`.
 История: `passport()` был потерян в `f3fcfb4` (Release V181, 16.11.2026) и возвращён 23.11.2026.
 

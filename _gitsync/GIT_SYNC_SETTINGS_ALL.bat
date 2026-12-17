@@ -2,7 +2,7 @@
 rem GIT_SYNC_SETTINGS_ALL.bat - ONE updater: 4 pushes + rules/scripts copy.
 rem   [1/5] D:\AI\repo           -> github.com/fenics555/creo-repo         (rules)
 rem   [2/5] D:\AI\tools          -> github.com/fenics555/creo-agent        (code)
-rem   [3/5] D:\AI\AGENT_SETTINGS -> github.com/fenics555/AI_AGENT_SETTINGS (stand)
+rem   [3/5] D:\AI\tools\agent_settings -> github.com/fenics555/agent-settings (stand)
 rem   [4/5] D:\AI\tools\llm_router -> github.com/fenics555/llm-router      (router, own repo)
 rem   [0a/5] copy D:\AI\.clinerules -> D:\AI\repo\.clinerules  (before repo push)
 rem   [0b/5] copy D:\AI\GIT_SYNC*.bat -> D:\AI\repo\_gitsync\  (backup on GitHub)
@@ -27,8 +27,8 @@ call "D:\AI\repo\GIT_SYNC_REPO.bat" "%MSG%"
 echo [2/4] tools - creo-agent ...
 call "D:\AI\tools\GIT_SYNC.bat" "%MSG%"
 
-echo [3/4] settings - AI_AGENT_SETTINGS ...
-call "D:\AI\AGENT_SETTINGS\GIT_SYNC_SETTINGS.bat" "%MSG%"
+echo [3/4] settings - agent-settings ...
+call "D:\AI\tools\agent_settings\GIT_SYNC_SETTINGS.bat" "%MSG%"
 
 echo [4/4] llm_router - llm-router ...
 python -X utf8 "D:\AI\tools\agent\git_sync.py" llm_router
@@ -42,8 +42,8 @@ echo --- status: tools (creo-agent) ---
 cd /d "D:\AI\tools"
 git status -sb
 git --no-pager log --oneline -1
-echo --- status: settings (AI_AGENT_SETTINGS) ---
-cd /d "D:\AI\AGENT_SETTINGS"
+echo --- status: settings (agent-settings) ---
+cd /d "D:\AI\tools\agent_settings"
 git status -sb
 git --no-pager log --oneline -1
 echo --- status: llm_router (llm-router) ---

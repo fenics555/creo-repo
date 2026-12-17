@@ -9,23 +9,23 @@ priority: critical
 # НАПРАВЛЕНИЕ PROMPT — правила как инженерная система
 
 **Где живёт:** этот указатель — в памяти дома (`repo\PROMPT\`, для карты скилов), а **тело и код
-направления — в репозитории измерителя**: `D:\AI\AGENT_SETTINGS\skills\` (GitHub:
+направления — в репозитории измерителя**: `D:\AI\tools\agent_settings\skills\` (GitHub:
 fenics555/D:\AI\.clinerules). Причина разделения: методи��а и её инструменты должны лежать
 вместе и обновляться вместе, а карта скилов дома обязана видеть направление.
 
 ## Скиллы
 
-> **Внимание:** тела скиллов направления лежат в `D:\AI\AGENT_SETTINGS\skills\` (папка `AGENT_SETTINGS\PROMPT\` отсутствует); пути в таблице ниже читать как `skills\SKILL_*.md`.
+> **Внимание:** тела скиллов направления лежат в `D:\AI\tools\agent_settings\skills\` (папка `AGENT_SETTINGS\PROMPT\` отсутствует); пути в таблице ниже читать как `skills\SKILL_*.md`.
 
 | Файл | Что даёт |
 |---|---|
 
 ## Измеритель (код направления)
 
-- `D:\AI\AGENT_SETTINGS\checks\` — стенд: 15 предметов, классы A/B/V/G/D/E/R/P/F, health check
+- `D:\AI\tools\agent_settings\checks\` — стенд: 15 предметов, классы A/B/V/G/D/E/R/P/F, health check
   правил, отчёт для оптимизатора, `verdict.py`, пробы в `checks\tests\`.
-- `D:\AI\AGENT_SETTINGS\checks\ROADMAP_measure.md` — куда движется направление.
-- `D:\AI\AGENT_SETTINGS\checks\LOG_tuning.md` — идеи и разбор предложений.
+- `D:\AI\tools\agent_settings\checks\ROADMAP_measure.md` — куда движется направление.
+- `D:\AI\tools\agent_settings\checks\LOG_tuning.md` — идеи и разбор предложений.
 
 ## Статус направления (02.10.2026, 13:15) — ПАУЗА ЗАВЕРШЕНА. СЛЕДУЮЩАЯ ФАЗА: ОРКЕСТРАЦИЯ, НЕ РЕАЛЬНЫЕ ИНСТРУМЕНТЫ
 

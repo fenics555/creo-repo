@@ -6,7 +6,7 @@ when: run_commands, cd, Set-Location, PathNotFound, Test-Path, путь, ана�
 date: 02.10.2026
 executor: Cline
 task: сверка эстафеты фазы 28
-ПОВТОРЫ: 1
+ПОВТОРЫ: 2
 ---
 
 # ПУТЬ, ВЫВЕДЕННЫЙ ПО АНОЛОГИИ, — ЭТО ДОМЫСЛ, А НЕ ЦИТАТА
@@ -21,12 +21,12 @@ FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.SetLocationCo
 ## СИМПТОМ
 Проверка чужой сводки о приёмке двух репозиториев падает на первом же `cd`, потому что
 адрес репозитория взят «по смыслу»: папка `tools\agent` рядом существует и тоже про агента,
-значит настройки агента «должны» лежать в ней. Настоящий адрес — `D:\AI\AGENT_SETTINGS`.
+значит настройки агента «должны» лежать в ней. Настоящий адрес — `D:\AI\tools\agent_settings`.
 
 ## ПРИЧИНА (факт)
 Соседство ≠ иерархия. `Test-Path 'D:\AI\tools\agent'` = `True`, `Test-Path
-'D:\AI\AGENT_SETTINGS'` = `True` — это две РАЗНЫЕ папки верхнего уровня `D:\AI`, и в доме
-прямо записано: программы — `D:\AI\tools\agent\`, настройки — `D:\AI\AGENT_SETTINGS\`
+'D:\AI\tools\agent_settings'` = `True` — это две РАЗНЫЕ папки верхнего уровня `D:\AI`, и в доме
+прямо записано: программы — `D:\AI\tools\agent\`, настройки — `D:\AI\tools\agent_settings\`
 (`CULTURE_files.md` §1). Путь был назван до того, как прочитан карта дома.
 
 ## ГРАБЛЯ (общая)
@@ -45,4 +45,4 @@ FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.SetLocationCo
 5. **Отказ `PathNotFound` на cd = смена метода**, не повтор той же команды: найти адрес и
    записать его в отчёт, иначе следующая нога повторит.
 
-## ПОВТОРЫ: 1
+## ПОВТОРЫ: 2
