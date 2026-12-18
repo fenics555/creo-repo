@@ -66,7 +66,17 @@ s1 < 0 и s2 < 0      -> обе грани от камеры, не рисуем
 - **Право владельца:** правки `mesh_builder.py` и `widget3d.js` не выполнены — ждут команды.
 - Субагенты направления (по `IDE\SKILL_ide_subagent_orchestration.md`): замеры выполняются субагентом по одному за ход; вход — один скрипт/файл, выход — строки фактов без выводов.
 
-## 8. Повтор замера
+## 8. Итог батла (раунды 12–15, 18.12.2026, DeepSeek) — внедрено
+- **Канон (согласован и зафиксирован в коде):** build-time — `Normal`+`normalIndex` → smooth-группы union-find (`mesh_builder.py` `_smooth_groups`), `lines` = границы групп + single-face; S3D3 = `S3D3`+flag+bbox(24)+varint nV,nF,nL,n_colors,n_groups+zlib(verts,faces,lines,colors,groupIndex[nF]). Per-frame в трёх вьюверах: edge→(fA,fB), рисуем single / groupIndex(fA)≠groupIndex(fB) / silhouette `s1*s2<0`; DEPTH_TEST+LEQUAL; bias 5e-4 только на lines; CULL_FACE OFF; порядок faces→lines.
+- **Порог 25° — только fallback** (при отсутствии ni): калибровка (`calib12.txt`): pin T25 risk=64; gdf-02 T25 risk=36/mismatch=100, T30 risk=46/52 (минимум), T35 risk=116/120; m12x12 risk=0 при ni; миф «0 нормалей на m12x12» опровергнут.
+- **Per-vertex тест** (`per_vertex.txt`): flat 2085, smooth 4481, mixed 1066, skipped 305 из 7632 групп; first-vertex flat недооценивал +54.
+- **Bias-окно (факт):** 5e-4 в сжатых единицах при sz=0.25 = ≈0.13% габарита (clip Z-диапазон 0.388); при 50 мм ≈0.1 мм. Эмпирика depth-buffer: линия за гранью на 2e-4 проходит (просвет), на 1e-3 — нет; окно = ровно bias. При тонкостенных <0.2 мм — снижать до 2e-4.
+- **`n_groups=0` — ВАЛИДНОЕ состояние** (S3D3 без нормалей); вьювер обязан: ni есть → dihedral 25°, нет → silhouette+single-face только. В коде реализовано.
+- **Эмпирика визуала (offline depth-buffer, exact LEQUAL+bias):** изо 5083 выбрано/3704 px, сверху 5007/2781, сбоку 4962/3197; baseline «все рёбра» 20392/17681 (шум tessellation, который алгоритм убирает); пропорция кандидатов 20.8% и скрытие ~27% согласованы с раундами 7–8. Скрин-проверка Kilo глазами: чистые границы групп+силуэты, цвета сборки (yellow/teal/ochre + DEFAULT_RGB) корректны.
+- **Грабля моста:** PNG-вложения до DeepSeek не доходят (2 попытки, ответ: «нет во вложении», только текст); DeepSeek не даёт визуальный вердикт без изображений — чисел достаточно, визуал описывать словами.
+- Пересборка `DF-401-002.s3d`: nV=6722, nF=13162, nL=7115, n_groups=310, size 153448→104244, roundtrip OK; тесты codec 10/10, builder 12/12, smoke 8/8 — зелёные на 18.12.2026.
+
+## 9. Повтор замера
 
 
 Скрипты: `D:\AI\tmp\battle_view_switch.py`, `battle_view_dependence.py`, `battle_coplanar_measure.py`, `battle_dihedral_dist.py`, `battle_fact_test2.py`, `battle_render.py` (эталон рёбер). Выходы — `D:\AI\log\urn\kilo\3d_battle\`. Отчёт батла — `D:\AI\log\reports\REPORT_3D_battle_DeepSeek_2026-12-17.md`. Тесты plm_reader (зелёные на 18.12.2026): `test_v195_names.py`, `test_links_channels.py`, `test_mesh_builder_v247.py`, `test_mesh_codec_v247.py`.
