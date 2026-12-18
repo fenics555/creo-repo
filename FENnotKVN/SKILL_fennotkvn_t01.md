@@ -23,6 +23,7 @@ T01 = туннель `sing-box 1.14` для IP-блокируемых площа
 - `build_dns()`: remote DoH `{type: https, detour: warp}`, `final: remote`, `strategy: ipv4_only` (было `prefer_ipv4` — при DNS-блоке IPv6-попытки только тормозят).
 - Правило: RU/локальные суффиксы → `local`.
 - Зачем: `www.instagram.com` на линии НЕ резолвится системным DNS → без секции `dns` production-проба (urllib через HTTP-прокси) падает ещё до соединения.
+- **ECH (18.12.2026):** ECH — свойство сайта (`ech` в HTTPS-RR), не движка; включается только при резолве через DoH. На линии DoH `1.1.1.1` работает; `crypto.cloudflare.com` отдаёт ech, `cloudflare.com` — нет. Не путать с локальной фрагментацией ClientHello в `winws` (это отдельный слой, см. `fennotkvn_transports` §4).
 
 ## 4. Guard типа outbound (маркер OUTBOUND_TYPE_GUARD_20261204)
 - `validate_outbound_type(kind)` — допустимы `wireguard/vless/trojan/shadowsocks`, иначе `ValueError("unknown outbound type: ...")`.
@@ -32,6 +33,7 @@ T01 = туннель `sing-box 1.14` для IP-блокируемых площа
 - Опора на `verified`-списки: `0xRadikal/Free-v2ray-Configs`, `Au1rxx/free-vpn-subscriptions`, `barry-far/V2ray-Config` (5 URL в `free_node_sources.json`).
 - Авто-парсинг нестабильных публичных подписок НЕ развиваем. Приоритет `VLESS + Reality`; Hysteria2 (UDP) на линии режется (~3% TCP-достижимых).
 - Порядок отбора: reality-first, затем shuffle; TCP-ping 2 c перед живой IG-пробой.
+- **Транспорты (18.12.2026, `fennotkvn_transports`):** Hysteria2/TUIC (QUIC) и AmneziaWG отсекать по транспорту — UDP:443 на линии фильтруется (UDP:53 отвечает, UDP:443 молчит), это не свойство узла. XHTTP/SplitHTTP требует `xray-core` (в `bin\` нет, sing-box 1.14 не умеет) — не строить на sing-box. Приоритет остаётся VLESS+Reality.
 
 ## 6. Живой стенд `D:\AI\tmp\probe_ab_live.py`
 - Назначение: проверить, что узел реально открывает Instagram (HTTP 200/301/302).

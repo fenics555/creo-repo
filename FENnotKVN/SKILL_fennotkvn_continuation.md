@@ -43,3 +43,11 @@ executor: Kilo
 ## 6. Связи
 - Технический T01: `FENnotKVN\SKILL_fennotkvn_t01.md`.
 - Поведение линии и источники: `FENnotKVN\SKILL_fennotkvn_findings.md`.
+
+## 7. Приоритеты после живой разведки 18.12.2026
+1. Реальный `settings/t02_config.json` — для WAF/страна (ChatGPT/OpenAI/Anthropic/DeepSeek 403); файл генерится импортом ключа T02, в чистом checkout отсутствует (норма, не баг).
+2. Подключить `winws2.exe` (профиль `engine:winws2`, `--lua-desync`/`--out-range`/`--payload`) — сейчас лежит без дела.
+3. Убрать дрейф `config.active_profile` (на диске `W01`, скиллы заявляют дефолт `AUTO`).
+4. Дополнить `list-youtube.txt` hostlist W01/W02 доменами `twitch.tv`, `soundcloud.com`, `discord.com` (SNI drop/RST), а `googlevideo` не считать blackhole.
+5. Заменить статичный `probes_top.json` в AUTO на `rule_set`/geosite; РФ/видео — `direct`.
+6. Метод замера линии — `fennotkvn_line_probe`; выбор транспорта — `fennotkvn_transports`.

@@ -120,7 +120,7 @@ date: 30.11.2026
 - **Трейлы (`Трейлы\`):** `Трейлы\SKILL_trails_index.md` (журнал сессий Creo `TRAIL_JOURNAL.md`).
 - **Локальные модели (узел `LLM\`, плоский):** `LLM\SKILL_llm_ollama_index.md` (**critical**, раннер Ollama), `LLM\SKILL_llm_ollama_answer_measurement.md`, `LLM\SKILL_llm_ollama_answer_vs_thinking.md`, `LLM\SKILL_llm_ollama_num_predict_for_reasoning_models.md`, `LLM\SKILL_llm_ollama_vram_orphan_runners.md`, `LLM\SKILL_llm_ollama_model_size_and_arch_selection.md`; Strata — `LLM\SKILL_llm_strata_index.md`, `LLM\SKILL_llm_strata_revive.md`. (Папки `OLAMA\` и `Strata\` ликвидированы 09.12.2026.)
 - **Проектирование промптов (`PROMPT\`):** `PROMPT\SKILL_prompt_index.md` (указатель правил проектирования промптов); также `PROMPT\SKILL_prompt_rules_edit_loop_ai.md` (правила правки промптов/правил ИИ).
-- **DPI-обход (`FENnotKVN\`):** `FENnotKVN\SKILL_fennotkvn_index.md` (архитектура 3 ОС, движки ciadpi/winws, формат strategies.json, маркер NEED_ENGINE_UPDATE); находки — `FENnotKVN\SKILL_fennotkvn_findings.md` (свободные туннели, поведение линии, аудит).
+- **DPI-обход (`FENnotKVN\`):** `FENnotKVN\SKILL_fennotkvn_index.md` (архитектура 3 ОС, движки ciadpi/winws, формат strategies.json, маркер NEED_ENGINE_UPDATE); находки — `FENnotKVN\SKILL_fennotkvn_findings.md` (свободные туннели, поведение линии, аудит); T01/туннель — `FENnotKVN\SKILL_fennotkvn_t01.md`; грабли — `FENnotKVN\SKILL_fennotkvn_grabli.md`; продолжение — `FENnotKVN\SKILL_fennotkvn_continuation.md`; живой замер линии — `FENnotKVN\SKILL_fennotkvn_line_probe.md`; матрица транспортов 2026 — `FENnotKVN\SKILL_fennotkvn_transports.md`.
 
 ---
 
@@ -154,6 +154,7 @@ date: 30.11.2026
 6. **Проба (Probe):** как проверить, что скилл или инструмент работает (тесты/проверки).
 7. **Указатель (Pointer):** если файл перенесен, по старому пути оставляется указатель в одну строку; дублирование тела запрещено.
 8. **Связи (Related):** задать вопрос «знание из какого скилла **меняет решение здесь**?»; раздел связей появляется **только если ответ есть** (по наличию, не по квоте); предусловия и границы — в голове файла после паспорта, родственные — в хвосте. Формат и критерий — `agents\SKILL_authoring_standard.md`, «Паттерн 4» (не дублируется здесь).
+9. **Накопление знаний:** при отсутствии нужного скилла, его неточности или появлении новых фактов/методов в работе **ОБЯЗАТЕЛЬНО** включить в итог/эстафету список предложений (создать/обновить `SKILL_*.md` + суть); сама правка — только после прямого разрешения владельца.
 
 ## Запланировано / Архив (файла нет)
 

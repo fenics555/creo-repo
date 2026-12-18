@@ -22,6 +22,7 @@ executor: Kilo
 - Теги: `with_quic`, `with_utls`, `with_wireguard` → поддержаны hysteria2/tuic/reality/utls/wireguard.
 - Hysteria2 outbound: `obfs` salamander/gecko, `realm`, `disable_chrome_parrot`, `up/down_mbps`, `hop_interval`.
 - AmneziaWG в mainline НЕ поддержан (форки: LxBox/Mihomo; клиенты wgtunnel).
+- ФАКТ 18.12.2026: боевая сборка — `sing-box 1.14.7` (`go1.26.11`), `ciadpi 17.3`; `winws.exe` версия НЕТ ДАННЫХ без элевации; `winws2.exe` лежит, но engine `winws2` не подключён ни одним профилем (см. `fennotkvn_transports`).
 - Схема проекта (`warp_gen.build_singbox`): `endpoints`+`peers` (wg 1.13+), `action: bypass`, `tls.reality`/`tls.utls`; inbound mixed 1080.
 
 ## 3. Поведение линии (ФАКТ, живой опыт 04.12)
@@ -70,3 +71,19 @@ executor: Kilo
 - **РЕАЛЬНОСТЬ УЗЛОВ (ФАКТ 04.12):** контроль (direct) `example.com` = HTTP 200 (0.13s) — стенд/линия живы. Но по свободным узлам **0/24** (`reality 6`, `vless_tls 6`, `trojan 6`, `ss 6`) открыли `example.com`; production-автоподбор — 0/25 reality. Порт TCP открыт (375 reality «alive»), но туннель не поднимается. Вывод: свободные публичные узлы на линии сейчас НЕ работают (мертвы или DPI режет proxy-хендшейк). Для Instagram нужен свой ключ (`vless://`/`trojan://`) через «Ключ / Ссылка T01».
 - **Зависание окна (исправлено, 05.12):** автоподбор T01 (`fetch_free_tunnel_node`, теперь ~2–4 мин) выполнялся СИНХРОННО в UI-потоке Tk → окно «не отвечает» + осиротевший `sing-box` (`ig_check_config.json`, порт 1082). Фикс: `t01_auto`/`start` — подбор в фоновом потоке, UI-обновления через `root.after` (`T01_ASYNC_FETCH_20261205`); `rest` префильтруется только при нехватке reality; строка статуса и карточка показывают «Включается туннель, ждите…» с прогрессом, чтобы не выглядело зависанием.
 - **Режимы в UI (05.12, Windows+Android):** под планетой/в статусе — имя режима, а не «Остановлено»: Windows `_mode_name()` → «Туннель активен • Профиль T01» / «DPI-защита активна • Профиль W01», индикатор «Туннель/DPI-защита: PID …» (`MODE_LABEL_20261205`), после автоподбора — «Туннель готов • Профиль T01 — нажмите СТАРТ»; Android `status_protecting` = «Защита активна • <стратегия>» / `status_stopped` = «Остановлено» + пульсация кнопки (`startPulse`/`stopPulse`) при активной защите. Android-туннеля T01 нет (только ciadpi C02/C03).
+
+## 11. Живая карта линии 18.12.2026 (метод — `line_probe`, замер 5–7 с/пробу)
+- **UDP/443 (QUIC) фильтруется глобально:** UDP:53 к `1.1.1.1`/`8.8.8.8` отвечает (2 A), а UDP:443 к `1.1.1.1`, `8.8.8.8`, Google, Cloudflare — все TIMEOUT. Вывод: Hysteria2/TUIC/AmneziaWG на линии **неприменимы по транспорту**.
+- **SNI-DPI двоякий:** тихий drop после ClientHello (TLS висит 7 с) — `youtube.com`, `googlevideo`, `redirector.googlevideo`, `i.ytimg`, `instagram`, `facebook`, `x.com`, `discord`, `whatsapp`; активная RST-инъекция (~0.1 с) — `www.youtube.com`, `soundcloud.com`.
+- **DNS-фильтр только у Meta:** `www.instagram.com`, `www.facebook.com`, `web/www.whatsapp.com` — системный DNS не даёт IP, DoH даёт (`SYS_FAIL_DOH_OK`). Обычные CDN `DIFF` (система vs DoH) — гео, не блок.
+- **Telegram (web):** TCP:443 timeout на `149.154.167.99` = **IP/ASN-блок**, winws не поможет — только туннель.
+- **Доступны напрямую (TLS+HTTP без обхода):** `twitch.tv` 301, `open.spotify.com` 302, `threads.net` 301.
+- **DoH на линии работает** через `1.1.1.1`; **ECH** отдаёт `crypto.cloudflare.com`, `cloudflare.com` — нет.
+
+## 12. googlevideo — SNI-drop, НЕ IP-blackhole (опровержение старого §2 probes_top)
+- ФАКТ 18.12.2026: `googlevideo.com`/`redirector.googlevideo.com` — **TCP connect OK**, обрыв на TLS (timeout 7 с). Это SNI-drop, а не blackhole IP.
+- Следствие: запись `probes_top.json` «IP-блоковка, fake-tls не помогает — только туннель» **устарела**; `googlevideo` в `list-youtube.txt` покрывается `winws` fake-tls.
+
+## 13. ИИ-платформы: 403 = WAF/страна, не DPI
+- ФАКТ: TLS OK у всех; `chatgpt.com`/`api.openai.com`/`api.anthropic.com`/`chat.deepseek.com` → **HTTP 403** (Cloudflare/WAF/страна), `claude.ai` 302, `gemini.google.com`/`chat.qwen.ai`/`github.com`/`huggingface.co` → **200**.
+- Вывод: транспортно ИИ не блокированы; лечится **T02** (смена страны выхода), а не winws. Подробности выбора — `fennotkvn_transports` §3.

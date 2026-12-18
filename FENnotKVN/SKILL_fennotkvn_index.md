@@ -111,3 +111,11 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 - Архитектура: гибрид `AUTO` (W01 + sing-box `tunnel_only` + PAC по T01), быстрый DPI `W01`, туннель `T01` по ключу; `bypass_ru` + экономия трафика; трей/автозапуск; Android (ciadpi + задел libbox) и iOS (SwiftUI-каркас).
 - **Грабли проекта — `FENnotKVN\SKILL_fennotkvn_grabli.md`.**
 - Релизы `dist\`: `FENnotKVN-debug.apk`, `FENnotKVN_Portable\`, `FENnotKVN_iOS_src.zip`; тесты 81/81 PASS.
+
+## 24. Живая карта линии (18.12.2026, метод — `SKILL_fennotkvn_line_probe.md`)
+- **UDP/443 (QUIC) фильтруется** (UDP:53 отвечает, UDP:443 молчит) → Hysteria2/TUIC/AmneziaWG по транспорту не применимы.
+- **SNI-DPI:** drop после ClientHello (YouTube/googlevideo/Meta/X/Discord/WhatsApp) и RST ~0.1 с (www.youtube, SoundCloud).
+- **Meta DNS-фильтр** (instagram/facebook/whatsapp: система не резолвит, DoH резолвит); **Telegram web — IP/ASN-блок** (TCP timeout).
+- **ИИ:** транспортно доступны, `403` = WAF/страна (T02), `gemini/qwen/github/hf` — 200.
+- **ECH:** DoH `1.1.1.1` работает; `crypto.cloudflare.com`=ech.
+- **Расхождения:** `config.active_profile="W01"` vs дефолт `AUTO` в скиллах; `winws2.exe` не используется; `T02` без `settings/t02_config.json` (генерится импортом — норма). Транспорты — `SKILL_fennotkvn_transports.md`; грабли — `SKILL_fennotkvn_grabli.md` §10.
