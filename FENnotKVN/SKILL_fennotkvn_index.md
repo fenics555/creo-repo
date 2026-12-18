@@ -119,3 +119,12 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 - **ИИ:** транспортно доступны, `403` = WAF/страна (T02), `gemini/qwen/github/hf` — 200.
 - **ECH:** DoH `1.1.1.1` работает; `crypto.cloudflare.com`=ech.
 - **Расхождения:** `config.active_profile="W01"` vs дефолт `AUTO` в скиллах; `winws2.exe` не используется; `T02` без `settings/t02_config.json` (генерится импортом — норма). Транспорты — `SKILL_fennotkvn_transports.md`; грабли — `SKILL_fennotkvn_grabli.md` §10.
+
+## 25. Реализация v2.0.0 (18.12.2026)
+- **Xray-core 26.11.9** установлен в `bin\xray.exe` (+ `geoip.dat`/`geosite.dat`); профиль **X01** (`engine:xray`, priority 2) для VLESS XHTTP/SplitHTTP/WS/gRPC; конфиг `settings/xray_config.json` генерирует `warp_gen.build_xray`; `xray run -test` → OK.
+- `warp_gen.py`: парсинг `anytls://`, `hy2://`/`hysteria2://`, `tuic://`; sing-box outbounds anytls/hysteria2/tuic; хелперы `wants_xray`/`build_xray`.
+- `strategies.json`: **W02_LUA** (`engine:winws2`, `--lua-desync`/`--hostlist-auto`), скрипты в `files\lua\` (zapret-lib/antidpi/auto/obfs).
+- `googlevideo` → прямой DPI (`W01/W02/W02_LUA`), не обязательный туннель (`FEN_V2_DIRECT_DPI_20261218`).
+- `line_diag.py` + GUI «Тест линии» / «Применить лучший режим под эту сеть»; `versions.json` = 2.0.0.
+- Тесты: **86/88 PASS** (2 admin-only сценария S2/S6 пропущены без элевации), S17 = 12/12 PASS.
+- Реализация/приёмка — `findings §15`, грабли — `grabli §11`.

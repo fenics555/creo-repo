@@ -62,3 +62,9 @@ T01 = туннель `sing-box 1.14` для IP-блокируемых площа
 - Android/iOS: каркас встроенного sing-box (`libbox.aar` / `Libbox.xcframework`) + диплинк-экспорт ссылки.
 - Умное разделение (`tunnel_only_ip_blocked`, True по умолчанию): в туннель только домены класса T01 (`load_t01_domains` из `probes_top.json`), остальное напрямую; `route.final="direct"` + outbound `direct`. RTT-замер `probe_instagram_rtt` → «Узел готов • N мс». Трей `pystray` + автозапуск `schtasks`.
 - Гибрид `AUTO` (`start_hybrid`): W01 (DPI) всегда + `sing-box` `tunnel_only` при ключе + PAC по доменам T01 (`start_t01_pac_server`); стоп глушит оба процесса.
+
+## 11. Xray и мульти-протокол (18.12.2026, v2.0.0)
+- **Xray-core 26.11.9** (`bin\xray.exe`): если вставлена `vless://...type=xhttp|splithttp|ws|grpc`, `warp_gen.wants_xray` → нативный `settings\xray_config.json` (`build_xray`: socks inbound :1080 + sniffing, streamSettings xhttp/ws/grpc/tls/reality, routing tunnel_only/bypass_ru, DoH `https+local://1.1.1.1`). GUI переключает профиль на **X01**; system proxy = 127.0.0.1:1080.
+- **VLESS Reality / TCP** остаётся на sing-box (T01/T02).
+- **sing-box 1.14.7** доп. outbounds: `anytls` (password+TLS), `hysteria2` (obfs/up/down/`alpn:h3`/insecure), `tuic` (uuid+password+`congestion_control`). Hysteria2/TUIC — только там, где UDP/QUIC открыт (на нашей линии UDP:443 режется).
+- **Xray `geoip:private` + `domain:` для RU** в routing; `xray -test` проходит (S17).

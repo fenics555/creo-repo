@@ -81,3 +81,11 @@ executor: Kilo
 - **`winws2.exe` не подключён:** файл лежит в `bin\`, но engine `winws2` не встречается в `strategies.json` — продвинутый `--lua-desync/--out-range/--payload` не задействован.
 - **`probes_top.json` устарел по googlevideo:** помечен «IP-blackhole», а живой замер 18.12.2026 = SNI-drop (TCP OK + TLS timeout) → fake-tls помогает (findings §12).
 - **UDP-транспорты:** UDP:443 на линии фильтруется (UDP:53 отвечает) — «не поднимается» Hysteria2/TUIC/AmneziaWG не лечить перебором узлов (`fennotkvn_transports`).
+
+## 11. Грабли v2.0 (18.12.2026)
+- **`winws2` без Lua не стартует.** `--lua-desync` требует `files\lua\zapret-lib.lua` + `zapret-antidpi.lua`; `fennotkvn_win.launch` проверяет `--lua-init=@...` и мягко пропускает профиль, если файла нет. Скрипты скачаны с `bol-van/zapret-win-bundle` (`zapret-winws\lua`).
+- **Xray socks inbound принимает и HTTP** — system proxy `127.0.0.1:1080` работает; но конфиг Xray иной, чем sing-box (`streamSettings`, не `outbounds[].tls`), не смешивать.
+- **UDP-транспорты (hy2/tuic) не «чинить» перебором** — на линии UDP:443 фильтруется; проверять `line_diag` UDP сначала.
+- **`line_diag` — отдельный модуль** (`windows\line_diag.py`), не импортирует tkinter/win; запускать в фоне через поток, результат — `root.after`.
+- **Кнопки GUI:** «Тест линии» и «Применить лучший режим» — отдельная строка `diagrow` (§9), не в общий `panel`.
+- **`xray.exe` в git не попадает** (`.gitignore: *.exe`) — на чистом checkout его кладут вручную из релиза; `geoip/geosite` коммитятся.

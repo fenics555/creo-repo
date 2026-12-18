@@ -96,3 +96,10 @@ executor: Kilo
 - **ECH:** апексы CDN `no_ech`; `ech` только у `crypto.cloudflare.com` (см. §3 t01).
 - **winws2:** 79 флагов, `--lua-desync/--out-range/--payload/--hostlist-auto`; классического `--dpi-desync` нет. **winws:** 115 флагов `--dpi-desync-*`. **sing-box 1.14.7:** есть anytls/shadowtls/hysteria2/tuic/naive/httpupgrade/ech; нет splithttp(0)/amnezia(0).
 - Вывод: локальный слой — `winws2`+lua; вход/выход — Reality/AnyTLS/ShadowTLS; CDN-фронтинг возможен (edge достижим), но XHTTP — только через отдельный `xray.exe`. Детали — `fennotkvn_transports` §9–10, `fennotkvn_entry_exit_architectures`.
+
+## 15. Реализация v2.0.0 и живая приёмка (18.12.2026)
+- **Xray-core 26.11.9** скачан с официального GitHub (`Xray-windows-64.zip`), `xray.exe` + `geoip.dat`/`geosite.dat` в `bin\`; `xray run -test` на XHTTP = `Configuration OK.`
+- **Генерация:** `warp_gen.build_xray` (X01) и `build_singbox` для anytls/hysteria2/tuic; `sing-box check` rc=0 для трёх.
+- **line_diag.py живой прогон:** 5.5 с, best=T01; youtube/googlevideo/instagram/x/discord=`sni_drop`, twitch/gemini/github=`ok`, telegram=`ip_block`, chatgpt=`waf`; DoH google/cloudflare=True; UDP53=REPLY/UDP443=TIMEOUT; CDN 4/4 TLS1.3; ipv6=False; ech=ech.
+- **Тесты:** 86/88 PASS; 2 FAIL — admin-only S2/S6 (`not admin`), не связаны с кодом; S17 = 12/12 PASS.
+- Git: `D:\AI\tools` commit `96f89c6`; push заблокирован pre-push хуком на `plm_reader/ui/plm/widget3d.js` (чужая нога), затем хук обновлён владельцем — push `e72ebc3..96f89c6`.

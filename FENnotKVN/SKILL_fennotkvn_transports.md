@@ -68,3 +68,9 @@ executor: Kilo
 - **winws2.exe — 79 длинных флагов:** `--lua-desync`,`--lua-init`,`--lua-gc`,`--out-range`,`--in-range`,`--payload`,`--payload-disable`,`--hostlist-auto*`(fail-threshold/time/incoming/retrans),`--filter-l7/l4/l3`,`--ipset`,`--reasm-disable`,`--intercept`,`--ctrack-*`,`--wf-*`. Классического `--dpi-desync` НЕТ — winws2 работает на Lua-модели (zapret2).
 - **winws.exe — 115 флагов** `--dpi-desync-*` (fake-tls/fake-quic/multisplit/seqovl/split-pos/fooling/autottl/ttl/dup/ipfrag/udplen) — «классика» уже подключена (W01/W02).
 - **Следствие:** локальный слой без VPS усиливается переходом на `winws2`+lua; XHTTP/AmneziaWG не строить без отдельного бинарника.
+
+## 11. xray-core как движок X01 (18.12.2026, ФАКТ)
+- Установлен **Xray-core 26.11.9** (`bin\xray.exe`, `geoip.dat`, `geosite.dat`); профиль **X01** (`engine:xray`, priority 2): VLESS XHTTP/SplitHTTP/WS/gRPC, нативный `settings\xray_config.json`.
+- **Кому какой движок:** Reality/TCP/AnyTLS/Hy2/TUIC → sing-box (T01/T02); XHTTP/SplitHTTP/WS/gRPC → xray (X01); SNI-фрагментация → winws/winws2.
+- **winws2 + Lua:** скрипты `files\lua\` (zapret-lib/antidpi/auto/obfs) обязательны для `--lua-desync`; без них профиль W02_LUA не запускается (guard в `fennotkvn_win.launch`).
+- Синтаксис winws2 из официального `preset2_example.cmd`: `--lua-init=@files/lua/zapret-lib.lua`, `--blob=quic_google=@files/quic_initial_www_google_com.bin`, `--filter-l7=tls`, `--lua-desync=fake:...:tls_mod=...`.

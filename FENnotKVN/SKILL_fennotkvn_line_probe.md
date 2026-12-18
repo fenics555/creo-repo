@@ -62,3 +62,9 @@ executor: Kilo
 - **DoQ (UDP/853):** UDP-проба к `8.8.8.8`/`9.9.9.9:853`; сравнивать с `udp53=REPLY` — TIMEOUT = DoQ фильтруется.
 - **Возможности бинарников:** искать ASCII-токены (`re.finditer(rb"--[a-z0-9][a-z0-9\-]{2,30}")`) и подстроки (`lua-desync`, `dpi-desync`, `splithttp`, `amnezia`); НЕ запускать `winws/winws2 --help` (требуют элевации — `ResourceUnavailable`).
 - **Правило:** если `winws --version` даёт `requires elevation` — версию не выдумывать, писать «НЕТ ДАННЫХ (нужна элевация)», а возможности брать из флагов бинарника.
+
+## 9. Модуль `line_diag.py` (18.12.2026, v2.0.0)
+- Реализован `windows\line_diag.py`: `run_probe()` — параллельный (ThreadPool), offline-safe, ~3–6 с; возвращает `services/cdn/doh/udp/ipv6/ech/best_mode`.
+- `best_mode()`: `ip_block|dns_filter -> T01`, `sni_drop|sni_rst -> W02_LUA`, `waf -> T02`, иначе `W01`; QUIC-транспорты не рекомендует при `udp443=TIMEOUT`.
+- GUI: кнопка «Тест линии» (фон) + окно-таблица + «Применить лучший режим под эту сеть» (ставит id в Combobox).
+- Живой эталон 18.12: 5.5 с, best=T01; 5×`sni_drop`, 3×`ok`, 1×`ip_block`, 1×`waf`.
