@@ -54,3 +54,11 @@ executor: Kilo
 
 ## 7. Связи
 Знание из `fennotkvn_transports` меняет выбор слоя обхода; из `fennotkvn_findings` — эталонные ожидания замера.
+
+## 8. Расширенные методы (18.12.2026)
+- **IPv6:** `socket(AF_INET6).connect((host,443,0,0))` к `2001:4860:4860::8888`/`2606:4700:4700::1111`; локальный v6 — `socket(AF_INET6,UDP).connect((...,53))` → `getsockname()[0]`. Ошибка `OSError` = нет маршрута/адреса.
+- **CDN TLS1.3:** `SSLContext.minimum_version=TLSv1_3`, `wrap_socket(server_hostname=...)` к Cloudflare/Fastly/Gcore/Akamai/AWS; OK/TIMEOUT/RST.
+- **DoH (универсально):** POST DNS-wire (`application/dns-message`) на `/dns-query`, ответ читать `answers=(data[6]<<8)|data[7]`; JSON (`application/dns-json`) — только для ECH (`type=HTTPS`).
+- **DoQ (UDP/853):** UDP-проба к `8.8.8.8`/`9.9.9.9:853`; сравнивать с `udp53=REPLY` — TIMEOUT = DoQ фильтруется.
+- **Возможности бинарников:** искать ASCII-токены (`re.finditer(rb"--[a-z0-9][a-z0-9\-]{2,30}")`) и подстроки (`lua-desync`, `dpi-desync`, `splithttp`, `amnezia`); НЕ запускать `winws/winws2 --help` (требуют элевации — `ResourceUnavailable`).
+- **Правило:** если `winws --version` даёт `requires elevation` — версию не выдумывать, писать «НЕТ ДАННЫХ (нужна элевация)», а возможности брать из флагов бинарника.

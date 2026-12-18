@@ -87,3 +87,12 @@ executor: Kilo
 ## 13. ИИ-платформы: 403 = WAF/страна, не DPI
 - ФАКТ: TLS OK у всех; `chatgpt.com`/`api.openai.com`/`api.anthropic.com`/`chat.deepseek.com` → **HTTP 403** (Cloudflare/WAF/страна), `claude.ai` 302, `gemini.google.com`/`chat.qwen.ai`/`github.com`/`huggingface.co` → **200**.
 - Вывод: транспортно ИИ не блокированы; лечится **T02** (смена страны выхода), а не winws. Подробности выбора — `fennotkvn_transports` §3.
+
+## 14. Живой research-замер 18.12.2026 (IPv6/CDN/DoH/DoQ/движки)
+- **IPv6 недоступен:** `local_v6=None`; `2001:4860:4860::8888`, `2606:4700:4700::1111`, `::1001` → `OSError` (нет маршрута). IPv6-обход неприменим.
+- **CDN TLS1.3 достижим:** Cloudflare `104.16.133.229` 0.07с, Fastly `146.75.117.57` 0.11с, Gcore `92.223.84.84` 0.06с, Akamai `23.216.134.139` 0.11с — OK; `aws.amazon.com` `13.33.235.119` TIMEOUT (SNI-блок или не-edge).
+- **DoH:** `dns.google`, `cloudflare-dns.com`, `dns.adguard-dns.com`, `doh.sb` — OK (2 A); `dns.quad9.net` — HTTPError.
+- **DoQ (UDP/853):** google/quad9 = TIMEOUT при живом udp53 → DNS-over-QUIC на линии режется (как и весь UDP, кроме 53).
+- **ECH:** апексы CDN `no_ech`; `ech` только у `crypto.cloudflare.com` (см. §3 t01).
+- **winws2:** 79 флагов, `--lua-desync/--out-range/--payload/--hostlist-auto`; классического `--dpi-desync` нет. **winws:** 115 флагов `--dpi-desync-*`. **sing-box 1.14.7:** есть anytls/shadowtls/hysteria2/tuic/naive/httpupgrade/ech; нет splithttp(0)/amnezia(0).
+- Вывод: локальный слой — `winws2`+lua; вход/выход — Reality/AnyTLS/ShadowTLS; CDN-фронтинг возможен (edge достижим), но XHTTP — только через отдельный `xray.exe`. Детали — `fennotkvn_transports` §9–10, `fennotkvn_entry_exit_architectures`.

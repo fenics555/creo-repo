@@ -51,3 +51,20 @@ executor: Kilo
 
 ## 8. Связи
 `fennotkvn_line_probe` (тип блокировки) задаёт строку таблицы §3; `fennotkvn_t01` — как собрать выбранный транспорт.
+
+## 9. Мировые протоколы 2025–2026 (что и против чего)
+> Уровень: ПРЕДПОЛОЖЕНИЕ (внешний веб-поиск недоступен — exa 403/docs JS), если не указано иное; поддержка движком — ФАКТ по бинарникам (§10).
+- **VLESS+Reality** — стелс под чужой TLS 1.3 (X25519), без своего домена/сертификата; лучший против SNI-фильтров; поддержан sing-box (`tls.reality`+utls).
+- **VLESS+XHTTP (SplitHTTP)** — раздельные upload/download HTTP-потоки, дружит с CDN (Cloudflare); транспорт **Xray-core**, в sing-box НЕ поддержан (`splithttp`=0), `xray.exe` в `bin\` нет.
+- **Shadowsocks-2022 + ShadowTLS v3** — SS2022 со стенкой ShadowTLS (маскировка под реальный TLS-сайт); в sing-box строки `shadowtls`/`shadowsocks` присутствуют (поддержка вероятна).
+- **AnyTLS** — TLS-мультиплекс с маскировкой; в sing-box токен `anytls` обилен (843) — поддержан.
+- **NaïveProxy** — Chrome network stack (HTTP/2-3 CONNECT), максимально «как браузер»; тег сборки `with_naive_outbound` + токен `naive`.
+- **Trojan-Go / Cloak** — Trojan-over-TLS с мультиплексом; зрелые, но старее Reality по стелсу.
+- **AmneziaWG 1.5/2.0** — обфускация WG (junk Jc/Jmin/Jmax + кастомные H1–H4); против WG-DPI, но UDP на линии режется, а `amnezia` в sing-box отсутствует → на нашей линии не приоритет.
+- **Outline / Psiphon / MASQUE (HTTP/3)** — MASQUE/Outline на QUIC/UDP (на линии режется); Psiphon многотранспортный (резерв), но не как основной канал.
+
+## 10. Живая проверка движков 18.12.2026 (ФАКТ)
+- **sing-box 1.14.7 токены:** anytls 843, shadowtls 239, hysteria2 757, tuic 375, naive 242, httpupgrade 23, reality 166, utls 1776, ech 336, openvpn 2182, tor 7925, ssh 2160, shadowsocks 1050, vless 223, trojan 169, masque 8; **splithttp=0, amnezia=0**. Вывод: сильный арсенал TLS/Reality/AnyTLS/ShadowTLS; XHTTP и AmneziaWG — нет.
+- **winws2.exe — 79 длинных флагов:** `--lua-desync`,`--lua-init`,`--lua-gc`,`--out-range`,`--in-range`,`--payload`,`--payload-disable`,`--hostlist-auto*`(fail-threshold/time/incoming/retrans),`--filter-l7/l4/l3`,`--ipset`,`--reasm-disable`,`--intercept`,`--ctrack-*`,`--wf-*`. Классического `--dpi-desync` НЕТ — winws2 работает на Lua-модели (zapret2).
+- **winws.exe — 115 флагов** `--dpi-desync-*` (fake-tls/fake-quic/multisplit/seqovl/split-pos/fooling/autottl/ttl/dup/ipfrag/udplen) — «классика» уже подключена (W01/W02).
+- **Следствие:** локальный слой без VPS усиливается переходом на `winws2`+lua; XHTTP/AmneziaWG не строить без отдельного бинарника.
