@@ -128,7 +128,7 @@ executor: Kilo
 
 | Платформа | Точка входа | Input | Статус |
 |---|---|---|---|
-| DeepSeek | file-input в composer | `input[type=file]` (accept `.txt/.md`) | РАБОТАЕТ: `.txt`/`.md` читаются |
+| DeepSeek | file-input в composer | `input[type=file]` (accept `.txt/.md`; картинки — тем же input) | РАБОТАЕТ: `.txt`/`.md` читаются; PNG доходят как изображения и модель даёт визуальный вердикт (факт 18.12.2026, Раунд 18, sha256 e1811e03) |
 | Google AI Mode | `+` (aria «Добавьте файлы, инструменты и выберите модель») → menuitem «Добавить файлы» | после клика два input: только-картинки и общий `accept=""`; ставить в `input[type=file]:not([accept^="image"])` | РАБОТАЕТ: `.md` → ответ по содержимому |
 | Qwen | `div.mode-select-open[aria-label="Выбрать режим"]` (иконка addBold) → пункт «Загрузить вложение» | `input#filesUpload` (aria «Upload files», multiple, accept="") | UI сайта есть; через мост DOM-set + `change` **не регистрирует** (n=0) → пока текстовый fallback |
 | GigaChat | `input[type=file]` (accept `.txt/.md/.pdf/.docx`) | DOM-set | UNSUPPORTED (нужен клик по кнопке) |
@@ -152,6 +152,7 @@ executor: Kilo
 - Если файл не зарегистрирован — не выдавать отправку за «с файлом»: `ATTACHMENT_UNSUPPORTED` или текстовый fallback.
 - Подтверждение доставки — `content_present` (первичный пост-фактум, §2): ответ по содержимому файла; `editor_cleared` — вторичный, `send_ok` — не подтверждение.
 - Trusted-клик по «+»/menuitem — только через `withLease` (9/11 с, §2); `pierce` — при `shadow: closed` (Google) или когда в светлом DOM 0 совпадений (`content.js` `findNode`/`waitNode`).
+- **Прикрепление файлов и картинок через мост (проверено 18.12.2026):** `status` → `tab_select` целевой вкладки → `send_files --paths "p1;p2;p3"` (пути через `;`, ≤5 за отправку) → чипы в композере → `send --text_file <файл>` (текст; Enter отправляет сообщение вместе с чипами) → `read` → подтверждение по НОВОМУ sha256 ответа. НЕ использовать `--files` со `send` (ext-транспорт игнорирует). `set_ok` без leaf-чипа — не подтверждение; «Сервер занят» = не доставлено (повторить). Картинки читает vision-модель только при отправке одним сообщением с текстом; для текстовых моделей — `.txt`/`.md` или словесное описание.
 
 ### 2.6 Правила MV3-расширения (11.12.2026, SPEC `log\urn\cline\bridge_ext_battle\SPEC_bridge_mv3_extension.md`)
 - Установка — однократная ручная unpacked с публичным `key` в `manifest.json`; приватный `.pem` в репозиторий не кладётся.
