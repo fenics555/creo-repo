@@ -74,3 +74,4 @@ Android-приложение `D:\AI\tools\FENnotKVN\android\` — форк `io.g
 - `--mode phone`: adb install/am start, logcat без `FATAL EXCEPTION`, `tun0 mtu 1400`, `dumpsys connectivity` UnderlyingNetworks, private_dns_mode.
 - **ФАКТ:** `ciadpi -T/--timeout` принимает только целое (сек): `-T 2.5` → `invalid value: -T 2.5`; в M03/M04 исправлено на `-T 2`.
 - Живой прогон 18.12: **4/4 PASS**, APK 81 087 698 B; `TEST_ANDROID.bat` exit 0.
+- **Обновление поверх:** `versionCode=3 > 2`, пакет тот же `io.github.dovecoteescapee.byedpi`; APK подписан debug-ключом (`CN=Android Debug`, SHA-256 `5393…a568`). Установка поверх сохраняет данные (SharedPreferences: `dns_ip`, `ipv6_enable`, `bypass_ru`, `tunnel_profile`, `byedpi_cmd_args`), но только если прежняя сборка подписана ТЕМ ЖЕ debug-ключом; официальный release/другой ключ → `INSTALL_FAILED_UPDATE_INCOMPATIBLE` (нужен uninstall, данные теряются).
