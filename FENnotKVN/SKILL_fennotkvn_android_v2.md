@@ -1,0 +1,70 @@
+---
+name: fennotkvn-android-v2
+system: FENnotKVN
+description: Use when: Android FENnotKVN v2.0 — сборка/тесты на ПК без AVD (Robolectric/Mockito, JDK17), byedpi+VpnService (MTU, NetworkCallback, DNS/IPv6), мульти-протокол через libbox.aar / AndroidLibXrayLite (XHTTP), баттл-проверки DeepSeek.
+when: FENnotKVN Android, android/, MainActivity.kt, ByeDpiVpnService.kt, libbox.aar, libv2ray, XHTTP, anytls, hysteria2, tuic, Robolectric, ShadowVpnService, gradlew, JDK17, MTU, NetworkCallback, setUnderlyingNetworks, DeepSeek battle
+priority: high
+date: 18.12.2026
+executor: Kilo
+---
+# FENnotKVN — Android v2.0 (проект + ПК-тесты + баттл)
+
+> Закон `.clinerules`; индекс `SKILL_fennotkvn_index.md`; грабли `SKILL_fennotkvn_grabli.md`; замер линии `SKILL_fennotkvn_line_probe.md`; транспорты `SKILL_fennotkvn_transports.md`.
+
+## 1. Домен
+Android-приложение `D:\AI\tools\FENnotKVN\android\` — форк `io.github.dovecoteescapee.byedpi`: локальный DPI (`byedpi`/ciadpi через JNI) + встроенный sing-box (`libbox.aar`) для T01/T02; цель v2.0 — мобильные сети РФ, мульти-протокол и встроенный «Тест линии» с автоподбором.
+
+## 2. Факты проекта (18.12.2026)
+- `app/build.gradle.kts`: namespace/applicationId `io.github.dovecoteescapee.byedpi`, compileSdk 34, minSdk 21, target 34, versionName 1.0.1; AGP 8.3.0, Kotlin 1.9.22; CMake 3.22.1 (NDK), jniLibs hev-socks5-tunnel.
+- Ключевые файлы: `activities/MainActivity.kt` (20.8 KB, `StrategyAutoSelector`, `checkStrategies`), `services/ByeDpiVpnService.kt` (12.5 KB), `core/TProxyService.kt`, `core/SingBoxConfig.kt` (11.6 KB, vless/trojan/wireguard), `diag/LineDiag.kt` (новый v2), `app/libs/libbox.aar` (63 MB, sing-box 1.14).
+- `assets/strategies.json`: только engine=ciadpi (C01–C05, P06–P10), P08 уже использует `--auto torst`.
+- `ByeDpiVpnService.startTun2Socks`: tun2socks `mtu: 8500` (внутренний буфер hev), `socks5.udp: udp`; `createBuilder` НЕ вызывает `setMtu`.
+- `createBuilder`: addAddress 10.10.10.10/32, addRoute 0.0.0.0/0, excludeRoute 10/8,172.16/12,192.168/16 (API 33+), addDnsServer(dns IP), addDisallowedApplication.
+
+## 3. ПК-тесты без AVD (ФАКТ)
+- На ПК только JDK 25 → AGP 8.3/Gradle 8.4 падают (`BUILD FAILED ... 25.0.4`). Нужен **JDK 17**: `D:\AI\tmp\temurin17\jdk-17.0.21.1+2` (Temurin 17.0.21.1, скачан с Adoptium).
+- Команда тестов: `gradlew.bat -Dorg.gradle.java.home=D:\AI\tmp\temurin17\jdk-17.0.21.1+2 :app:testDebugUnitTest --no-daemon --console=plain` → BUILD SUCCESSFUL (compileDebugKotlin проходит).
+- Сборка: `:app:assembleDebug`; инструментальные — `:app:connectedDebugAndroidTest` (нужен AVD/телефон).
+- **Robolectric 4.11.1**: `javap shadows-framework` → `ShadowVpnService` содержит ТОЛЬКО `prepare(Context)`, `setPrepareResult`, `protect`, `reset`; **VpnService.Builder (setMtu/addRoute/excludeRoute/addDnsServer/addAddress) не шэдоуится**. Проверка — рефакторинг в `internal fun applyVpnConfig(builder,...)` + Mockito-мок Builder (mockito-core/mockito-inline).
+- `NetworkCallback`: `ShadowConnectivityManager.getNetworkCallbacks()`, ручной `onAvailable/onLost`; `setUnderlyingNetworks` — мок/spy VpnService или `NetworkMonitor(vpnService)`.
+- `tun2socks` на JVM не проверить (нет TUN) — только сборка конфигурации и факт вызова нативного старта; реальный туннель — телефон/эмулятор (AVD запускает владелец, не агент: grabli §5).
+- `gradlew --no-daemon` обязателен: daemon падал `BindException: Address already in use` (FileLockCommunicator).
+
+## 4. Мульти-протокол на Android (ФАКТ/ПРЕДПОЛОЖЕНИЕ)
+- `libbox.aar` = sing-box 1.14 (README_libbox). API подтверждён `javap`: `io.nekohasekai.libbox.Libbox`, `PlatformInterface.openTun(TunOptions): int`, `BoxService.start()/close()`. anytls/hy2/tuic в sing-box 1.14 есть (бинарные токены), при полной сборке libbox принимает эти outbounds — ПРЕДПОЛОЖЕНИЕ, проверить `Libbox.newService()` на unknown outbound.
+- `openTun` вызывается только при наличии `tun` inbound в конфиге; иначе VPN-слот не занимается.
+- **XHTTP/SplitHTTP в sing-box 1.14 НЕТ** (`splithttp=0`); нужен отдельный `AndroidLibXrayLite` (`libv2ray.aar`, `InitCoreEnv`, `NewCoreController`, `StartLoop(config, tunFd)`). Один VPN-слот: TUN держит один движок, второй — SOCKS (вариант A: libbox TUN + libxray SOCKS; предпочтительно).
+
+## 5. Настройки VpnService (согласовано)
+- **MTU 1400** явно в `createBuilder` (`setMtu(1400)`), fallback 1280; `mtu: 8500` в tun2socks — внутренний буфер, не путать.
+- **NetworkCallback**: `registerDefaultNetworkCallback` (API 24+) → `setUnderlyingNetworks(arrayOf(network))` на onAvailable, `null` на onLost; unregister при остановке; permission `CHANGE_NETWORK_STATE`.
+- **DNS**: `VpnService.Builder.addDnsServer` принимает только IP, не DoH/DoT URL. DoH — в sing-box `dns`/tun2socks, не в Builder. Защита от утечек: DNS внутри туннеля, `addDisallowedApplication` для своего пакета.
+- **IPv6**: по умолчанию выключен (на линии РФ IPv6 часто нет); при включении — `addAddress fd00::1/128` + `addRoute ::/0`, иначе утечки.
+
+## 6. Баттл с DeepSeek — проверенные тезисы
+- R1: mtu 8500/нет setMtu, StrategyAutoSelector, DNS 1.1.1.1, addDisallowedApplication, udp:udp — ПОДТВЕРЖДЕНО. `-q/--block-quic` — ОПРОВЕРГНУТО (`-q=--disoob`, блок UDP = `-U/--no-udp`). `--split-tls-record` — ОПРОВЕРГНУТО (нет флага). `--proto/--pf/--udp-fake` — ПОДТВЕРЖДЕНО.
+- R2: план Android line_diag (coroutines, Network.getByName, SSLSocket+SNIHostName, DatagramSocket, PortUnreachable) — ПОДТВЕРЖДЕНО как стандартные API.
+- R3: Robolectric не покрывает Builder (javap) — ПОДТВЕРЖДЕНО; Mockito-рефакторинг — верно.
+- R4: libbox API/openTun — ПОДТВЕРЖДЕНО (javap); XHTTP только через libv2ray — ПОДТВЕРЖДЕНО (sing-box splithttp=0).
+- Формат баттла: 1 вопрос за сообщение, каждый ответ с вердиктом; при NO_POST_FACTUM — повтор отправки; pult 11520 при PULT_UNAVAILABLE — перезапустить `python -X utf8 bridge_http.py`.
+
+## 7. Крах-протокол
+- Сборка падает на `25.0.4` → задать `-Dorg.gradle.java.home=<Temurin17>`.
+- Gradle daemon `BindException` → `--no-daemon`, `gradlew --stop`.
+- Robolectric `VpnService.Builder` NPE/пустые вызовы → рефакторинг в internal-функцию + Mockito.
+- `libbox` unknown outbound → AAR собран без тега; пересобрать или не использовать протокол.
+- XHTTP `unknown transport type` → нужен libv2ray.aar (Xray), не libbox.
+- Не запускать два движка с `tun` inbound одновременно (второй отзовёт VPN).
+
+## 8. Связи
+`fennotkvn_grabli` §5 (AVD не запускать агенту), `fennotkvn_line_probe` (алгоритм зондов), `fennotkvn_transports` (какой движок), `IDE\SKILL_ide_chrome_bridge` (баттл).
+
+## 9. Баттл R5–R10 и реализация v2.0 (18.12.2026)
+- R5: `VpnService.Builder.addDnsServer` принимает только числовой IP — ПОДТВЕРЖДЕНО; `dns_mode`/`dns_address`/`hijack-dns` есть в sing-box 1.14.7 (сканирование бинарника: 1/1/2) — ПОДТВЕРЖДЕНО. DoH — в sing-box/`hev mapdns`, не в Builder.
+- R6: нет IPv6-адреса/маршрута/DNS → Android блокирует IPv6 (fail-closed) — ПОДТВЕРЖДЕНО; текущий `ipv6_enable=false` корректен.
+- R7: `setMtu` не вызывается; `mtu:8500` — буфер hev, не MTU TUN; дефолт Android 1500; GTP-U съедает запас → **1400** (fallback 1280) — ПОДТВЕРЖДЕНО (код+docs); конкретное 1408 — ПРЕДПОЛОЖЕНИЕ.
+- R8: в VPN default network = сам VPN; underlying ищется `NetworkRequest` с `NET_CAPABILITY_NOT_VPN`; callback снимать при stop — ПОДТВЕРЖДЕНО (docs).
+- R9: флаги ciadpi реальны, но `-A ssl_err`, `-A torst,sid_inv,alert`, `-Q 1` — ОПРОВЕРГНУТО (help: `-A <t,r,s,n>`, `-Q rand|orig|msize`); в пресетах использовать безопасное подмножество (`-A t,r,s`, без `-Q 1`).
+- R10: ПК-схема: Robolectric UI (ShadowRadioGroup/ShadowLooper) + чистый `bestMode` + `sing-box check`/`ciadpi --help` + adb-скрипт.
+- **Реализовано:** `diag/LineDiag.kt` (DNS/TCP/TLS/UDP/IPv6, `bestMode`→C02/M01/T01/T02), `core/VpnTuning.kt` (TUN_MTU 1400), `core/NetworkMonitor.kt` (NOT_VPN), `setMtu(1400)` + start/stop монитора в ByeDpiVpnService, `CHANGE_NETWORK_STATE`/`ACCESS_NETWORK_STATE`, anytls/hy2/tuic в `SingBoxConfig`, пресеты M01–M05, кнопка «Тест линии» + автовыбор режима, `test_phone_adb.bat`, JDK17 закреплён в `gradle.properties`.
+- **Проверка:** `:app:testDebugUnitTest :app:assembleDebug --no-daemon` → **BUILD SUCCESSFUL**; APK `app-debug.apk` 81 034 217 B, `versionName=2.0.0`, `versionCode=3`, permissions INTERNET/ACCESS_NETWORK_STATE/CHANGE_NETWORK_STATE; `LineDiagTest` 7 тестов PASS.
