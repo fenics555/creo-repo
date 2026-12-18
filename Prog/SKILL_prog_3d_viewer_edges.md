@@ -54,6 +54,19 @@ s1 < 0 и s2 < 0      -> обе грани от камеры, не рисуем
 - Нет `gl.enable(gl.CULL_FACE)` — back-facing грани рисуются; на замкнутом теле они за front-гранями и потому закрыты, но на открытых поверхностях их рёбра проявятся. CULL_FACE — полезное дополнение.
 - Итог правила: **оба механизма дополняют друг друга** — per-frame depth-test для «за телом» + dihedral/smooth-group тест для «шов на видимой поверхности», и оба считаются в кадре.
 
-## 6. Повтор замера
+## 7. Итоговое решение батла (18.12.2026, раунды 8–11)
+- **Исправление моего тезиса:** «экспорт flat-shaded, smooth-групп нет» — опровергнуто: из 7632 групп flat (нормаль вершины == нормаль плоскости группы) 2031, smooth 5601 (`D:\AI\log\urn\kilo\3d_battle\flat_shading2.txt`). Per-vertex нормали есть и несут признак группы; `creaseAngle|smooth|convergenceAngle` по 12 файлам — 0 совпадений; `normalIndex` — 316 совпадений; mapping только по normalIndex (pin: points=186, normals=204).
+- normalIndex-тест shared-рёбер: 10787 shared, из них 3775 дают совпадающие нормали в общих вершинах = интра-групповые швы (их надо убирать); расхождение с geometric30 — 4273 (39.6%), на pin 236 facet-границ порог 30° скрыл ошибочно.
+- **Механизм (итог):**
+  1. build-time: читать `Normal` + `normalIndex`; в `lines` оставлять только **границы smooth-групп** (пропускать рёбра, где normalIndex совпадает в общих вершинах) — детерминировано, не зависит от ракурса;
+  2. per-frame: рисуем, если silhouette (`s1*s2 < 0`) или граница группы, и ребро не окклюзировано; `widget3d.js:52` DEPTH_TEST уже есть, порядок faces→lines (`:107–108`) правильный; `depthFunc`/`polygonOffset`/`CULL_FACE` в файле нет → для линий LEQUAL + bias ~5e-4;
+  3. dihedral 25–35° — только fallback, когда нормалей в данных нет;
+  4. `battle_render.py:39–47` привести к тому же критерию, иначе эталон и JS расходятся; wire mode (`widget3d.js:93–98`) — отдельный, по умолчанию выключен.
+- **Хранилище (факты):** `mesh_codec.py` — канала нормалей нет (decode: flag/bbox/n_verts/n_faces/n_lines/verts/faces/lines/colors/size, `:174–178`); `mesh_builder.py` store() пишет blob + счётчики (`:577–589`), `COLS` без нормалей (`:35–36`); Normal/normalIndex парсером не читается (0 совпадений). Признак группы требует правки парсера; при фильтрации на build-time формат S3D2 не меняется.
+- **Право владельца:** правки `mesh_builder.py` и `widget3d.js` не выполнены — ждут команды.
+- Субагенты направления (по `IDE\SKILL_ide_subagent_orchestration.md`): замеры выполняются субагентом по одному за ход; вход — один скрипт/файл, выход — строки фактов без выводов.
+
+## 8. Повтор замера
+
 
 Скрипты: `D:\AI\tmp\battle_view_switch.py`, `battle_view_dependence.py`, `battle_coplanar_measure.py`, `battle_dihedral_dist.py`, `battle_fact_test2.py`, `battle_render.py` (эталон рёбер). Выходы — `D:\AI\log\urn\kilo\3d_battle\`. Отчёт батла — `D:\AI\log\reports\REPORT_3D_battle_DeepSeek_2026-12-17.md`. Тесты plm_reader (зелёные на 18.12.2026): `test_v195_names.py`, `test_links_channels.py`, `test_mesh_builder_v247.py`, `test_mesh_codec_v247.py`.
