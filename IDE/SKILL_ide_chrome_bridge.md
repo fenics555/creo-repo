@@ -32,7 +32,7 @@ executor: Kilo
 | Платформа | Ввод | Ответ (читать) | Вложения |
 |---|---|---|---|
 | Google AI Mode (`google.com/search.*udm=50`) | `textarea.ITIRGe` | в диалоге — `.mZJni`; `.uMrZF` = заголовок чата (не ответ) | «+» (aria «Добавьте файлы…») → menuitem «Добавить файлы» → общий `input[type=file]` (accept=""); `.md` читается (живой тест: MANGO 8) |
-| DeepSeek (`chat.deepseek.com`) | `textarea._27c9245` (tracker=true) | `.ds-assistant-message-main-content` → `.ds-markdown` | file-input; `.txt` и `.md` читаются |
+| DeepSeek (`chat.deepseek.com`) | `textarea._27c9245` (tracker=true) | `.ds-assistant-message-main-content` → `.ds-markdown` | file-input; `.txt` и `.md` читаются; **PNG не доходят до модели** (живой факт 18.12.2026: 2 попытки, ответ — «нет во вложении»; визуальный вердикт только по описанию словами) |
 | Qwen (`chat.qwen.ai`) | `textarea.message-input-textarea`; модель: `[role="button"][aria-label="Select Model"]` → `.wms-list__name-text` «Qwen4-Max» (по умолчанию Qwen3.7-Plus) | `.response-message-content` / `.custom-qwen-markdown` | скрытый file-input без клика → `ATTACHMENT_UNSUPPORTED` |
 | GigaChat (`giga.chat`) | `textarea[placeholder*="Спросите ГигаЧат"]` | `[class*="MessageItem-styled__AssistantContent"]` (→ `ResponseTextSegmentRoot`) | сайт: accept `.txt/.md/.pdf/.docx`; мост: DOM-set → `ATTACHMENT_UNSUPPORTED` (нужен клик) |
 | Алиса AI (`alice.yandex.ru`) | `textarea[placeholder*="Спросите"]` | `.MarkdownText` (→ `.MessageBubble-Container_type_text:not(...from-user)`) | drag-drop `FileOverlay`, `input[type=file]` нет → `ATTACHMENT_UNSUPPORTED` |
@@ -40,7 +40,7 @@ executor: Kilo
 | Kimi (`kimi.com` / `kimi.moonshot.cn`) | `div.chat-input-editor[contenteditable="true"]` | **чат за логином**; кандидаты `[data-testid*="assistant"]` / `.segment-content .markdown` (live без аккаунта не подтверждено) | `input[type=file]` accept="" (все файлы), но чат недоступен без входа |
 
 **Факты диалога, пост-фактума и вложений (слово владельца 12.12.2026):**
-- Пост-фактум статуса `ok`: **`content_present` первичен и обязателен**, `editor_cleared` — вторичный (`extension/selectors.json` `confirmation_default`; §2). Подтверждение доставки вложения — `content_present` по содержимому ответа, а не `send_ok`.
+- Пост-фактум статуса `ok`: **`content_present` первичен и обязателен**, `editor_cleared` — вторичный (`extension/selectors.json` `confirmation_default`; §2). Подтверждение доставки вложения — `content_present` по содержимому ответа, а не `send_ok`. Пока задача не подтверждена ответом, `read` отвечает `DUPLICATE_SEND` (живой факт 18.12.2026); после ответа pending снимается.
 - Цикл 1 хода (канон — §5): 1 реплика → `read` ответа → проверка каждого тезиса советника по коду/диску → явный вердикт ДА/НЕТ с цитатами из кода (`файл:строка`) → следующая реплика. Пачки вопросов на несколько раундов вперёд запрещены.
 - `withLease`: deadline 9 с, TTL 11 с (`extension/background.js:21-22`).
 - Лимиты вложений: мост — 5 за отправку (`bridge_core.py:608`, `ATTACHMENT_TOO_MANY_FILES` при >5); платформы — DeepSeek 20 файлов до 100 МБ (`extension/selectors.json:61-62`), Google AI Mode 10 (`extension/selectors.json:73`). Больше 5 — пакетами с объявлением счёта (§2.2).

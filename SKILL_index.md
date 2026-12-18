@@ -92,7 +92,7 @@ date: 30.11.2026
   Master-Detail, визуальный редактор `settings.json`, `/plm/` ↔ `/`, `plm_chat_context`.
 - `Prog\SKILL_prog_plm_nav.md` — **high**, PLM Navigator P0–P2: `/api/plm/*`, локальная БД vs `Z:`,
   FTS5 `plm_search`, `occurrences`, `compare`, `plm_top_assemblies`, §docx (stdlib zipfile/OOXML).
-- `Prog\SKILL_prog_3d_viewer_edges.md` — **high**, 3D-плеер/S3D2 и рёбра: видимость считается per-frame в `draw()` (не запекается в `lines`), формула silhouette/crease/копланарный шов, пороги по замерам, цвета VRML и DEFAULT_RGB, грабли тестов и моста.
+- `Prog\SKILL_prog_3d_viewer_edges.md` — **high**, 3D-плеер/S3D3 и рёбра: видимость считается per-frame в `draw()` (не запекается в `lines`), формула silhouette/crease/копланарный шов, пороги по замерам, colors VRML и DEFAULT_RGB, грабли тестов и моста.
 - **Указатели в `Prog\` (1 строка):** `crash\SKILL_editor_too_large.md`, `IDE\SKILL_ide_local_agent_cline.md`. (`Prog\SKILL_prog_agent_protocol.md` — теперь тело протокола агента, перенесено из корня.)
 - **Команды запуска и консоли:** `Powershell\SKILL_powershell_index.md` (`SKILL_powershell_ps51_gotchas`, `SKILL_powershell_plm_reader_sync`), `Python\SKILL_python_index.md` (`SKILL_python_plm_reader_commands`).
 - `IDE\SKILL_ide_PLAN_AUTO.md` (исполнение утверждённого плана: baseline + CR, паспорт пункта, маршрутизатор ошибок, антипетля, развилки А/Б, ревью кода, релизный чек-лист с evidence; дополнение к SKILL_ide_handover.md.)
