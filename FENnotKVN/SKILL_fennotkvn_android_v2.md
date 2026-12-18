@@ -68,3 +68,9 @@ Android-приложение `D:\AI\tools\FENnotKVN\android\` — форк `io.g
 - R10: ПК-схема: Robolectric UI (ShadowRadioGroup/ShadowLooper) + чистый `bestMode` + `sing-box check`/`ciadpi --help` + adb-скрипт.
 - **Реализовано:** `diag/LineDiag.kt` (DNS/TCP/TLS/UDP/IPv6, `bestMode`→C02/M01/T01/T02), `core/VpnTuning.kt` (TUN_MTU 1400), `core/NetworkMonitor.kt` (NOT_VPN), `setMtu(1400)` + start/stop монитора в ByeDpiVpnService, `CHANGE_NETWORK_STATE`/`ACCESS_NETWORK_STATE`, anytls/hy2/tuic в `SingBoxConfig`, пресеты M01–M05, кнопка «Тест линии» + автовыбор режима, `test_phone_adb.bat`, JDK17 закреплён в `gradle.properties`.
 - **Проверка:** `:app:testDebugUnitTest :app:assembleDebug --no-daemon` → **BUILD SUCCESSFUL**; APK `app-debug.apk` 81 034 217 B, `versionName=2.0.0`, `versionCode=3`, permissions INTERNET/ACCESS_NETWORK_STATE/CHANGE_NETWORK_STATE; `LineDiagTest` 7 тестов PASS.
+
+## 10. Единый тестовый инструмент Android (18.12.2026)
+- `D:\AI\tools\FENnotKVN\test_android.py` + `TEST_ANDROID.bat`: `--mode pc` (по умолчанию) — 4 проверки в один запуск: (1) `:app:testDebugUnitTest`; (2) пресеты M01–M05/C02–C03 через `windows\bin\ciadpi.exe <args> --help` (PASS если rc=0 и нет `unknown option`); (3) `sing-box check` для Reality/AnyTLS/Hy2/TUIC/hijack-dns; (4) `:app:assembleDebug` + `aapt` проверка `versionName 2.0.0` и `CHANGE_NETWORK_STATE`. Отчёт: консоль + `data\log\test_android.log`.
+- `--mode phone`: adb install/am start, logcat без `FATAL EXCEPTION`, `tun0 mtu 1400`, `dumpsys connectivity` UnderlyingNetworks, private_dns_mode.
+- **ФАКТ:** `ciadpi -T/--timeout` принимает только целое (сек): `-T 2.5` → `invalid value: -T 2.5`; в M03/M04 исправлено на `-T 2`.
+- Живой прогон 18.12: **4/4 PASS**, APK 81 087 698 B; `TEST_ANDROID.bat` exit 0.
