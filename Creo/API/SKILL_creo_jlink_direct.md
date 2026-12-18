@@ -53,6 +53,45 @@ c.Disconnect(5);   // Creo ОСТАЁТСЯ живым
 ```
 Проверено живьём (22.09.2026): Creo остаётся работать после `Disconnect`.
 
+Факты 18.12.2026 (`pfcasync.jar`, `javap` + живой прогон):
+- `AsyncConnection_Connect(program, startupOptions, connectionOptions, timeout)` —
+  `connectionOptions` НЕ адресует по `PID=<pid>`: при двух живых Creo `Connect` даёт
+  `XToolkitAmbiguous` всё равно (проба `state_probe.py`, `PID=916`).
+- Native `Connect` НЕ цепляется к обычному GUI-инстансу Creo: нужен активный J-Link-сервер
+  (`-i:rpc_input` при старте, или Tools → J-Link → Startup в UI) — иначе `XToolkitNotFound`
+  (живая проба 18.12.2026). Один инстанс + J-Link активен →Connect проходит; при двух —Ambiguous (134).
+- `AsyncConnection_Start` на этой машине: инстанс поднимается (2 прогона, pid 3396 и 17364),
+  но прогон висял 10–15 мин без `.wrl` ( likely лиценсия занята GUI-инстансом — 1 лицензия).
+  Закрыт адресно по pid. Итог 18.12.2026: живой путь = ОДИН инстанс + J-Link активен.
+
+## pfcAssembly: состояния разнесения (ExplodedState) — факты 18.12.2026 (`javap`)
+Инстансный интерфейс — `com.ptc.pfc.pfcAssembly.Assembly` (extends `pfcSolid.Solid`):
+`GetIsExploded()`, `Explode()`, `UnExplode()`, `GetDefaultExplodedState()`,
+`GetActiveExplodedState()`, `SetDynamicPositioning(boolean)`.
+- `com.ptc.pfc.pfcAssembly.ExplodedState` extends `ModelItem`: только `Activate()`;
+  имя — `ModelItem.GetName()`.
+- Поиск состояния по имени: `ModelItemOwner.GetItemByName(ModelItemType.ITEM_EXPLODED_STATE, name)`
+  (константа `ITEM_EXPLODED_STATE` в `com.ptc.pfc.pfcModelItem.ModelItemType`).
+- В `pfcasync.jar` НЕТ `GetExplodeState(name)` / `SetExplodeState` / `SetExplodeMode` —
+  проверено `javap`, не выдумывать. CREOSON `view:activate` display-состояния НЕ активирует
+   (факт 18.12.2026, `explode_collect.py`).
+   Хелп-факты 18.12.2026: `otk_java_doc\online_help\creo_toolkit\user_guide\Exploded_Assemblies.html` подтверждает Java `pfcAssembly.Assembly.GetIsExploded`, `Explode`, `UnExplode`, `GetActiveExplodedState`, `GetDefaultExplodedState`, `pfcAssembly.ExplodedState.Activate`; `Setting_Up_a_Noninteractive_Session.html` подтверждает `AsyncConnection_Start("pro -g:no_graphics -i:rpc_input", text_dir)`, both required; `ProJlinkApplicationStart` — внутренний Pro Toolkit запуск J-Link внутри Creo, не адресация внешнего async-подключения.
+- Факты live-прогона 18.12.2026 (Этап 1, Connect к единственному живому инстансу, rc=0):
+  state names ФАКТ по API: `JPEG`, `KATALOG`, `Разнесение По Умолчанию`; base instances=2,
+  verts 1790, faces 3606, face_inst match=True; entries: JPEG=2, KATALOG=2, default=0.
+  .s3d записан без mesh_blobs (`write_db=False`, декод подтверждён).
+- Грабля: путь модели с суффиксом версии (`…asm.1`) → `XUnknownModelExtension`
+  (`CreoExport.java:49`: ext берётся после последней точки). Подавать имя без версии
+  (`23-1017gri.asm`) — Creo сам резолвит последнюю версию из рабочей папки.
+- Грабля: `File.mkdirs()` возвращает false на существующей папке (`CreoExport.java:145`)
+  → `ERR subfolder` при повторном прогоне; чистить подпапки OUT перед прогоном.
+- Грабля: `parse_wrl` читает Inline url с диска (`mesh_builder.py:279–285`) — гасить `.wrl`
+  строго ПОСЛЕ parse, не внутри читателя текстов.
+- Рабочий рецепт для VRML-экспорта по состоянию (`CreoExport.java`):
+  `Assembly asm = (Assembly) m;` → `GetItemByName(ITEM_EXPLODED_STATE, name)` →
+  `st.Activate()` → если `!asm.GetIsExploded()` → `asm.Explode()` → `Export` (VRML) —
+  дельты трансформов видны в `Transform` перед `Inline` (сравни с базовым прогоном).
+
 ## РЕЦЕПТЫ
 ```java
 // модель
