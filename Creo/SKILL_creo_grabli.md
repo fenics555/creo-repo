@@ -1282,6 +1282,11 @@ number=null — 20 записей, из них:
 
 а **занят**. Правильно — переиспользовать живую сессию либо закрыть лишнюю.
 
+**Дополнение 18.12.2026:** `connectionOptions = "PID=<pid>"` `Ambiguous` НЕ снимает — при двух
+живых Creo `Connect` остаётся неоднозначным (проба `PID=916`, `state_probe.py`). Native `Connect`
+к GUI-инстансу без активного J-Link-сервера (`-i:rpc_input` / Tools → J-Link → Startup) —
+`XToolkitNotFound` (18.12.2026).
+
 
 
 ## 134.1 🔴 C API ДАЁТ СВЯЗИ, КОТОРЫХ НЕ ДАЁТ J-LINK (первоисточник, 29.10.2026)
@@ -3377,5 +3382,9 @@ PRO_MP_AREA   ...                              e3 32 2D   [7 байт] f1
 ### 🔢 КВАЛИТЕТ И ДОПУСК (тоже в файле)
 
 `tol_type` (1=+/-) · **`tol_class` (КВАЛИТЕТ)** · `tol_table_index` · `dual_digits_diff` · `digits` · `bound`/`bck_bound` (предельные отклонения) · `places_denom` (дюймы).
+
+## 134.2 🔴 СУФФИКС ВЕРСИИ И MKDIRS В J-Link ЭКСПОРТЕ (live-прогон 18.12.2026, продолжение §134)
+- Путь модели с суффиксом версии (`…asm.1`) в `CreoExport.java` → `XUnknownModelExtension`: ext берётся после последней точки (`CreoExport.java:49`). Подавать имя без версии (`23-1017gri.asm`) — Creo резолвит последнюю версию из рабочей папки.
+- `File.mkdirs()` возвращает false на существующей папке (`CreoExport.java:145`) → `ERR subfolder` при повторном прогоне на том же OUT: чистить подпапки OUT перед прогоном.
 
 
