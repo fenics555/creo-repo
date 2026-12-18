@@ -84,3 +84,9 @@ Android-приложение `D:\AI\tools\FENnotKVN\android\` — форк `io.g
 - **R4 (картинка):** «яйцо/глаз» = обрезка планет-кадра старым layout, НЕ fade. Ассеты `assets/planet/f000…f179.webp` корректны. Фикс: `BUSY` сначала показывает `f000.webp`, затем loop; `planetFrameBitmap.takeIf { width>=32 && height>=32 }` (пустой `fade00` не затирает); `planetImage` 200dp + `scaleType=fitCenter`.
 - **R5 (проверка):** Robolectric-инварианты: корень ScrollView + fillViewport, inner RelativeLayout wrap_content, planetImage 200dp/FIT_CENTER, наличие `line_diag_button`/`t02_import_button`; телефон — uiautomator bounds + скриншот.
 - **Проверка:** `TEST_ANDROID.bat` → **4/4 PASS**, APK 82 184 923 B опубликован в `dist\FENnotKVN-debug.apk`.
+
+## 12. Краш FGS `ForegroundServiceDidNotStartInTimeException` (18.12.2026)
+- Симптом: `FATAL EXCEPTION: main ... Context.startForegroundService() did not then call Service.startForeground(): ByeDpiVpnService`; стек `MainActivity.start:399 → ServiceManager.start:20`.
+- Причина: `ByeDpiVpnService.onStartCommand` запускал `lifecycleScope.launch { start() }`, а `startForeground()` вызывался только после `startEngine()`+`startTun2Socks()` (>5 c на холодную); STOP-ветка не вызывала foreground вовсе.
+- Фикс: `startForeground()` **первым делом** в `onStartCommand` для всех action; повторный в `start()` убран; флаг `starting` против двойного тапа; `stop()` → `stopForeground(STOP_FOREGROUND_REMOVE)` (API24+) перед `stopSelf`; `onRevoke` безопасен. Манифест уже содержит `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_SPECIAL_USE`, `foregroundServiceType="specialUse"`.
+- Проверка: APK пересобран, в DEX присутствует строка `already connected/starting`; `TEST_ANDROID.bat` 4/4 PASS. Устройство: холодный старт Connect → нет FGS-краша; Disconnect → уведомление исчезает.
