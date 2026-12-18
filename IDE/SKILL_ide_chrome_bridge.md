@@ -32,7 +32,7 @@ executor: Kilo
 | Платформа | Ввод | Ответ (читать) | Вложения |
 |---|---|---|---|
 | Google AI Mode (`google.com/search.*udm=50`) | `textarea.ITIRGe` | в диалоге — `.mZJni`; `.uMrZF` = заголовок чата (не ответ) | «+» (aria «Добавьте файлы…») → menuitem «Добавить файлы» → общий `input[type=file]` (accept=""); `.md` читается (живой тест: MANGO 8) |
-| DeepSeek (`chat.deepseek.com`) | `textarea._27c9245` (tracker=true) | `.ds-assistant-message-main-content` → `.ds-markdown` | file-input; `.txt` и `.md` читаются; **PNG не доходят до модели** (живой факт 18.12.2026: 2 попытки, ответ — «нет во вложении»; визуальный вердикт только по описанию словами) |
+| DeepSeek (`chat.deepseek.com`) | `textarea._27c9245` (tracker=true) | `.ds-assistant-message-main-content` → `.ds-markdown` | file-input; `.txt` и `.md` читаются; через мост PNG до модели не дошли (2 попытки, 18.12.2026); при ручной загрузке как изображения DeepSeek читает PNG (факт владельца 18.12.2026, `23-1017gri-jpeg1.png`) |
 | Qwen (`chat.qwen.ai`) | `textarea.message-input-textarea`; модель: `[role="button"][aria-label="Select Model"]` → `.wms-list__name-text` «Qwen4-Max» (по умолчанию Qwen3.7-Plus) | `.response-message-content` / `.custom-qwen-markdown` | скрытый file-input без клика → `ATTACHMENT_UNSUPPORTED` |
 | GigaChat (`giga.chat`) | `textarea[placeholder*="Спросите ГигаЧат"]` | `[class*="MessageItem-styled__AssistantContent"]` (→ `ResponseTextSegmentRoot`) | сайт: accept `.txt/.md/.pdf/.docx`; мост: DOM-set → `ATTACHMENT_UNSUPPORTED` (нужен клик) |
 | Алиса AI (`alice.yandex.ru`) | `textarea[placeholder*="Спросите"]` | `.MarkdownText` (→ `.MessageBubble-Container_type_text:not(...from-user)`) | drag-drop `FileOverlay`, `input[type=file]` нет → `ATTACHMENT_UNSUPPORTED` |
