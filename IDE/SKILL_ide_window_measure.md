@@ -27,3 +27,6 @@ executor: Kilo
 Zones 45/70/80% — дом шкалы и футера: `IDE\SKILL_ide_noga_health.md` §2.1 (downshift ≥70%, стоп >80% или 1-е сжатие). Здесь — только формула, шкалу не дублировать.
 
 Свежесть: файлы сессии/БД обновляются каждый ход — перечитывать перед утверждением (`.clinerules` §3.2).
+
+- Если `noga.py` отвечает `src=registry_single`, а `board_read self` недоступен, статус — `OK_FROM_REGISTRY`; нельзя подставлять target-session эстафеты вместо текущей Kilo-сессии без fresh `board_read`/`kilo.db`.
+- 19.12.2026 живой замер эстафеты: `session=ses_d755b4f02ffe4yAKRT1kimN5GF`, `pct=17.8`, `status=OK_FROM_REGISTRY`; это замер сторожевого реестра, а не доказательство текущей Kilo-сессии.
