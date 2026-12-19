@@ -24,7 +24,7 @@ executor: Kilo
 - Свежая структура `step-finish` JSON (10.12.2026): ключи `cost, metrics, reason, snapshot, time, tokens, type`; `tokens` = `input, output, reasoning, total, cache.{read, write}`; `limit.context` в живой строке отсутствует → знаменатель по `kilo.jsonc` или fallback 262144.
 
 ## 3. Пороги
-Zones 45/70/80% — дом шкалы и футера: `IDE\SKILL_ide_noga_health.md` §2.1 (downshift ≥70%, стоп >80% или 1-е сжатие). Здесь — только формула, шкалу не дублировать.
+Zones 45/78/82/85% — дом шкалы и футера: `IDE\SKILL_ide_noga_health.md` §2.1, числа — только `D:\AI\tools\session_manager\config\key_rule.json` (78 подготовка, 82 критический порог автоэстафеты `auto_handover.py`, 85 жёсткий стоп сторожа, 88 — внутреннее автосжатие Kilo; запас до стопа 3%). Здесь — только формула, шкалу не дублировать.
 
 Свежесть: файлы сессии/БД обновляются каждый ход — перечитывать перед утверждением (`.clinerules` §3.2).
 
