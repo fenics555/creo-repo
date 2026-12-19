@@ -50,7 +50,7 @@ date: 30.11.2026
 
 ### 1. Creo (CAD-система, API, чтение файлов, стандарты)
 **Главный вход направления:** `Creo\SKILL_creo_index.md`
-Управление Creo идет через объектный слой `pfc*` (Creo.JS, OTK/JLINK, Pro/TOOLKIT, VB API, Web.Link) или JSON-сервер CREOSON поверх JLINK.
+Управление Creo — указатель: `Creo\SKILL_creo_index.md` §«Главное открытие» (прямые каналы `pfc*`/J-Link; CREOSON = обёртка над JLINK, поднимается по требованию). Дом — там.
 
 Подразделы `Creo\` (в каждом есть свой `_INDEX.md`):
 | - **PLM Core & Archives:** `Creo\PLM\SKILL_creo_plm_core.md` (§26 — единый дом `allowed_roots`, гейт `network_blocked`; §27 — Река/Цветок-Роза вкладки PLM; §23 — статус `plm_toolwin`), `Creo\PLM\SKILL_creo_plm_archives.md` |
@@ -92,7 +92,7 @@ date: 30.11.2026
   Master-Detail, визуальный редактор `settings.json`, `/plm/` ↔ `/`, `plm_chat_context`.
 - `Prog\SKILL_prog_plm_nav.md` — **high**, PLM Navigator P0–P2: `/api/plm/*`, локальная БД vs `Z:`,
   FTS5 `plm_search`, `occurrences`, `compare`, `plm_top_assemblies`, §docx (stdlib zipfile/OOXML).
-- `Prog\SKILL_prog_3d_viewer_edges.md` — **high**, 3D-плеер/S3D3 и рёбра: видимость считается per-frame в `draw()` (не запекается в `lines`), формула silhouette/crease/копланарный шов, пороги по замерам, colors VRML и DEFAULT_RGB, грабли тестов и моста. §12 — `buildNv`: вершины blob мировые, дельта `v' = d.R*v + d*t` без повторного `b.R`/`b.p`; экранная вертикаль — мировая ось `Z` (ось втулки/вала), горизонталь `X`; `szM` обязан равняться `sxM/syM` (анизотропный масштаб точек = сплющенный кадр), `qLookAt` требует `let r` при переприсваивании базисного вектора; `qFromM3`/`qRot` row-major, `qMat` flat array читается `uniformMatrix4fv(false)` как column-major — при разных масштабных факторах по осям базис смешивается, нужен равный масштаб; `ET_AZ/ET_EL` подгоняются эмпирическим замером живого рендера (CDP), а не по vertex-bbox; `node --check` не парит embedded-JS.
+- `Prog\SKILL_prog_3d_viewer_edges.md` — **high**, 3D-плеер/S3D1..S3D4, рёбра и камерный канон. Указатель: единый дом — этот скилл (§2 формула видимости per-frame, §7–§8 smooth-группы по `normalIndex`, §10–§11 разнесёнки S3D4, §12 канон камеры `ET_AZ=90, ET_EL=30, up=[0,0,-1]`, изотропный `szM = sxM = syM`, закон владельца 1:1). Карта здесь — только указатель, тело не пересказывать.
 - **Указатели в `Prog\` (1 строка):** `crash\SKILL_editor_too_large.md`, `IDE\SKILL_ide_local_agent_cline.md`. (`Prog\SKILL_prog_agent_protocol.md` — теперь тело протокола агента, перенесено из корня.)
 - **Команды запуска и консоли:** `Powershell\SKILL_powershell_index.md` (`SKILL_powershell_ps51_gotchas`, `SKILL_powershell_plm_reader_sync`), `Python\SKILL_python_index.md` (`SKILL_python_plm_reader_commands`).
 - `IDE\SKILL_ide_PLAN_AUTO.md` (исполнение утверждённого плана: baseline + CR, паспорт пункта, маршрутизатор ошибок, антипетля, развилки А/Б, ревью кода, релизный чек-лист с evidence; дополнение к SKILL_ide_handover.md.)

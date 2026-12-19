@@ -20,7 +20,7 @@ date: 22.09.2026
 * Все пробы/опыты с Creo — **только в `PROBA`**, копия модели — под **уникальным именем**.
 
 ## 📌 СОСТОЯНИЕ НА 03.10.2026 (живая проверка, не пересказ)
-* Инструмент чтения «в лоб» — `D:\AI\tools\plm_reader\`, версия **V121** (26.10.2026; `PARSER_TAG="p23"`),
+* Инструмент чтения «в лоб» — `D:\AI\tools\plm_reader\` (git `fenics555/plm_reader`), версия — по `D:\AI\tools\plm_reader\version.json` (счётчик; в скилле версия не застывает),
   база — `db\plm_reader_<дата>.db`. Дорожная карта инструмента и канон дома (переносимость, автообновление
   через GitHub, правило дисков) — `D:\AI\tools\plm_reader\STRATEGY_PLM.md`
   (читается свежайший), настройки — `settings\settings.json`. Creo не нужен.
@@ -50,7 +50,7 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davyd
 ## ПОДРАЗДЕЛЫ И КАРТА СКИЛЛОВ
 | Подраздел | Что внутри |
 |---|---|
-| **`READ\`** |**чтение и правка файлов «в лоб» по частям** (03.10.2026): `SKILL_creo_read_core` (ядро формата), `_part`, `_asm`, `_drw`, `_mfg`, `_family` (семейства + библиотека `Libraries`), `_meta_records` (мета-записи e1 f1), `_feat` (операции построения), `SKILL_creo_write_raw` (правка в лоб), `SKILL_creo_new_file` (создание файла — подготовка); карта — `READ\_INDEX.md`. Вход: конспект утрачен 10.12.2026, вход — `READ\_INDEX.md`
+| **`READ\`** |**чтение и правка файлов «в лоб» по частям** (03.10.2026): `SKILL_creo_read_core` (ядро формата), `_part`, `_asm`, `_drw`, `_mfg`, `_family` (семейства + библиотека `Libraries`), `_meta_records` (мета-записи e1 f1), `_feat` (операции построения), `SKILL_creo_write_raw` (правка в лоб), `SKILL_creo_new_file` (создание файла — подготовка); карта — `READ\_INDEX.md`. Вход: конспект утрачен 10.12.2026, вход — `READ\_INDEX.md`. Вписано 19.12.2026 по факту диска: `SKILL_creo_tree_jlink_etalon.md`, `SKILL_creo_scanner_engine.md`, `SKILL_creo_dim_nominal.md`, `SKILL_creo_mass_prop.md`, `SKILL_creo_internal_props.md`, `SKILL_creo_geometry_sources.md`, `SKILL_creo_read_asm_matrix.md`, `SKILL_creo_feature_tree.md`, `SKILL_creo_feat_defs_deep_dive.md`
 * **`SKILL_creo_read_feat.md`** — декодирование графа фич, истории и габаритов (Bounding Box).|
 
 ### 🔴🔴 ДЕРЕВО ПОСТРОЕНИЯ И РАЗМЕРЫ — ЧИТАЙ ЭТО ПЕРВЫМ (28.10.2026)
@@ -160,7 +160,7 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davyd
 | **Грабли Creo** | `Creo\SKILL_creo_grabli.md` | грабли и открытия формата Creo |
 | `DAVYDOVKA\` | `SKILL_creo_davydovka_creoson_map.md` (карта Давыдовка ↔ CREOSON) |
 | `INFRA\` | `SKILL_creo_creostart_fleet.md` (флот, старт машин), `SKILL_creo_object_creoson_tests-01_asm.md` (объектные пробы) |
-| корень | этот индекс + `cards\` (карты моделей, сырые близнецы) + чтение файлов «в лоб» (конспект утрачен 10.12.2026; инструмент `plm_reader` V24) + `CREO_MAP.md`, `SKILLS_MAP.md` |
+| корень | этот индекс + `cards\` (карты моделей, сырые близнецы) + чтение файлов «в лоб» (конспект утрачен 10.12.2026; инструмент `plm_reader`, версия — `D:\AI\tools\plm_reader\version.json`) + `CREO_MAP.md`, `SKILLS_MAP.md` |
 | проверка хозяйства | **спека прогона — `D:\AI\СПЕКИ\СПЕКА_ПРОВЕРКИ_CREO.md`** (установка/настройки `CREO-START`, библиотеки `Libraries`, склад `Work`, тормоза, ошибки, предложения). Читается целиком до первого действия; живые файлы Creo не менять |
 | **СТОРОННИЕ ПЛАГИНЫ (архив)** | конспекты B&W Plugins Suite перенесены в урну `D:\AI\log\urn\repo_cleanup_2026-12-09\B&W\` (03.10.2026: 15 модулей SMART\*, `protkdat`, FlexNet:6501; **ничего не установлено**). Взятое в развитие (52 проверки, правила, feature_rename) — `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_EVOLUTION.md` § UPGRADE; канал — `API\SKILL_creo_api_ecosystem.md` § «СТОРОННИЕ ПЛАГИНЫ» |
 
@@ -175,14 +175,11 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davyd
 `SKILL_creo_docs_map.md`; разбор каналов — `SKILL_creo_api_ecosystem.md`).
 Копии-дубли PTC в репо удалены словом пользователя 22.09 (в гит не возвращать); справка — в установке `D:\PTC\CREO12` (карта: `SKILL_creo_docs_map.md`).
 Временная папка разбора `D:\AI\ИЗУЧИТЬ\CREO` разбирается и удаляется пользователем — на неё
-в скиллах не опираться.# Creo Binary Analysis Skills
+в скиллах не опираться.
+# Creo Binary Analysis Skills
 - [Matrix Extraction](D:\AI\repo\Creo\READ\SKILL_creo_read_asm_matrix.md)
--   * * R E A D \ \ S K I L L _ c r e o _ r e a d _ r e l a t i o n s _ f a m i l y . m d * *   |   R e l a t i o n s ,   F a m i l y   T a b l e ,   L i n k s   ( S t a g e   4 ) 
- 
- 
+- **`READ\SKILL_creo_read_relations_family.md`** | Relations, Family Table, Links (Stage 4)
 - [ ] **`creo-reverse-diff`** (D:\AI\repo\Creo\READ\SKILL_creo_reverse_diff.md) | Реверс-инжиниринг секций через эталонный diff.
-| - [ ] **creo-read-drw** (D:\AI\repo\Creo\READ\SKILL_creo_read_drw.md) | ������ �������� .drw (Stage 5) |
-| - [ ] **creo-read-mfg** (D:\AI\repo\Creo\READ\SKILL_creo_read_mfg.md) | ������ ��� .mfg (Stage 5) |
-
-- [ ] **creo-tree-unpacker** (D:\\AI\\repo\\Creo\\READ\\SKILL_creo_tree_unpacker.md) | Изолированная распаковка 100% байтов в JSON-дерево.
-
+- [ ] **creo-read-drw** (D:\AI\repo\Creo\READ\SKILL_creo_read_drw.md) | чтение .drw (Stage 5)
+- [ ] **creo-read-mfg** (D:\AI\repo\Creo\READ\SKILL_creo_read_mfg.md) | чтение .mfg (Stage 5)
+- [ ] **creo-tree-unpacker** (D:\AI\repo\Creo\READ\SKILL_creo_tree_unpacker.md) | Изолированная распаковка 100% байтов в JSON-дерево.

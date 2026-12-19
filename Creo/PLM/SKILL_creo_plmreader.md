@@ -317,3 +317,61 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
 `graph_edges/nodes.status/system/confidence`; `plm_search` FTS5 — **не входит в `plm_database.SCHEMA`**
 (виртуальная), поэтому `check` её не аудирует; smoke отфильтровывает shadow-таблицы.
 **Миграция без `--db` — запрещена.**
+
+---
+
+## §10. ПОЛНЫЙ ГРАФ СВЯЗЕЙ — ТОЧНЫЕ ФОРМУЛЫ (перенесено из `Python\SKILL_python_plm_reader_commands.md`, 19.12.2026, слово владельца)
+
+**Источник кода:** `D:\AI\tools\agent\creo_reverse_engineering\src\creo_links_new.py` (13 699 б, правка 23.10.2026) + эталон `EXAMPLES_CONNECTIONS.md` (Gold Standard, 2 живых примера) + `test_case_170meta_links.md`.
+
+**ШЕСТЬ типов связей (не четыре!):**
+| Тип связи | Формула поиска (живой код) | Что находит |
+|---|---|---|
+| `mfg_fixture_for` | `re.match(r'^\d+X\d+-\w+$', s)` | **ОСНАСТКА** (`10X1-D12`) — ⚠️ НЕ по `PSB`! |
+| `mfg_tool_for` | `re.match(r'^T\d{3,4}$', s)` или `SVERLO\|FREZA\|GRAVER` | инструмент (`T0010`, `T0021`) |
+| `mfg_operation_of` | `CHERN\|CHIST\|SV\|FR\|FASKA\|RASTOCHKA\|CENTROVKA\|DISKOVAYA\|STEP` | операции ЧПУ |
+| `mfg_machine_for` | `re.match(r'^(MACH\|CNC\|MACHINE)\w*$', u)` | станок |
+| `bom_component` | имена `.PRT/.ASM` из `SolidPersistTable`/`Comp_Data` **минус BLACKLIST** | детали сборки |
+| `inherit_from_master` | токены `BASE_PART` / `GENERIC` в `LargeText` | заготовка → мастер-модель |
+
+**🔴 BLACKLIST (стр. 53–57, обязателен):** `trf_arr, plcm_revnum, next_prop, merge_info_ptr, pre_roll_back, post_roll_back, post_regen, parchild_table, copy_info_ptr, embed_info_ptr, copy_info, embed_info, trf_arr_ptr, plcm_revnum_ptr` — внутренние поля Creo, не компоненты; **без фильтра связи врут**.
+
+**Эндианизм (стр. 60, одна точка правды):** `endian = '>' if b"MACH SUN_SunOS" in raw[:1024] else '<'` — Big-Endian = сборки ЧПУ с SunOS; иначе `struct.error` при чтении подач/усадок.
+
+**Параметры (стр. 205–226, маркер + окно 128 байт):** `PTC_SHRINKAGE_FACTOR` → усадка (0.9 < val < 1.1); `PTC_MASS/PTC_VOLUME/PTC_DENSITY` (1e-6 < |val| < 1e6).
+
+**Формат выхода (обязательный):** `{"source","target","type","metadata":{"parameter_name":1.012,"method":"binary_unpack"}}`.
+
+**Эталонные примеры:** `23-171gr1-meta.asm.1 --[bom_component]--> DF-23-171 (PART)`; `23-171gr1-meta.asm.1 --[inherit_from_master]--> 171-otlivka.prt.1 (PART_Z / BLANK)`.
+
+**Приёмка графа:** SUCCESS = найдены ВСЕ типы (bom/inherit/tool/operation/fixture); FAIL(0 edges) → эндианизм и TOC; FAIL(тип) → сигнатуры заголовка `#UGC:2`, НЕ секции (`SolidPersistTable` есть и в `.prt`!); FAIL(инструмент без операции) → паттерны в `LargeText`.
+
+**🔴 Живой замер 23.10.2026 (170meta+171meta, только чтение):** папок 206+109 файлов; уникальных моделей 105; с `.asm` 51; со структурой 47; кандидатов 218; заголовки: ASSEM_MFG 24 · ASSEMBLY 8 · **ASSEMBLY/CAST 2** (третий тип заголовка = отливка).
+
+---
+
+## §11. ДВА КЛАССА ПРОИЗВОДСТВА: ЛИТЬЁ vs МЕХООБРАБОТКА (перенесено из `Python\SKILL_python_plm_reader_commands.md`, 19.12.2026)
+
+**Правило:** прежде чем строить цепочку — определи КЛАСС; один набор формул не покрывает оба.
+
+| Признак в файлах | **ЛИТЬЁ** (170meta/171meta, `000_5 401-LIT-MO`) | **МЕХООБРАБОТКА** (ЦТКД Электон, `001_15 ЦТКД`) |
+|---|---|---|
+| `MERGE_BASE_PART` (наследование) | ✅ есть | ❌ **0 файлов** |
+| `PTC_SHRINKAGE_FACTOR` (усадка) | ✅ есть | ❌ **0 файлов** |
+| Мастер-модели (`*-MASTER`) | ✅ есть | ❌ **0** |
+| Отливки (`*-OTLIVKA`) | ✅ есть | ❌ **0** |
+| **Приспособления** | по общему префиксу имени | ✅ отдельная папка `CTKD-PSB-*`, 175 файлов |
+| Обработок ЧПУ (`ASSEM_MFG`) | 24 из 34 | **99 из 113** |
+| Инструмент/приспособление в составе | `INLBS_MFG_NC`/`T00xx` | ✅ `INLBS_MFG_NC` — 11 из 60 |
+
+**Вывод:** для литья — цепочка `деталь → отливка → мастер-модель → знаки/ящики → обработка` (`Creo\READ\SKILL_creo_read_core.md` §8.6). Для мехобработки ЦТКД — цепочка `деталь → обработка ЧПУ → ПРИСПОСОБЛЕНИЕ → инструмент` (формула `компонент id`).
+
+**Живой замер ЦТКД** (`Z:\PTC\Work\001_15 ЦТКД Электон`, только чтение): 648 файлов / 89 папок; `.prt` 208 · `.asm` 113 · `.drw` 81 · `.tph` 22 · `.mfg` 1; заголовки ASSEM_MFG 99 · ASSEMBLY 14; маркеры (скан 60 файлов): ASSEM_MFG 17, `INLBS_MFG_NC` 11, `SBORKA_MFG` 11, `MERGE_BASE_PART` 0, HAAS 0, `PTC_SHRINKAGE_FACTOR` 0.
+
+**Правило комплектности:** деталь + сборка + чертёж + заготовка(`_z`) + обработка(`-mfg-`) лежат **в одной папке** и различаются **суффиксом имени**, а не папкой.
+
+**Цепочка литья (проверено §8.63):** `171META-1-02-ЯЩИК-НИЗ-SB` → оснастка `-КАМЕРА/-ЛИТНИК/-ПЛИТА`; `1013-AZ-1` (MFG) → состав `23-1013GRI-1`, оснастка `1013-AZ-2`. Реализующие функции в движке: `engine.role_of(model)`, `engine.mfg_models(model)`, `engine.role_bases(model)`; `_hash_like()` отсекает внутренние hex-коды.
+
+**⚠️ Ограничение:** у части литых деталей в файле только внутренний код — имя отливки не восстановить (пометка в дереве); оснастка «по имени» работает через общий префикс.
+
+**Правило владельца по данным:** CL-траектории (`.tph`) в ПЛМ не собираем — берём только операции / переходы / инструмент.
