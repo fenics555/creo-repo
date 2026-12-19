@@ -18,7 +18,7 @@ date: 30.11.2026
 ---
 
 ## БЫСТРАЯ МАРШРУТИЗАЦИЯ (КРИТИЧЕСКИЕ ПРАВИЛА)
-- **Правка файлов и команд (ВСЕГДА перед правкой):** `CORE\SKILL_core_edit_gotchas.md` — **critical**, обходы граблей: BOM, EOL/CRLF, кириллица в `.ps1`, `old_text`, лимит 5 КБ, кавычки, `;`, таймауты. **§0 — маршрут перед правкой (разведка → выбор метода).**
+- **Правка файлов и команд (ВСЕГДА перед правкой):** `CORE\SKILL_core_edit_gotchas.md` — **critical**, обходы граблей: BOM, EOL/CRLF, кириллица в `.ps1`, `old_text`, лимит 5 КБ, кавычки, `;`, таймауты. **§0 — маршрут перед правкой (разведка → выбор метода).** §35 — грабли логики вьювера: мировые vs локальные вершины, Paeth-фильтр, косой эталон, `node --check` не парит embedded-JS.
 - **Разведка перед чтением (ВСЕГДА перед чтением файла/папки):** `CORE\SKILL_core_recon.md` — **critical**, сначала «сколько» (размер в байтах/строки; по папке — число детей и глубина), потом точечное чтение; против «уперся в лимит → петля».
 - **Параллельные ноги (ВСЕГДА перед git):** `CORE\SKILL_core_parallel_legs.md` — **critical**, закон общих репозиториев `D:\AI\repo` и `D:\AI\tools`: коммит только с pathspec, чужой staged и rebase не трогать.
 - **Анти-галлюцинации (ДО утверждений о фактах/путях):** `CORE\SKILL_core_anti_hallucination.md` — **critical**, уровни ФАКТ / ПРЕДПОЛОЖЕНИЕ / НЕТ ДАННЫХ, запрет имитации проверки, презумпция существования.
@@ -92,7 +92,7 @@ date: 30.11.2026
   Master-Detail, визуальный редактор `settings.json`, `/plm/` ↔ `/`, `plm_chat_context`.
 - `Prog\SKILL_prog_plm_nav.md` — **high**, PLM Navigator P0–P2: `/api/plm/*`, локальная БД vs `Z:`,
   FTS5 `plm_search`, `occurrences`, `compare`, `plm_top_assemblies`, §docx (stdlib zipfile/OOXML).
-- `Prog\SKILL_prog_3d_viewer_edges.md` — **high**, 3D-плеер/S3D3 и рёбра: видимость считается per-frame в `draw()` (не запекается в `lines`), формула silhouette/crease/копланарный шов, пороги по замерам, colors VRML и DEFAULT_RGB, грабли тестов и моста.
+- `Prog\SKILL_prog_3d_viewer_edges.md` — **high**, 3D-плеер/S3D3 и рёбра: видимость считается per-frame в `draw()` (не запекается в `lines`), формула silhouette/crease/копланарный шов, пороги по замерам, colors VRML и DEFAULT_RGB, грабли тестов и моста. §12 — `buildNv`: вершины blob мировые, дельта `v' = d.R*v + d*t` без повторного `b.R`/`b.p`; стартовый ракурс `qLookAt` (Y — вертикаль экрана), DPR, Paeth-фильтр, критерий приёмок по косому эталону.
 - **Указатели в `Prog\` (1 строка):** `crash\SKILL_editor_too_large.md`, `IDE\SKILL_ide_local_agent_cline.md`. (`Prog\SKILL_prog_agent_protocol.md` — теперь тело протокола агента, перенесено из корня.)
 - **Команды запуска и консоли:** `Powershell\SKILL_powershell_index.md` (`SKILL_powershell_ps51_gotchas`, `SKILL_powershell_plm_reader_sync`), `Python\SKILL_python_index.md` (`SKILL_python_plm_reader_commands`).
 - `IDE\SKILL_ide_PLAN_AUTO.md` (исполнение утверждённого плана: baseline + CR, паспорт пункта, маршрутизатор ошибок, антипетля, развилки А/Б, ревью кода, релизный чек-лист с evidence; дополнение к SKILL_ide_handover.md.)
