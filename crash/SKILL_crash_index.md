@@ -98,10 +98,11 @@ executor: Cline
 
 ---
 
-## 5. Git и параллельная работа — 3 шт.
+## 5. Git и параллельная работа — 4 шт.
 *   `SKILL_crash_git_commit-sweeps-foreign-staged` — `git commit` без pathspec подметает чужой staged параллельной ноги.
 *   `SKILL_crash_git_parallel-leg-rebase-reverts-worktree` — параллельная нога сделала rebase, рабочее дерево откатилось, своя работа ушла в stash.
 *   `crash_git-push-says-up-to-date-but-ahead` — `git push` пишет `Everything up-to-date`, но ветка всё ещё `ahead` от `origin/master`.
+*   `SKILL_crash_git_push_gh001_large_file` — push отвергнут GH001: в незапушенном коммите autosave blob >100 МБ (jdk17-temurin); лечится `.gitignore` + пересборкой незапушенных коммитов по слову владельца. ПОВТОРЫ: 1.
 
 ---
 
