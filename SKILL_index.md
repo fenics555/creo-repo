@@ -75,6 +75,7 @@ date: 30.11.2026
 - `Prog\SKILL_prog_python_standard.md` (стандарт расчетных скриптов: блоки, суффиксы единиц, аудит A1-A15) — **critical**.
 - `Prog\SKILL_prog_python_fileexchange.md` (системный Python: файловый обмен между процессами — гонки писателя/читателя, атомарная запись `tmp`+`os.replace`, захват команды, карантин, poll vs события ОС; правило+граница+замер) — **high**.
 - `Prog\SKILL_prog_tool_template.md` (шаблон инструмента дома: три руки CLI/GUI/визард, лог, настройки, README) — **critical**.
+- `Prog\SKILL_prog_archive_hub.md` (умный архив дома: дедуп по SHA-256, манифест, GFS, verify, restore только в PROBA, gc только по слову) — **high**; триггеры: архивировать, бэкап, снять снимок, восстановить, контрольные суммы.
 - `Python\SKILL_python_hidden_run.md` (стандарт тихого запуска: `start "" pythonw.exe`, UAC без окна cmd.exe, `CREATE_NO_WINDOW` в subprocess; самопроверка по 27 папкам — `checks.py:105–110`) — **critical**.
 - `Prog\SKILL_prog_test_first_rule.md` (правило проверки на сыром ответе перед внедрением) — **critical**.
 - `Prog\SKILL_prog_settings_audit.md` (аудит настроек: куда пишет и откуда читает программа) — **critical**.
