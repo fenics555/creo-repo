@@ -30,6 +30,8 @@ executor: Кило
 - Ротация daily/50 МБ, `*.jsonl*` включая `.jsonl.1` в `stats/cleanup`.
 - Межпроцессная блокировка `.write.lock` (msvcrt) вокруг append/rotate.
 - `retention.json` читать **`utf-8-sig`**, писать **без BOM**; `home` clamp `1..365`.
+- `home_cap_mb` — сервисный ключ `retention.json`, своей папки не имеет; `diag_report.lock` лежит
+  в **корне** `D:\AI\log\`, а не в подпапке — обход/ротация должны видеть корень лога.
 - Маскировать `Bearer`, `api_key=`, `apikey=`, `token=`, `access_token=`, `password=`, `secret=`,
   `key=` в `msg`, `path`, `data`; имя поля-секрета → `***`.
 - `tail` фильтрует **до** отсечения лимита; `stats` без `tail(1000)` на каждый HTTP-запрос.
