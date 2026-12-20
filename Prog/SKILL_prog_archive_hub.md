@@ -27,6 +27,12 @@ date: 20.12.2026
 - CLI `archive_hub.py` (`run`, `list`, `verify`, `restore`, `export`, `gc`);
 - пульт `hub_pult.py` (порт из настроек, кнопка README) + `archive_hub_api.py` (`api\in|out`, write-команды с `apply`);
 - `.bat` — тихий старт пульта по `Python\SKILL_python_hidden_run.md`.
+- `hub_daily.py` + `archive_hub_daily.bat` — тихий ежедневный снимок `code` + `settings`: задача `archive`
+  в `night_tasks` планировщика дома (`agent_sched.py`), запуск `pythonw.exe` с `CREATE_NO_WINDOW`,
+  вывод только в лог.
+- **Гейт Закона №7:** класс Р с объявленными в `tool.json` командами обязан иметь `*_api_adapter.py`
+  с `build_api(base_dir=...)`, иначе `dev\bridge_check.py` на pre-push падает («нет *_api_adapter.py»)
+  и `git push` не проходит. Каркас `*_api.py` сам по себе гейт не проходит.
 
 ## 3. Крах-протокол
 - `UNIQUE constraint failed: snapshots.stamp` — два снимка в одну секунду: штамп получает счётчик `_N`; не «чинить» через `INSERT OR REPLACE` — теряется порядок GFS.
@@ -38,6 +44,12 @@ date: 20.12.2026
 
 ## 4. Проба
 `python checks\test_archive_hub.py` (13 проверок на изолированной копии: дедуп, инкремент, verify, manifest-hash, restore, guard пути, GFS, gc dry/do). Ожидаемо: все PASS, `new_blobs=0` на втором прогоне.
+
+**Живая приёмка пульта (Этап 7):** `console.error == 0` измеряется браузером. Если Playwright не установлен,
+рабочая замена — headless Chrome с **изолированным** `--user-data-dir` в урне (профиль моста не трогать),
+`--virtual-time-budget` для выполнения JS: проверять (1) отсутствие строк `CONSOLE(...ERROR)`,
+(2) что таблица снимков заполнена JS, (3) текст статуса после `fetch`. Плюс статический гейт JS:
+вытащить `<script>` в файл урны и `node --check` (node не парит embedded-JS внутри HTML).
 
 ## 5. Связи
 - `CORE\CULTURE_files.md` — адрес архивного хранилища и его срок жизни;
