@@ -73,3 +73,13 @@ executor: Kilo
 - **Грабель (закрыта в коде ноги):** `push_player()` теперь игнорирует `player_snippet_id` при явном `file_path` (кириллица в аргументах консоли не используется — имя/файл берутся из конфига, флаг `--push-css-fix`); обработчик мостa поддерживает создание сниппета (INSERT при отсутствии) — но пока сам мост не восстановлен, push невозможен.
 - WSC/fastcgi отдаёт статический кэш: скриншоты «после» байт-в-байт равны «до» (headless Chrome получил кэш), каталог без JS рендерит только заглушку «JavaScript required, cat_id=-8307». Визуальная проверка блокировки растяжения — только после сброса WSC/AO и рендера с JS.
 - Скриншоты до/после: `D:\AI\tmp\shots\` (удалять по завершении проверки).
+
+## 8. ФАКТ 21.12.2026 (CSS-фикс отдельным сниппетом id=11 + проверка вёрстки)
+
+- Пульт 8770 жив (PID 24240), `GET /api/health` = 200 JSON: PHP 8.3.38 / WP 7.2 / MySQL 5.7.21, `snippets_table: true` → сниппет №1 (id=9) восстановлен (health отвечает только через него).
+- `--push-css-fix` → `{"ok":true,"id":11,"bytes":2391,"status":201}`, `sha256_after 29c0757e…` — создан ОТДЕЛЬНЫЙ сниппет, id=9 не затронут. Грабель подтверждена в коде: при явном `file_path` `pid=0` → поиск по имени + INSERT (`catalog_3d_sync.py:181`, `646–650`).
+- `POST /api/clear_cache` через пульт требует JSON-тела: без тела — «ничего не отправлено»; с `{}` + `Content-Type: application/json` → `{"ok":true,"cleared":{"autoptimize":true,"wpsc":true}}`.
+- Замер через CDP headless Chrome (stdlib websocket, `D:\AI\tmp\site_verify\verify2.py`), вьюпорт 1440: `#header` 1425×84, `.container` 1190, `#header .menu ul` overflow 0; `.reviews-item` = 134px и `.products-item` = 290px, overflow 0 → растяжение устранено, `min-width:0` применяется (computed `0px`), `style[data-noptimize=1]` = 1.
+- FOUSC: первый кадр со стилями — AO-агрегат inline `<style media="all">` (offset 1213) + патч `data-noptimize` (offset 129079). Факт: `autoptimize_exclude_css` темы в агрегат не добавляет (`link[rel=stylesheet][href*="maksimsov/css"]` = 0, правила темы остаются в inline-агрегате) → FOUSC снимается inline-агрегатом, исключение проявится только после перестройки AO-кэша.
+- Грабель скриншотов: `--screenshot` в headless снимает только вьюпорт; full-page — только `Page.captureScreenshot{captureBeyondViewport:true}`; для crop обязателен и `clip`, и `captureBeyondViewport` (иначе пустой кадр). Скриншоты удалены по завершении (слово владельца).
+- Остаток, не покрытый патчем: на каталоге `.products-categories` = 1440px > container 1190 (отрицательные поля −125px) — отдельная проблема, править только по слову владельца.
