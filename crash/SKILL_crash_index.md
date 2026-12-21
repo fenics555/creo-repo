@@ -153,6 +153,7 @@ executor: Cline
 *   `crash_appjs-syntaxerror-no-uicheck` — синтаксическая ошибка в `app.js`/`index.html` ушла без проверки в headless-браузере.
 *   `crash_bat_no_dry_run_flag` — лаунчер `.bat` запущен без ключа пробы и сразу выполнил необратимое действие.
 *   `crash_update-test-self-overwrite` — проверка обновления перезаписывает эталонный файл сама собой.
+*   `SKILL_crash_plm_network_db_schema_v7` — скан сетевой базы узла `Z:` падает `no such column: regen_state` (база v7, код v12): миграция `7→12` до скана, гейт `PLM_ALLOW_NETWORK_DB`, тест `test_scheduler_v259.py`; ПОВТОРЫ: 1.
 
 *   `SKILL_crash_task_router_passthrough_empty_result` — субагент в `task` завершается `completed`, но `task_result` пуст при малой порции из-за бага tool-passthrough у llm_router; связан с `task-localmodel-empty-output`; ПОВТОРЫ: 1.
 

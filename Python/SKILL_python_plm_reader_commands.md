@@ -165,3 +165,23 @@ SolidPersistTable    → ⚠️ НЕ признак сборки: встреча
 `creo_reverse_engineering\HANDOVER_CURRENT.md:12` говорит «RESOLVED: THE WALL», но речь про **мок-генератор**
 (`forcing the mock generator`) — это **синтетика**, не живые файлы. Оркестратор — «CONCEPTUALLY ready,
 pending integration». **Брать оттуда словари и правила, не код «как работает».**
+
+## РУЧНОЙ ПРОГОН НА `Z:` И МИГРАЦИЯ СХЕМЫ (21.12.2026, слово владельца)
+
+- Скан сетевой базы узла — только с явного флага: `PLM_ALLOW_NETWORK_DB=1` (дом флага —
+  `engine.py`, `PLM_ALLOW_Z` — синоним) или ключ настроек `allow_network_db` (V259). Флаг должен
+  быть выставлен **до** записи в базу. Команды (путь владельца; шара агентами не трогается —
+  `Powershell\SKILL_powershell_plm_reader_sync.md`):
+  ```powershell
+  # 1) схема: база узла была v7, код ждёт SCHEMA_VERSION=12 — иначе скан падает
+  #    (crash\SKILL_crash_plm_network_db_schema_v7.md)
+  python plm_database.py migrate --db "Z:\PTC\CREO-START\plm_reader\db\plm_reader.db"
+  # 2) скан по гейту
+  $env:PLM_ALLOW_NETWORK_DB = "1"
+  ```
+- Тест гейта/миграции без выхода на `Z:`: `tests/test_scheduler_v259.py` — прогон по одному
+  (скрипт-тесты с `sys.exit`, §6.9 `SKILL_creo_plmreader.md`): фильтр `Z:`/`D:`, флаг до записи,
+  миграция `7→12`, колонка `health.regen_state`.
+- Грабли: `import sys` внутри ветки функции делает `sys` локальным во всей функции — scan-задача
+  планировщика падала с `UnboundLocalError` (исправлено V259); `mirror_full_only=True` ⇒ зеркало
+  `Y:` обновляется только после ПОЛНОГО скана, для ночного `normal` нужна `false` или `mode=full`.
