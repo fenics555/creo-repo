@@ -11,9 +11,9 @@
 | Разведка перед чтением | `CORE\SKILL_core_recon.md` |
 | Правила правки файлов/команд | `CORE\SKILL_core_edit_gotchas.md` (§0 — маршрут) |
 | Анти-галлюцинации (факт = свежая цитата) | `CORE\SKILL_core_anti_hallucination.md` |
-| Здоровье ноги / эстафета | `SKILL_ide_noga_health.md`, `SKILL_ide_handover.md` |
+| Здоровье ноги / эстафета | `IDE\SKILL_ide_noga_health.md`, `IDE\SKILL_ide_handover.md` |
 | Крахи | `crash\SKILL_crash_index.md` |
-| Домены | `Creo\`, `CORE\`, `Prog\`, `OLAMA\`, `PDF\`, `Powershell\`, `agents\` |
+| Домены | `Creo\`, `CORE\`, `Prog\`, `LLM\`, `PDF\`, `Powershell\`, `agents\`, `IDE\` |
 
 Правила чтения/правки — в законе (`.clinerules`, §КРАСНЫЕ ЛИНИИ). Здесь не пересказываются.
 Путь к скиллу **не гадать** — искать по `SKILL_index.md`.
@@ -34,4 +34,4 @@ Kilo Code читает `AGENTS.md` в корне открытой папки. Е
 *Создан 30.11.2026.*
 
 
-LAW_SHA256: ce7acd9856d703a17f11352288a6b9c9a36290b9205792ee6dd78f34074a395a
+LAW_SHA256: bb2488a450c9eaad03b529e4b8ecb8f39dff3322c40d358d1066d669612e2ece
