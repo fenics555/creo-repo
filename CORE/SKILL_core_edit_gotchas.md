@@ -33,7 +33,7 @@ executor: Cline
 | Кириллица в `.ps1` | UTF-8 **с BOM** (§2) |
 | Дробные числа | `InvariantCulture` — точка, не запятая (§21) |
 | Бинарник Creo | текстовая правка запрещена (§23) → объектный слой/скрипт |
-| Правка файла, входящего в `version.json` (напр. `STATE.md`) | `make_version_json.py` пересобирать **ПОСЛЕ** финальной правки `.md`: pre-push hook сверяет хэши манифеста с диском и abortит push («РАСХОЖДЕНИЯ (1): STATE.md»). Порядок: правка `.md` → `make_version_json.py "<notes>"` → `--verify` → commit pathspec → push (21.12.2026, V262) |
+| Правка файла, входящего в `version.json` (напр. `STATE.md`) | `make_version_json.py` пересобирать **ПОСЛЕ** финальной правки `.md`: pre-push hook сверяет хэши манифеста с диском и abortит push («РАСХОЖДЕНИЯ (1): STATE.md»). Порядок: правка `.md` → `make_version_json.py "<notes>"` → `--verify` → commit pathspec → push (21.12.2026, V262; подтверждено V263: пересборка — строго ПОСЛЕ финальной правки `STATE.md`, иначе `--verify` даёт расхождение и pre-push abort) |
 
 **Проверка компиляции:** `py_compile` — только с явным `workdir=` папкой проверяемого файла; относительный путь без workdir = не проверка (крах `runcommands_pycompile_no_workdir`). Тест слоя/модуля — `.py`-скрипт в урне, инлайн `python -c` запрещён (§4.5).
 
