@@ -2,7 +2,7 @@
 name: core_edit_gotchas
 system: Программирование
 description: Use when: правишь файлы (editor/write_file), пишешь команды PowerShell с кавычками, запускаешь .ps1 с кириллицей, видишь «text not found», «не распознано как имя командлета», «Непредвиденная лексема». Живые грабли дома + обходы.
-when: editor, write_file, old_text, якорь, кавычки, BOM, кириллица, ps1, PowerShell, -Command, text not found, лексема, ANSI, ollama stop, regex, lookbehind, многострочный, CRLF, EOL, LF, мохибейк, обрубок строки, amend
+when: editor, write_file, old_text, якорь, кавычки, BOM, кириллица, ps1, PowerShell, -Command, text not found, лексема, ANSI, ollama stop, regex, lookbehind, многострочный, CRLF, EOL, LF, мохибейк, обрубок строки, amend, version.json, pre-push, манифест, RASHOZHDENIYA
 priority: critical
 date: 13.11.2026
 executor: Cline
@@ -33,6 +33,7 @@ executor: Cline
 | Кириллица в `.ps1` | UTF-8 **с BOM** (§2) |
 | Дробные числа | `InvariantCulture` — точка, не запятая (§21) |
 | Бинарник Creo | текстовая правка запрещена (§23) → объектный слой/скрипт |
+| Правка файла, входящего в `version.json` (напр. `STATE.md`) | `make_version_json.py` пересобирать **ПОСЛЕ** финальной правки `.md`: pre-push hook сверяет хэши манифеста с диском и abortит push («РАСХОЖДЕНИЯ (1): STATE.md»). Порядок: правка `.md` → `make_version_json.py "<notes>"` → `--verify` → commit pathspec → push (21.12.2026, V262) |
 
 **Проверка компиляции:** `py_compile` — только с явным `workdir=` папкой проверяемого файла; относительный путь без workdir = не проверка (крах `runcommands_pycompile_no_workdir`). Тест слоя/модуля — `.py`-скрипт в урне, инлайн `python -c` запрещён (§4.5).
 
