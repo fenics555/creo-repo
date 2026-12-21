@@ -8,13 +8,13 @@ date: 21.12.2026
 executor: Kilo
 ---
 
-# Мост на сайт (steklosfera33.ru / WordPress) — V1, 20.12.2026
+# Мост на сайт (steklosfera33.ru / WordPress) — V4, 21.12.2026
 
 Закон — `D:\AI\.clinerules` (§3.2 свежая цитата, §4.2 `Z:` — только с разрешения владельца).
 Карта — `SKILL_index.md`. Плеер/S3D4 — `Prog\SKILL_prog_3d_viewer_edges.md` (дом канона камеры и 1:1).
 
 ## 1. Дом файлов (шара, портативный контур)
-- `Z:\PTC\Каталоги (сборки, деталировка...)\000_АВТОМАТИЗАЦИЯ\` — `WP_СНИППЕТ_3D_ПЛЕЕР.php`, `catalog_3d_sync.py`, `ЗАПУСК_МОСТ_НА_САЙТ.bat`, `site_bridge_config.json`, `README_3D_САЙТ.txt`.
+- `Z:\PTC\Каталоги (сборки, деталировка...)\000_АВТОМАТИЗАЦИЯ\` — ДВА сниппета `WP_СНИППЕТ_API_МОСТ.php` (№1, серверный API) и `WP_СНИППЕТ_3D_ПЛЕЕР.php` (№2, визуальный плеер), `catalog_3d_sync.py`, `ЗАПУСК_МОСТ_НА_САЙТ.bat`, `site_bridge_config.json`, `README_3D_САЙТ.txt`.
 - Портативность (слово владельца 20.12.2026): нет жёстких путей `D:\`; пути — только относительно скрипта (`Path(__file__).parent`, config `catalog_root: ".."`); Python-зависимости — только stdlib (`urllib.request`, `http.server`, `json`, `pathlib`) без pip; bat находит Python probe-порядком (`py -3` → `python` → `if exist` сетевой pythonw), открывает `http://127.0.0.1:8770`.
 
 ## 2. ФАКТ доступа (20.12.2026, GET-пинги)
@@ -67,3 +67,15 @@ executor: Kilo
 - `backup_dir` по умолчанию — relative `backups\` рядом со скриптом (портативность флота, без `D:\`).
 - UI V3: карточки, статус связи, панель бэкапов, чип-фильтры (Все/Есть .s3d/Обновлены), живой журнал через fetch; один файл, без CDN. Проверка embedded-JS: выписать `<script>` в файл и `node --check` (встроенный JS node --check не парит — `CORE\SKILL_core_edit_gotchas.md` §35).
 - **Грабель Windows (21.12.2026):** `allow_reuse_address` + SO_REUSEADDR позволяет двойной bind 8770 — призрачные старые пульты перехватывают соединения, новые процессы «running», но молчат. Перед проверкой API сверять PID слушателя (`Get-NetTCPConnection -LocalPort 8770`) с PID запуска; снять призрака адресно. Эталон прогона V3: `/api/status` → total=59 s3d=7 site=200; `POST /api/backup files` → 1 788 092 B, sha256 ok, zip test ok.
+
+## 10. V4: два сниппета, push_player, clear_cache (21.12.2026; баттл DeepSeek 5 раундов)
+- **Разделение (слово владельца + вердикт DeepSeek):** №1 `WP_СНИППЕТ_API_МОСТ.php` — токен, MIME-фильтры только вокруг `media_handle_sideload`, приёмники `steklo3d_sync|steklo3d_backup|steklo3d_push_player|steklo3d_clear_cache` (admin_post _nopriv/_priv + `init` priority 1 по `?steklo3d_api=`), `while(ob_get_level()) ob_end_clean()`, только JSON. №2 — только кнопка/шорткод `[3d]`/CSS/JS/WebGL при `is_singular('products')`; без токена, маршрутов, MIME.
+- **push_player (контракт):** JSON `{snippet|name, snippet_id, content, sha256}` → `{ok,id,name,sha256_before,sha256_after,bytes}`; ошибки 403/405/400 `bad_json`/404/409 `ambiguous`/422 `invalid_code` (`inline_html|brace_mismatch|nowdoc_unclosed`)/500/504. Поиск по `$wpdb->prefix.snippets` (id приоритетно), бэкап прежнего кода в `wp_options steklo3d_snippet_backup_{id}` ДО `$wpdb->update` (`code`+`modified`), `clean_active_snippets_cache` при наличии.
+- **Валидация кода (ФАКТ):** хранимый код без php-тега, поэтому `token_get_all("\x3c?php\n" . $code)` — без префикса весь код = `T_INLINE_HTML` (это ответ DeepSeek раунда 1 против формы хранения, поправка принята в раунде 5); баланс `{}` с `T_CURLY_OPEN`/`T_DOLLAR_OPEN_CURLY_BRACES`; парность nowdoc.
+- **clear_cache:** JSON `{scope:["autoptimize","wpsc"]}` → `{ok,cleared:{...}}`; `autoptimizeCache::clearall()` в try, `wp_cache_clear_cache()`/`prune_super_cache()`.
+- **Плеер №2 (баттл):** `wp_unique_id('steklo3d-')` вместо ID из post_id (иначе дубли при нескольких вызовах), `a.closest('.steklo3d-wrap')` + `wrap.querySelector('.steklo3d-viewer')`, идемпотентный делегированный клик, `<script data-noptimize="1">`, CSS `.steklo3d-wrap .steklo3d-btn` + `appearance:none`.
+- **Бэкап (баттл раунд 3):** дедлайн 120 c `<` таймаута ноги 180 c, `register_shutdown_function` unlink tmp, пагинация `LIMIT 1000 OFFSET`, `$wpdb->flush()`, view — только DDL, баг `break` при >8 МБ → `continue` (было PHP:812), проверки `$zip->addFile`/`zip->close`, `Content-Encoding: identity`, пустой файл → 500 JSON.
+- **Нога V4:** CLI `--push-player [--player-id N|--player-name "..."]`, `--clear_cache`; `player_snippet_id`/`player_snippet_name` в конфиге; JSON-эндпоинты `POST /api/push_player`, `POST /api/clear_cache`; UI-кнопки «Обновить 3D-плеер»/«Сбросить кэш сайта»; preflight (непусто, ≤262144 B, UTF-8, нет php-тега, nowdoc-пары), успех только при `Content-Type: json` + `ok` + `sha256_after == local`; state `player {id,sha256_after,bytes,at}`.
+- **Проверки 21.12.2026:** py_compile OK, `--help` показывает новые флаги; №1: 415 строк, `<?php`=0, `?>`=0, скобки 71/71 (стриппер с учётом строк/комментариев); №2: 567 строк, nowdoc 3/3, скобки 152/152. PHP CLI на машине нет — синтаксис окончательно проверится при вклейке в Code Snippets.
+- **Открытый факт (раунд 4):** серверный HTML отзывов — чистый UTF-8 (`byte_test.py`: cp1251-иглы нет, D0–D1 байты), но CDP-скриншот показывал mojibake в мелких runs; рабочая гипотеза — cp1251-литералы внутри JS-бандла. Не закрыто.
+- **Граница:** POST на боевой сайт — только по прямому слову владельца; до этого `push_player` не запускать. Имя/id сниппета №2 на сайте задаются в конфиге или флагами.
