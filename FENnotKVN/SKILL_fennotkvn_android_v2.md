@@ -101,3 +101,10 @@ Android-приложение `D:\AI\tools\FENnotKVN\android\` — форк `io.g
 - **Тесты (JVM/Robolectric):** `XrayConfigTest` (генерация XHTTP), `MainLayoutRegressionTest` (ScrollView/fillViewport, planet 200dp/FIT_CENTER, кнопки), `LineDiagTest` (bestMode/MTU). **Сервисный тест невозможен на JVM**: конструктор `ByeDpiVpnService` инициализирует `ByeDpiProxy` JNI (`UnsatisfiedLinkError: no byedpi`) → lifecycle FGS проверять только инструментально/adb.
 - **test_android.py:** добавлен `android XHTTP config via xray -test` (5 проверок в pc); phone-режим ставит `dist\FENnotKVN-debug.apk`, чистит logcat, ловит `FGS`/`FATAL`, `tun0 mtu 1400`, `UnderlyingNetworks`.
 - **Сборка:** `TEST_ANDROID.bat` → **5/5 PASS**, APK ~176 MB (два Go-движка, native libs); ABI оставлены `arm64-v8a`/`armeabi-v7a` (x86 убраны для размера).
+
+## 14. Приёмка 21.12.2026: UI ок, тест линии под VPN
+- Скриншот 21.12: UI исправлен — планета целиком, скролл работает, статус «не выбрана».
+- «Тест линии» при **активном VPN** показал DNS FAIL / TCP TIMEOUT / TLS DROP / UDP:53 TIMEOUT / IPv6 true → замер идёт через туннель и не отражает линию. Фикс: `LineDiag.Result.vpnActive` (детект `TRANSPORT_VPN` в `ConnectivityManager.allNetworks`), в диалоге предупреждение «VPN активен…», а «ОК» не применяет режим при активном VPN.
+- `E ActivityThread: fail in deliverResultsIfNeeded NullPointerException Bundle.getString` на 16:26/16:28 — **фреймворк/MIUI**, без app-фреймов, не FATAL; наши launcher-ы уже guard-ят `resultCode/data`, подавить из приложения нельзя (шум, не краш).
+- IPv6 на мобильной сети может быть `true` (в отличие от домашней линии) — учитывать при автоподборе.
+- Проверка: `TEST_ANDROID.bat` → **5/5 PASS**, APK 176 263 147 B опубликован.
