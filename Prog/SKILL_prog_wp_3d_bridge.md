@@ -4,7 +4,7 @@ system: Prog
 description: Use when: «Мост на сайт» steklosfera33.ru — синхронизация каталога и .s3d (S3D4) с WordPress, PHP-сниппет Code Snippets, приёмник по токену, веб-пульт 8770, портативность на шаре Z:.
 when: мост на сайт, steklosfera33, WordPress, wp-json, Code Snippets, ACF, model_3d_s3d, catalog_3d_sync, каталожный шифр, STEKLO3D_SYNC_TOKEN, портативный пульт
 priority: high
-date: 20.12.2026
+date: 21.12.2026
 executor: Kilo
 ---
 
@@ -24,12 +24,18 @@ executor: Kilo
 ## 3. Сниппет Code Snippets — обязательная форма
 - Файл начинается с `/**` без `<?php` (scope Code Snippets); вывод HTML/CSS/JS — только nowdoc `<<<'HTML' ... HTML;` (кавыки обязательны: `$` JS не интерполируется); ноль тегов `?>`/`<?php` внутри — иначе eval-режим ломает сниппет (проверено скриптом: `?>`=0, `<?php`=0, скобки 177/177, nowdoc 3/3, UTF-8 без BOM).
 - Приёмник: `const STEKLO3D_SYNC_TOKEN` (L9), хукос `admin_post_nopriv_steklo3d_sync`/`admin_post_steklo3d_sync`+`init` с guard-флагом, проверка `hash_equals` по `X-Steklo-Token` → 403; POST multipart `code`+`file`; товар CPT `products` по ACF `catalog_number`, фолбэк title/slug; `media_handle_sideload()`; запись в `model_3d_s3d` (`update_field`/`update_post_meta`); JSON-ответ со ссылкой на товар.
+- ФАКТ 21.12.2026 (изоляция): кнопка переименована в «3D-модель (интерактив)» (`type="button"`, handler на capture с `e.stopPropagation()` — галерея рендеров темы не перехватывает); CSS+JS `wp_footer` выводятся только при `is_singular('products')` (селекторы — только `.steklo3d-*`, глобальных тегов темы нет); токен зашит: `ZgQcGTofLDRCnuaVmEtXLtWeEjrYWvAo`.
+- Приёмник бэкапа `action=steklo3d_backup` (тот же токен, POST): `mode=db` — SQL-дамп всех таблиц `$wpdb` → `.sql.gz` (`gzopen wb9` chunk); `mode=files` — ZipArchive: активная тема + `wp_snippets`→`snippets.json` + `uploads` (исключая `cache/`, `updraft/`, `backup*`, файл >8 МБ, entries >8000); ответ — attachment + заголовок `X-Steklo-Sha256` (для сверки на ноге).
 
-## 4. Синхронизатор `catalog_3d_sync.py` (V1)
-- Режимы: CLI `--code DF-401-XXX`, `--all`, `--dry-run`; веб-пульт `--web` на `0.0.0.0:8770` (LAN) с таблицей папок каталога (шифр, .s3d, размер, версия магии, число состояний) и кнопкой «Отправить на сайт».
+## 4. Синхронизатор `catalog_3d_sync.py` (V2, 21.12.2026)
+- Режимы: CLI `--code ШИФР`, `--all`, `--dry-run`, `--backup`, `--web` (пульт `0.0.0.0:8770`).
+- Скан ВСЕЙ продукции (фильтр `DF-401-*` убран): все разделы каталога (24), папки продукции — прямые дети раздела или верхний уровень, если имя похоже на шифр (`CODE_RE`); служебное исключено (`SERVICE_RE`: `000_`, архив, `_old`, `old`). ФАКТ счётчика 21.12.2026: **325 папок продукции**, `.s3d` в 7.
+- Пульт: колонка «Раздел», фильтр по серии (`select`) + поиск по шифру (`input`, client-side), пакетная отправка по текущему фильтру; кнопки бэкапа (`/backup` POST).
+- Бэкап: POST на приёмник, сохранение в `backup_dir` (конфиг; на этом ПК `D:\AI\backup\site_steklosfera33`, с другого ПК — relative `backups\` на Z:) в подпапку `<дата>\`; проверка: `X-Steklo-Sha256` против `hashlib.sha256` + gzip-CRC (`gzip.decompress`) / `zipfile.testzip`.
+- Исправлен баг V1: `f.stat().size` → `st_size`.
 - Разбор заголовка `.s3d` — собственная varint-петля (зеркало `mesh_codec.py:101–130`), импорт `mesh_codec` запрещён (портативность).
-- **Грабли:** varint-петля обязана иметь `i += 1` и guard по длине; консольный вывод кириллицы на cp1251 даёт `UnicodeEncodeError` — маркеры в консоли ASCII (`->`), полный текст — в файл.
-- Dry-run-эталон (20.12.2026): `DF-401-002.s3d · 125177 B · S3D4 · состояний 2` — сеть не трогается.
+- **Грабли:** varint-петля обязана иметь `i += 1` и guard по длине; консольный вывод кириллицы на cp1251 даёт `UnicodeEncodeError` — маркеры в консоли ASCII (`->`), полный текст — в файл. **Грабель 21.12.2026:** в Python ≥3.11 глобальный `(?i)` нельзя внутри альтернативы (`re.PatternError: global flags not at the start`) — только scoped `(?i:...)`.
+- Dry-run-эталон (20.12.2026): `DF-401-002.s3d · 125177 B · S3D4 · состояний 2` — сеть не трогается; на 21.12.2026 файл на диске — 125143 B.
 
 ## 5. Запуск (порядок)
 1) Вставить сниппет в Code Snippets (PHP-тип), задать `STEKLO3D_SYNC_TOKEN`.
@@ -40,3 +46,9 @@ executor: Kilo
 ## 6. Предложения по скиллам (правило №9)
 - `Python\SKILL_python_hidden_run.md` / `Prog`: добавить «varint-петли требуют `i += 1` и guard по len»; «ASCII-маркеры в консоли при cp1251».
 - `SKILL_index.md`: строка на этот скилл добавлена (20.12.2026).
+- Предложение (21.12.2026): в `CORE\SKILL_core_grabli_general.md` — «regex-флаги в Python ≥3.11: только scoped `(?i:...)` внутри альтернативы».
+
+## 7. Факты 21.12.2026 (V2)
+- Токен генерирован CSPRNG (`RandomNumberGenerator`) по 64-символьному алфавиту A–Z/a–z/0–9 (`byte % 64`, без bias). Грабель: алфавит <64 символов теряет байты ≥ len (токен укорачивается) — алфавит обязан быть ровно 64.
+- Живой токен (PHP L9 + `site_bridge_config.json`): `ZgQcGTofLDRCnuaVmEtXLtWeEjrYWvAo`; `backup_dir` в конфиге.
+- Пульт 8770 перезапущен (старый PID снят адресно), GET `/` отвечает: 325 строк, фильтр, поиск, кнопка бэкапа.
