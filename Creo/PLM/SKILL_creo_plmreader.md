@@ -243,6 +243,31 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
 - **Тесты по одному:** совместный прогон ломается на модульном `sys.exit` скриптовых тестов,
   пример — `tests\test_analog_breakdown_v240.py:131` (`sys.exit(1 if fails else 0)`).
 
+### 6.10. ПЛАНИРОВЩИК В HTTP-РЕЖИМЕ: ТИКАЕТ, НО БАЗУ `Z:` НЕ ПИШЕТ (факты 21.12.2026, слово владельца)
+
+- Тикер живёт и в HTTP-режиме: `serve()` вызывает `start_ticker()` (`plm_http.py:301`), поток
+  daemon, шаг 60 с (`plm_scheduler.py:451–462`); `PLM_SCHED_TICK=0` — отключение для тестов.
+- Canonical-ключ режима — `schedule_scan_mode` (`plm_settings.py:49`, `SET_KEYS`
+  `plm_scheduler.py:217–220`); `schedule_mode` кодом **не читается** ⇒ в `settings.json` писать
+  `schedule_scan_mode` (иначе молча берётся дефолт `normal`).
+- Задача `scan` берёт корни из `scan_roots` **Агента** с фильтром `D:` (`plm_scheduler.py:151–155`)
+  и пишет через `plm_nav_api` в **локальную** базу (`plm_nav_api.py:916–917`) ⇒ `folders` узла с
+  `Z:`-корнями планировщиком никогда не сканируются, боевая база `Z:` расписанием не обновляется.
+- `plm_web_api.scan_start` отказывает сетевой базе: «База на сетевом диске `Z:` (только просмотр)»
+  (`plm_web_api.py:975–976`); запись возможна только с явным флагом `PLM_ALLOW_NETWORK_DB=1` /
+  `PLM_ALLOW_Z=1` (`engine.py:1144–1147`, дом флага), который ни один логнер не выставляет ⇒
+  скан на `Z:` — только ручной прогон движка по прямому слову владельца.
+- Базе узла нужна миграция: код ждёт `SCHEMA_VERSION = 12` (`plm_database.py:70`), база `Z:` была
+  v7 → `scan_to_base ERROR: no such column: regen_state`; без `plm_database.py migrate` скан не
+  идёт. Правило `backup_keep: 1` ротировало бэкап `pre_migrate_...` сразу после публикации.
+- Грабля порта: `ThreadingHTTPServer` (`allow_reuse_address`) на Windows даёт **второй** `Listen`
+  на 8767 ⇒ локальная нога и узел `Z:` слушают один порт, `/api/plm/*` может попасть к любой
+  (замер 21.12.2026: PID 12096 — `D:\AI\tools\plm_reader`, PID 6216 — шарунный узел), у каждой
+  свой `settings.json` и своя база.
+- Профиль читается каждый тик (`plm_scheduler.py:262` → `plm_settings.load_settings_file()`),
+  поэтому правка `settings.json` узла действует **без перезапуска**; `state` пишется в
+  `data\plm_schedule.json` (`plm_scheduler.py:23, 50–56`) — папка создаётся при первой записи.
+
 ---
 
 ## §7. ПЛАН ПЕРЕХОДА (этапы)
