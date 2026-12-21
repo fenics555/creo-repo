@@ -34,4 +34,4 @@ Kilo Code читает `AGENTS.md` в корне открытой папки. Е
 *Создан 30.11.2026.*
 
 
-LAW_SHA256: bb2488a450c9eaad03b529e4b8ecb8f39dff3322c40d358d1066d669612e2ece
+LAW_SHA256: be462f12e21155f8491a7b8115f7848ee281db72946d31122df1aa46f22f36ae
