@@ -23,5 +23,11 @@ scan_to_base ERROR: no such column: regen_state
 3. Планировщик без дома Агента (узел) использует фолбэк `plm_web_api`; `import sys` в ветках функции
    убран (UnboundLocalError на `sys.path` в `_run_task_impl`).
 4. Порт 8767: `ExclusiveHTTPServer` (`SO_EXCLUSIVEADDRUSE`) + проверка занятости при старте — дубль
-   процессов (`D:` нога + узел `Z:`) больше не слушает один порт.
+    процессов (`D:` нога + узел `Z:`) больше не слушает один порт.
+5. На Python 3.14 после `setsockopt(SO_EXCLUSIVEADDRUSE)` любой последующий
+    `setsockopt(SO_REUSEADDR)` даёт `WSAEINVAL` (10022) — бинд не удаётся вообще; держать
+    `allow_reuse_address = False` (V259-фикс). Занятый порт при эксклюзиве даёт не только
+    `10048`, но и `WSAEACCES` (10013). V260: при `10048/10013` или живом `/status` 200 второй
+    старт не должен молча завершаться — открывает вкладку живого экземпляра
+    (`http://127.0.0.1:8767/plm/`) и спокойно выходит; тест `tests/test_port_busy_browser_v260.py`.
 ПОВТОРЫ: 1
