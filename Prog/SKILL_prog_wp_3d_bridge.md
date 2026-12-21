@@ -54,3 +54,9 @@ executor: Kilo
 - Токен генерирован CSPRNG (`RandomNumberGenerator`) по 64-символьному алфавиту A–Z/a–z/0–9 (`byte % 64`, без bias). Грабель: алфавит <64 символов теряет байты ≥ len (токен укорачивается) — алфавит обязан быть ровно 64.
 - Живой токен (PHP L9 + `site_bridge_config.json`): `ZgQcGTofLDRCnuaVmEtXLtWeEjrYWvAo`; `backup_dir` в конфиге.
 - Пульт 8770 перезапущен (старый PID снят адресно), GET `/` отвечает: 325 строк, фильтр, поиск, кнопка бэкапа.
+
+## 8. Анти-бот Beget и маршруты (зонды 21.12.2026, ФАКТ)
+- Без cookie все `/wp-admin/*` (admin-post, admin-ajax) на `Server: nginx-reuseport/1.30.9` возвращают 200 `text/html` 273 B — JS-челлендж `beget=begetok` (`set_cookie(); location.reload();`). Фронтенд POST `/?steklo3d_api=...` проходит без челленджа.
+- С `Cookie: beget=begetok`: `admin-post.php?action=steklo3d_backup` → **403 JSON `{"ok":false,"error":"token"}`** — сниппет на сайте стоит и handler жив. `admin-ajax.php` без cookie-проблемы возвращает `0`, потому что там dispatch только `wp_ajax(_nopriv)_*`, а у нас только `admin_post(_nopriv)_*`.
+- Решение: все запросы ноги несут `Cookie: beget=begetok` + `User-Agent: Mozilla/5.0`; PHP-вход — единый `init` приоритет 1 (admin-post ИЛИ `$_GET['steklo3d_api']=sync|backup`) + `while (ob_get_level()) { ob_end_clean(); }` перед отдачей; перед сохранением файла нога проверяет магию (`\x1f\x8b` для `.sql.gz`, `PK\x03\x04` для `.zip`, JSON для sync) и `text/html`/`<500 B` — битое не сохраняется, пишется диагностика.
+- Sync при обновлении товара: старый `model_3d_s3d` ID (`get_post_meta`) удаляется через `wp_delete_attachment($old_id, true)` до записи нового.
