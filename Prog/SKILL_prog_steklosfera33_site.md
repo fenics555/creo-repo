@@ -83,3 +83,11 @@ executor: Kilo
 - FOUSC: первый кадр со стилями — AO-агрегат inline `<style media="all">` (offset 1213) + патч `data-noptimize` (offset 129079). Факт: `autoptimize_exclude_css` темы в агрегат не добавляет (`link[rel=stylesheet][href*="maksimsov/css"]` = 0, правила темы остаются в inline-агрегате) → FOUSC снимается inline-агрегатом, исключение проявится только после перестройки AO-кэша.
 - Грабель скриншотов: `--screenshot` в headless снимает только вьюпорт; full-page — только `Page.captureScreenshot{captureBeyondViewport:true}`; для crop обязателен и `clip`, и `captureBeyondViewport` (иначе пустой кадр). Скриншоты удалены по завершении (слово владельца).
 - Остаток, не покрытый патчем: на каталоге `.products-categories` = 1440px > container 1190 (отрицательные поля −125px) — отдельная проблема, править только по слову владельца.
+
+## 9. ФАКТ 21.12.2026 (десктоп-выравнивание .products-categories, остаток закрыт)
+
+- В `WP_СНИППЕТ_CSS_ФИКС.php` добавлен блок `@media (min-width: 1200px) { .products-categories { max-width: 1190px; margin-left: auto; margin-right: auto; } }` — перекрывает `margin-left/right: calc(((1440px - 1190px)/2) * (-1))` = −125px из `style.css`; mobile-поля −25px из `responsive.css` не тронуты.
+- Push по имени → `{"ok":true,"id":11,"status":200,"bytes":2704,"sha256_after":"05b91c218735fa2a…2f1b24a4"}` — ОБНОВЛЕНИЕ существующего сниппета (не новый); `POST /api/clear_cache` → `cleared {autoptimize: true, wpsc: true}`. Бэкап прежнего кода — штатно на сайте: `wp_options steklo3d_snippet_backup_{id}` создаётся ДО `$wpdb->update`, локальная копия с шара не нужна.
+- Замер после (headless Chrome + CDP, вьюпорт 1440): `.products-categories` = **1190px**, `margin-left/right = 0px`, `x = 125` — совпадает с `.container` (`w=1190, x=125`), блок стоит по контейнеру.
+- Грабель удаления tmp-папки: `Remove-Item` не работал, пока жив headless-Chrome держал `lockfile`/`WebStorage`/`Sync Data`; снял адресно по `CommandLine` (`Get-CimInstance Win32_Process`, основной PID 29420 + дети), не по имени процесса (§4.5). Профиль CDP (`profile_cdp*`) живёт внутри tmp-папки — удаляется вместе с ней.
+- Крах зафиксирован: `crash\SKILL_crash_bash-zshare_result_word_crash.md` (ПОВТОРЫ 1) — консольный вызов с `Z:` вернул служебную строку вместо вывода; в `INBOX.md` была `[VIEW] ЗАЩИТА IDLE` (не КРАХ).

@@ -63,7 +63,7 @@ executor: Cline
 
 ---
 
-## 2. Консоль и процессы (`run_commands` / PowerShell / Python) — 9 шт.
+## 2. Консоль и процессы (`run_commands` / PowerShell / Python) — 10 шт.
 *   `SKILL_crash_command-30s-timeout` — `run_commands` падает с `Command timed out after 30000ms`.
 *   `crash_command_timeout_kills_process_tree` — `Start-Process cmd /c` и таймаут рвут всё дерево процессов вместе с результатом.
 *   `SKILL_crash_ctl-inline-stderr-truncated` — рестарт или проба через инлайн `python -c` в PowerShell гибнет с обрезанным stderr.
@@ -74,6 +74,7 @@ executor: Cline
 *   `crash_python_open-number-invalid-handle` — `open()` в Python получает число вместо пути (`OSError: Invalid argument` / `TypeError`).
 *   `SKILL_crash_sys-stdout-closed-on-import` — проба падает с `ValueError: I/O operation on closed file` после переопределения `sys.stdout` при импорте.
 *   `SKILL_crash_mass-replace-swapped-pairs` — инверсия пар при массовой замене скриптом без dry-run (п. 4.9).
+*   `SKILL_crash_bash-zshare_result_word_crash` — вызов консоли с `Z:` вместо вывода возвращает служебную строку «встал крах»; сверять `INBOX.md` и запрашивать чтение конкретной папки шара (§4.2); ПОВТОРЫ: 1.
 
 ---
 
