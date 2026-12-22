@@ -446,3 +446,16 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
 - **Сайт/пульт** (`Z:\...\000_АВТОМАТИЗАЦИЯ\catalog_3d_sync.py`, порт 8770): `scan()` только ищет первый `*.s3d`
   в папке изделия; генерации в пульте нет. На 22.12.2026: 253 изделия, `.s3d` у 7 (S3D4, 60–125 КБ),
   отправлен на сайт 1 (`DF-401-002`, product_id 646).
+
+### Рабочий путь VRML→S3D (живой прогон 22.12.2026, 23-1017GRI)
+- Creo: `parametric.exe -g:no_graphics -i:rpc_input`, **start-in `Z:\PTC\CREO-START\START-STD`**
+  (в кэше `config.pro` вычищены `Z:`-строки = search paths; иначе компоненты не находятся).
+- `creo_export.bat vrml "…\23-1017gri.asm" <out>` даёт 11 VRML деталей (25 534–130 789 Б, IFS 8–86,
+  `Appearance` у цветных) + `23-1017gri_asm.wrl` 9 885 Б с **20 `Inline`** (геометрия только в деталях).
+- `mesh_builder.parse_wrl(asm_text, base_dir=<out>)` разворачивает `Inline` + `Transform` и даёт
+  **verts 6722 / faces 13162 / colors 13162** — точно как эталон `DF-401-002.s3d` (S3D4, 125 143 Б);
+  `mesh_codec.encode` → **S3D2 102 832 Б**. Ориентация/состояния в объединённом S3D2 не пишутся.
+- Состояния (`KATALOG`) — только через `pfcAssembly.ExplodedState.Activate` (J-Link) или CREOSON
+  `view:list_exploded` (`explode_collect.py`); просмотрщики выбирают `KATALOG`/`КАТАЛОГ`, иначе `base`/«ПО УМОЛЧАНИЮ».
+- Грабля 22.12.2026: скачанный `.prt` может быть **datum-only** (фичи AXES/PLANES, body surfaces=0) —
+  STEP/VRML такого файла пуст правомерно; сборку надо строить из `.asm` с полным набором компонентов.

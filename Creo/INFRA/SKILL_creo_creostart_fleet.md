@@ -111,8 +111,13 @@ D:\PTC\CREO13\Creo 13.4.1.0\Common Files\                    ← x86e_win64\lib\
 - `CREO-START.bat` / `Creo_LOCAL.bat` в конце делают `start "" "%CREO_EXE%"` — это ВИДИМОЕ окно;
   для фоновой работы агента их не использовать (CREO-START ещё и открывает браузер и агента).
 - Скрытый старт (живой прогон 22.12.2026):
-  `Start-Process "D:\PTC\CREO13\Creo 13.4.1.0\Parametric\bin\parametric.exe" -ArgumentList '-g:no_graphics -i:rpc_input' -WorkingDirectory "D:\PTC\CREO-LOCAL-SETUP\CREO-LOCAL-START" -WindowStyle Hidden`.
+  `Start-Process "D:\PTC\CREO13\Creo 13.4.1.0\Parametric\bin\parametric.exe" -ArgumentList '-g:no_graphics -i:rpc_input' -WorkingDirectory "Z:\PTC\CREO-START\START-STD" -WindowStyle Hidden`.
   Факт из `std.out`: `Running Pro/Engineer in no_graphics mode.  No windows will be displayed`.
+- **Рабочий каталог (start-in) — только `Z:\PTC\CREO-START\START-STD`**, не локальный кэш:
+  `CREO-START.bat:39` вычищает из кэш-копии `config.pro` все строки с `Z:`, то есть **search paths**;
+  со стартом из кэша сборка не находит компоненты → пустой VRML (0 граней, 0 Inline), хотя деталь
+  с гранями экспортируется. Живой прогон 22.12.2026: старт из START-STD дал 11 VRML деталей
+  25–130 КБ и главный `.asm.wrl` 9,9 КБ с 20 `Inline`.
 - **Оба ключа обязательны для J-Link:** `-g:no_graphics` (без окна) + `-i:rpc_input` (J-Link-сервер).
   Без `-i:rpc_input` `creo_export` даёт `XToolkitNotFound` (живой прогон 22.12.2026;
   подтверждение — `API\SKILL_creo_jlink_direct.md` §факты 18.12.2026).
