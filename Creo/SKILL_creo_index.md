@@ -72,7 +72,7 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davyd
   (97 частей против 19 элементов) — `split` по нему НЕ режет фичи.
 - **`Creo\READ\SKILL_creo_bit_level_anatomy.md`** — «**KEYS OVER WINDOWS**»: искать КЛЮЧИ
   (`type\0`, `ref_id\0`, `sub_feat_id\0`), а не окна.
-| `API\` | `SKILL_creo_creojs_api.md` (Creo.JS/`pfc*`), `SKILL_creo_api_ecosystem.md` (каналы: OTK/JLINK/VB/Web.Link/CREOSON), `SKILL_creo_api_overview_help.md` (обзор API CREO13 по справке: опции TOOLKIT, PDF-руководства), `SKILL_creo_sdk_examples_common_files.md` (Common Files: HTML-доки API и примеры кода, русское GSG) |
+| `API\` | `SKILL_creo_creojs_api.md` (Creo.JS/`pfc*`), `SKILL_creo_api_ecosystem.md` (каналы: OTK/JLINK/VB/Web.Link/CREOSON), `SKILL_creo_api_overview_help.md` (обзор API CREO13 по справке: опции TOOLKIT, PDF-руководства), `SKILL_creo_sdk_examples_common_files.md` (Common Files: HTML-доки API и примеры кода, русское GSG), `SKILL_creo_jlink_raster_render.md` (J-Link рендер: PNG/альфа/DPI — чего нет; DisplayStyle только через View2D; датумы; PDF из чертежа) |
 | `DOCS\` | `SKILL_creo_docs_map.md` (где хелпы/PDF/API-руководства в `D:\PTC\CREO12`), `SKILL_creo_dtl_options_help.md` (.dtl-настройки чертежа по справке CREO13) |
 | `CREOSON\` | `SKILL_creo_creoson_workflow.md` (цикл, переключение папок), `SKILL_creo_creoson_complete.md` (карта API), `SKILL_creo_creoson_sessions_workdirs.md` (сессии/папки), `SKILL_creo_commands.md` (подбор команды), `SKILL_creo_creoson_write_rules.md` (пишущие), `SKILL_creo_creoson_rename_mechanism.md` (rename), `SKILL_creo_creoson_probe_method.md` (пробы) |
 | `COPY\` | `SKILL_creo_copy_assembly_project.md` (умная копия проекта), `SKILL_creo_copy_rename.md` (методика копии/переименования) |

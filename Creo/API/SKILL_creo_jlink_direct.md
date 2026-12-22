@@ -37,7 +37,8 @@ System.loadLibrary("pfcasyncmt");           // или pfcasync
 - JVM-флаг `-Djava.library.path="<те же две папки>"`;
 - `PRO_COMM_MSG_EXE` = `...\x86e_win64\obj\pro_comm_msg.exe`;
 - classpath: `pfcasync.jar` (`Common Files\text\java`) + `pfcasyncmt`.
-  ⚠️ Пробелы в пути ломают classpath при `Start-Process` → держать `pfcasync.jar` рядом с классом, `-cp ".;pfcasync.jar"`.
+   ⚠️ Пробелы в пути ломают classpath при `Start-Process` → держать `pfcasync.jar` рядом с классом, `-cp ".;pfcasync.jar"`.
+   - **Версия jar (22.12.2026, `javap`):** копия в `D:\AI\tools\agent\creo_export\pfcasync.jar` = **CREO12** (1 205 062 Б), боевая — **CREO13** `...\Common Files\text\java\pfcasync.jar` (1 207 728 Б). `RasterType`/`DotsPerInch`/`RasterDepth` на обеих **одинаковы** (PNG нет, DPI ≤ 600). Ограничения рендера — `Creo\API\SKILL_creo_jlink_raster_render.md`.
 
 ## ПОДКЛЮЧЕНИЕ / ЗАПУСК / ЗАВЕРШЕНИЕ
 ```java
