@@ -459,3 +459,13 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
   `view:list_exploded` (`explode_collect.py`); просмотрщики выбирают `KATALOG`/`КАТАЛОГ`, иначе `base`/«ПО УМОЛЧАНИЮ».
 - Грабля 22.12.2026: скачанный `.prt` может быть **datum-only** (фичи AXES/PLANES, body surfaces=0) —
   STEP/VRML такого файла пуст правомерно; сборку надо строить из `.asm` с полным набором компонентов.
+
+### S3D4 ЧИСТЫМ J-LINK, БЕЗ CREOSON (слово владельца 22.12.2026)
+- **CREOSON не использовать нигде.** Ранее `explode_collect.py` собирал S3D4 через CREOSON — зависимость снимается:
+  конвейер `creo_export.bat inst` (дамп `#STATE/#INST/TF1` по состояниям) + `creo_export.bat vrml` по каждому
+  состоянию + `mesh_builder.build_from_live` + `mesh_codec.encode`. Детали см. `Creo\API\SKILL_creo_jlink_direct.md`
+  §«Конвейер S3D4 без CREOSON» (живые замеры 23-1017GRI и P-527-TG-1F).
+- `ExplodedState.Activate()` в Creo 13 доступен через J-Link (старый комментарий в `explode_collect.py:6` устарел);
+  `GetIsExploded()` после Activate может быть false — это норма, трансформы компонентов уже переставлены.
+- В `mesh_blobs` S3D4 ещё не записан (этап пакета 22.12.2026); грани/инстансы/состояния живут в файлах `.s3d`
+  в папках каталога (`*.s3d.pre_jlink` — бэкапы старых файлов).

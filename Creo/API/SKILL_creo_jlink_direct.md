@@ -405,3 +405,20 @@ CREOSON остаётся нужен инструментам агента (`creo
   причину (`ERR: com.ptc.pfc...`). Время `build` < 1 с — верный признак раннего выхода батника.
 - Живой факт: деталь `23-1017gri-01-dor.prt` (398 КБ) при живой сессии экспортируется за секунды;
   сборка требует, чтобы все компоненты были доступны Creo (копия одного `.asm` в temp без деталей — нет).
+
+## КОНВЕЙЕР S3D4 БЕЗ CREOSON (слово владельца 22.12.2026: CREOSON не использовать)
+- **Запрет:** CREOSON (`view:list_exploded`, `view:activate`) — НЕ применять. Только чистый J-Link (`pfcasync.jar`).
+- Механизм (проверен на 23-1017GRI и P-527-TG-1F): `creo_export.bat inst <asm> <out>` → дамп `#STATES/#STATE/#INST/TF1`
+  (TF1 = ComponentPath.GetTransform(true) по состояниям); `creo_export.bat vrml <asm> <dir> <state>` по каждому
+  состоянию (`""`=base/UnExplode, затем `JPEG`, `KATALOG`, `RAZN`) → в подпапке лежит главный `<asm>_asm.wrl`
+  с `Inline` на `<part>_prt.wrl`; `mesh_builder.build_from_live(<dir>/base, dump)` → `{mesh, instances, states, face_inst}`;
+  `mesh_codec.encode(...)` → **S3D4**.
+- Живые числа: 23-1017GRI — inst 20, JPEG 12 / KATALOG 7, 13 162 грани, 123 896 Б; P-527-TG-1F — inst 24,
+  JPEG 13 / KATALOG 8 / RAZN 17, 17 674 грани, 157 119 Б (эталон завода — 125 143 Б).
+- Грабля: Creo пишет `.wrl`-файлы в OEM-кодировке, а `Inline url` — в UTF-8; перед `build_from_live` нормализовать
+  ссылки (не-ASCII → `.` в маске, сопоставить с фактическими именами), иначе `FileNotFoundError` на кириллице.
+- **RAM пакетного прогона:** каждая сборка остаётся в сессии Creo — пакет забивает память; вызывать
+  `Session.EraseUndisplayedModels()` каждые ~10 моделей отдельным J-Link-вызовом (проверено: `ERASE OK`), иначе сессия пухнет.
+- Состояние `Разнесение По Умолчанию` (кириллица в имени) через cmd не передаётся — перечислять состояния через
+  `vrml ... "*"` (звёздочка через cmd/`%*` РАСШИРЯЕТСЯ — вызывать только через Python `subprocess` без shell)
+  либо брать ASCII-имена `JPEG/KATALOG/RAZN`.

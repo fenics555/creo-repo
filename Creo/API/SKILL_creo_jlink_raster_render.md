@@ -94,6 +94,24 @@ com.ptc.pfc.pfcSession.BaseSession:
 - Чертёж `23-1017gri-jpeg.drw`: 1 лист, **1 вид `new_view_1`, масштаб 0.5** (матрица вида — отдельная, из `View2D.GetTransform()`).
 - Вывод: заводской кадр `1:1` вероятнее всего = вид `JPEG` (или `KATALOG`) на сборке; активация вида/состояния — отдельное решение (владелец утверждает до правки `creo_render`).
 
+## 11. ЧТО J-LINK ДАЁТ/НЕ ДАЁТ ДЛЯ ПИКСЕЛЬНОГО КАДРА (замер 22.12.2026, справка D:)
+- `Session.SetConfigOption("display","SHADED")` принимается, но у **модельного** окна стиль всё равно рисуется как
+  `HIDDENVIS` (внутренние линии видны); `shade_with` — про datum-кривые (`to_control_shading_quality.html:45`),
+  `EDGES` отвергается; рёбра при shade рисуются всегда (`system_colors\default.scl:21` `SYSTEM_SHADED_EDGE_COLOR`).
+- **`DISPSTYLE_SHADED_WITH_EDGES` есть только у `pfcView2D.ViewDisplay.SetStyle`** (`Drawing_View_Display_Information.html:66`);
+  у модели `SetStyle` в J-Link нет (javap `pfcModel.Model`).
+- `SetCurrentViewTransform`/`RetrieveView("JPEG")` на сборке → `XToolkitBadInputs`/`XToolkitGeneralError`
+  (камеру по сохранённому виду не поставить); `CurrentViewRotate(CoordAxis,deg)` работает — только подбор.
+- Слои: `Layer.GetStatus/SetStatus(LAYER_NORMAL|DISPLAY|BLANK|HIDDEN)`, `ListItems`; `GetDisplayStatus` нет.
+  У 23-1017GRI слоёв всего 2 (`AXES`, `PLANES`, оба NORMAL) — жёлтые технологические надписи это **3D-аннотации**,
+  для них J-Link-опции `display_annotations`/`display_notes` дают `XToolkitNotFound` (опции нет в Creo 13).
+- Экспорт окна чертежа (`Window.ExportRasterImage` на `Model2D`) → `XToolkitGeneralError` (не поддержан),
+  хотя модель из окна экспортируется. `Window.Activate()` на чертёжном окне → `XToolkitBadContext`.
+- Вывод: прозрачный кадр с модели получается, но **чистый «shaded+edges» без аннотаций и с камерой завода**
+  через J-Link напрямую не гарантируется; рабочий обход — камера подбором `CurrentViewRotate` + сверка с заводским
+  PNG (mask/IoU), либо рендер вида чертежа после решения экспорта (открытый вопрос).
+- **CREOSON для рендера/состояний не использовать** (слово владельца 22.12.2026).
+
 ## 8. Связи (что меняет решение здесь)
 - `Creo\API\SKILL_creo_jlink_direct.md` — Connect/Start, лицензии, `ITEM_EXPLODED_STATE`, грабли `XUnknownModelExtension`.
 - `Prog\SKILL_prog_3d_viewer_edges.md` §12/§16 — канон кадра (`up=[0,0,-1]`, `az=90 el=30`) и паспорт эталонного PNG, по которому сверяется приёмка.
