@@ -279,6 +279,20 @@ plm_reader/settings/settings.json    ← ВСЁ, что зависит от МА
 - Узел обновлён POST-механизмом (V259, post-check OK); гейт заработает после **перезапуска**
   процесса узла (код в памяти), ключ — через API `POST /api/plm/settings` (apply).
   Замер 21.12: PID 12096 (`D:`) погашен, слушает только PID 6216 (`Z:`).
+
+### 6.11. ПРАВИЛО: ДОМ ПЕРЕД ИМПОРТОМ ПРОЕКТА-ХОЗЯИНА (слово владельца, 22.12.2026, dir=BRIDGE_PURE_EXPLORER_PLUS_AND_PLM_NAV)
+- Правка `.py` чужого проекта-хозяина из Агента: `sys.path.insert(0, <дом проекта>)` **перед**
+  импортом его модулей. В `plm_nav_api.py` — хелпер `_sched()`: `PLM_DIR` в `sys.path` перед
+  `import plm_scheduler`; иначе вкладка «Планировщик» даёт `No module named 'plm_scheduler'`
+  (у прокси в пути только `TOOLS_DIR`, а пакетный импорт `plm_reader.plm_scheduler` не годится —
+  `plm_scheduler` тянет `plm_settings` плоско). Все 4 ручки `/api/plm/schedule*` — только через
+  `_sched()`; в `agent.py` дом вставляется перед импортом тикера.
+- Регресс: `tests/test_sched_syspath_v264.py` (7/7) — репро ошибки, `_sched()` резолвит дом,
+  статическая проверка (прямые импорты только внутри `_sched()`, ручки через `_sched()`),
+  read-only `list_schedule()`.
+- В память живого процесса входит только после штатного перезапуска Агента (`ctl.py`,
+  адресно по PID, `pythonw` без окон). «Топ-сборки»: `ui/plm/plm.js` — кнопка «Показать ещё»
+  у счётчика «показано N из total» (бэкенд `plm_web_api.tops` читает `offset`).
 - Crash-скилл симптома скана по старой схеме: `crash\SKILL_crash_plm_network_db_schema_v7.md`.
 
 ---
