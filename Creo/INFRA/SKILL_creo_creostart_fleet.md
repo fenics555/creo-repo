@@ -105,3 +105,19 @@ D:\PTC\CREO13\Creo 13.4.1.0\Common Files\                    ← x86e_win64\lib\
   поэтому локальные пути (TEMP, trails, last_session) в ней указывают на `D:\PTC\CREO-LOCAL-SETUP` каждой машины.
 - Папка скиллов крахов переименована: теперь `D:\AI\repo\crash\` (папки `ВЫЛЕТЫ` больше нет,
   проверено 17.09.2026); конституция — `crash\SKILL_crash_constitution.md`.
+
+## ЗАПУСК CREO ДЛЯ АГЕНТА — СКРЫТО (слово владельца 22.12.2026)
+- **Окна Creo у пользователя не появляются.** Агентские прогоны — только скрытый старт.
+- `CREO-START.bat` / `Creo_LOCAL.bat` в конце делают `start "" "%CREO_EXE%"` — это ВИДИМОЕ окно;
+  для фоновой работы агента их не использовать (CREO-START ещё и открывает браузер и агента).
+- Скрытый старт (живой прогон 22.12.2026):
+  `Start-Process "D:\PTC\CREO13\Creo 13.4.1.0\Parametric\bin\parametric.exe" -ArgumentList '-g:no_graphics -i:rpc_input' -WorkingDirectory "D:\PTC\CREO-LOCAL-SETUP\CREO-LOCAL-START" -WindowStyle Hidden`.
+  Факт из `std.out`: `Running Pro/Engineer in no_graphics mode.  No windows will be displayed`.
+- **Оба ключа обязательны для J-Link:** `-g:no_graphics` (без окна) + `-i:rpc_input` (J-Link-сервер).
+  Без `-i:rpc_input` `creo_export` даёт `XToolkitNotFound` (живой прогон 22.12.2026;
+  подтверждение — `API\SKILL_creo_jlink_direct.md` §факты 18.12.2026).
+- **Признак живой сессии:** процессы `nmsd` + `pro_comm_msg`; в no_graphics `xtop`/`parametric`
+  в списке может отсутствовать — судить по `pro_comm_msg` и по ответу `creo_export.bat` (см. `API\SKILL_creo_jlink_direct.md`).
+- Снимать сессию адресно по PID (`Stop-Process -Id`), не по имени.
+- Перед экспортом убедиться, что сессия ПОДНЯЛАСЬ: иначе J-Link даёт `XToolkitNotFound`,
+  а `mesh_builder.build(precise=True)` молча возвращает `None`.

@@ -391,3 +391,17 @@ CREOSON остаётся нужен инструментам агента (`creo
 Карты API: `pfc_api_full_map.txt`, `pfc_api_key_methods.txt`, `pfc_methods_by_class.txt` (скрипт `parse_otk_v2.py`).
 Инструмент: `D:\AI\tools\agent\creo_export\` (+ его `README.md`).
 Соответствие CREOSON↔`pfc*`: `Creo\CREOSON\SKILL_creo_creoson_pfc_map.md`. Конспект полигона: `D:\AI\PROBA\POLYGON_NOTES.md` §17, §19, §20. *(исторический пример, файла может не быть)*
+
+## СЕССИЯ И ИМЕНА МОДЕЛЕЙ — ЖИВЫЕ ОШИБКИ 22.12.2026 (VRML для PLM/сайта)
+- **`pfcExceptions$XToolkitNotFound`** — J-Link не нашёл живую сессию Creo. Причины: Creo не поднят,
+  поднят не полностью (нет `pro_comm_msg`) или стартовал в no_graphics без toolkit-канала.
+  Лечение: проверить процессы (`nmsd`, `pro_comm_msg`), при необходимости скрытый перезапуск —
+  правила старта в `Creo\INFRA\SKILL_creo_creostart_fleet.md` §«Запуск Creo для агента — скрыто».
+- **`pfcExceptions$XUnknownModelExtension`** — в Creo передано имя с суффиксом версии (`.asm.1`, `.prt.1`).
+  Для `creo_export.bat`/J-Link имя модели — **без версии** (`23-1017gri.asm`, `23-1017gri-01-dor.prt`);
+  `mesh_builder.build_via_creo` делает это сам (`re.sub(r"\.\d+$", "", stem)`), ручные прогоны — тоже.
+- **Тихая деградация:** `mesh_builder.build(path, precise=True)` при любом сбое J-Link возвращает `None`
+  (без исключения). Диагностировать только ручным `creo_export.bat vrml <модель> <папка>` — он печатает
+  причину (`ERR: com.ptc.pfc...`). Время `build` < 1 с — верный признак раннего выхода батника.
+- Живой факт: деталь `23-1017gri-01-dor.prt` (398 КБ) при живой сессии экспортируется за секунды;
+  сборка требует, чтобы все компоненты были доступны Creo (копия одного `.asm` в temp без деталей — нет).
