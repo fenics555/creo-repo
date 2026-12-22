@@ -87,3 +87,18 @@ executor: Kilo
 - **Открытие (причина простоя, 03.12.2026):** `strata runtime start` падал с `cannot read run config (FileNotFoundError)`, когда `app-1.json.source_config` ссылался на **несуществующий** `native-instances\*.json` (движок ротирует UUID при перезагрузке). Лечение: сверить `source_config` с живым `native-instances\*.json` и переуказать на существующий (бэкап `pre_`), затем `runtime start`.
 - **Открытие (роутер `D:\AI\tools\llm_router\`):** `start_server("strata")` указывал на несуществующий `D:\AI\Strata\control\bin\strata.cmd` и никогда не вызывался → роутер бил в мёртвый `18500` (`WinError 10061`). Исправлено: реальный путь + авто-подъём `strata_server_up()`; свежий ключ читается из `native-instances` по `mtime`.
 - **Открытие (адаптер API):** `build_api()` в `llm_router_api_adapter.py` обрывался на `provider_edit` (часть регистраций лежала внутри невыполнимого кода) → возвращал `None`, из-за чего витрина `/ui/cmd` и файловый API были мертвы. Исправлено: все регистрации в одном `build_api()` (стало 25 команд).
+
+## 9. Автосвитч моделей, кнопки витрины и Kilo (22.12.2026, проверено через `/ui/cmd`)
+
+- **Главное правило:** автосвитч Strata работает только при живом host-приложении (`47831`). Если app закрыт, роутер теперь сам: останавливает CLI-runtime, занимающий `18500` (`runtime stop --profile <имя>`), запускает `strata-desktop.exe` и ждёт `47831` (`_stop_strata_cli`/`_start_strata_app`). Без host — 404 «model not loaded; currently serving …».
+- **Маппинг имён (ФАКТ):** host оперирует id из `installed.models[].model`, а клиенты шлют `model_name`; `qwen3.8-flash-next-iq2_xs` → `iq2_xs`, `qwen4-35b-a3b-ud-q4_k_xl` → одноимённый id. `ensure_strata_loaded()` резолвит имя и только потом `load`; параллельные операции дают 409 — нужен ретрай/ожидание running-job.
+- **Кнопки `/ui/cmd` (проверено):**
+  - `server_control {provider:"strata",action:"server_start"}` — host-путь: `ensure_strata_loaded` (30 с до ready); `server_stop` — выгрузка host-инстансов (`/api/native/instances/<id>/unload`), fallback `/unload`.
+  - `model_switch {provider:"strata",model:"<clean model>",apply:true}` — РАНЬШЕ только менял маршрут; теперь после правки адаптера реально грузит (qwen3.8 27 с, qwen4 34–37 с).
+  - `model_unload {model:"...",apply:true}` — через `route_provider` + host-инстанс; без префикса провайдера раньше возвращал `ok:false`.
+  - `model_switch`/`memory_free` — async (`task` + `cmd_status`), остальные синхронны.
+- **Выгрузка движка:** endpoint — `POST /unload` (JSON + заголовок `Origin`), НЕ `/api/engine/stop` (404). Загрузка — `POST /load`. `runtime start` при живом runtime даёт rc=6 «live managed runtime»; fallback — `runtime stop` + `runtime start --wait`.
+- **Список моделей витрины:** дополняется установленными из host `/api/native` (`installed.models`), поэтому в активации видны qwen3.8, qwen4, inkling, а не только загруженная.
+- **Kilo Code:** провайдер `3` смотрит на `http://127.0.0.1:11510/v1`; ключи моделей в `kilo.jsonc` НЕ должны содержать двоеточие (`"strata:qwen4-…"` вызывал ошибку «parameter … exists and has the correct type»). Правильные ключи: `qwen3.8-flash-next-iq2_xs`, `qwen4-35b-a3b-ud-q4_k_xl`; отображаемое имя может оставаться с `strata:`. После правки конфига окно Kilo нужно перезагрузить.
+- **Драфтеры (ФАКТ):** host-конфиг qwen4 запускает `--draft dflash2 --draft-model D:\AI\Strata\dflash2\qwen4-…pack --spec 6`; DFlash2 ограничивает модель одним запросом. У qwen3.8 host тоже выбрал DFlash2 (паки `qwen3.8-flash-next-dflash2*.pack` уже были). Замеры: qwen4 114–124 ток/с, qwen3.8 89–94.
+- **Бэкапы правок 22.12.2026:** `llm_router.py.bak_20261222_0816/0833`, `llm_router_api_adapter.py.bak_20261222_0821`, `kilo.jsonc.bak_20261222_0835`, app-конфиг qwen4 `.bak_20261221_2028`.
