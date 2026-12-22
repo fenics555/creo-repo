@@ -126,3 +126,10 @@ D:\PTC\CREO13\Creo 13.4.1.0\Common Files\                    ← x86e_win64\lib\
 - Снимать сессию адресно по PID (`Stop-Process -Id`), не по имени.
 - Перед экспортом убедиться, что сессия ПОДНЯЛАСЬ: иначе J-Link даёт `XToolkitNotFound`,
   а `mesh_builder.build(precise=True)` молча возвращает `None`.
+
+## ГРАФИЧЕСКИЙ СКРЫТЫЙ СЕАНС (для РАСТРА, 22.12.2026)
+- Растр (`ExportCurrentRasterImage`) требует показанной модели в окне ⇒ `-g:no_graphics` не годится.
+- Рабочий вариант: `Start-Process "D:\PTC\CREO13\Creo 13.4.1.0\Parametric\bin\parametric.exe" -ArgumentList '-i:rpc_input' -WorkingDirectory "Z:\PTC\CREO-START\START-STD" -WindowStyle Hidden`
+  — `xtop` появляется с `MainWindowHandle≠0`, окно скрыто, J-Link работает, TIFF пишется.
+- Одна лицензия: перед сменой режима снять текущую сессию адресно по PID (xtop/parametric/pro_comm_msg/nmsd),
+  затем поднять новый режим. Два Creo одновременно не запускать.

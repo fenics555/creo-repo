@@ -64,6 +64,25 @@ com.ptc.pfc.pfcSession.BaseSession:
 5) Имя результата — `<артикул>-jpegN.png`; сверка с паспортом `Prog\SKILL_prog_3d_viewer_edges.md` §16.
 6) Эксперименты — только `D:\AI\PROBA`; `Z:` — только чтение (`§4.2`).
 
+## 9. ЖИВОЙ ПРОГОН 22.12.2026 — модуль `D:\AI\tools\agent\creo_render` (ФАКТ)
+- Запуск: GUI-Creo **скрыто** `parametric.exe -i:rpc_input` (без `-g:no_graphics`), start-in `Z:\PTC\CREO-START\START-STD`;
+  `xtop` живой → растр работает. Скрытый старт — `Creo\INFRA\SKILL_creo_creostart_fleet.md`.
+- Единицы: `TIFFImageExportInstructions_Create(double W, double H)` — **порядок (W,H)**, дюймы
+  (дока CREO13 `c-pfcWindow-RasterImageExportInstructions.html`); 1.5667″ @ `RASTERDPI_600` → **940×940 px**.
+  Запись «(h,w)» в §2 выше — устаревшая, верить доке.
+- `Window.GetWidth/GetHeight` — нормированные 0..1, не пиксели.
+- Фон окна Creo — **вертикальный градиент** (замер: `(0,92,154)` сверху → `(0,17,49)` снизу), не белый.
+  Ключинг «белого» даёт ложную маску (fill 80–87 %); правильный ключ — по цвету кромки строки:
+  `render_post.py` берёт среднее левого/правого пикселя каждой строки и снимает пиксели в допуске 22.
+- `Explode()/UnExplode()` на сборке пишут два TIFF (собранный/разнесённый); `UnExplode` может дать
+  `XToolkitNoChange` — это норма (уже собран).
+- Пилот `DF-401-002` (23-1017gri.asm): PNG 940×940 RGBA, поля 50/50/50/50, объект 840×494 (собранный),
+  840×735 при развороте вида `Z 90°` (разнесённый, золото 8.62 % против эталонных 7.99 %).
+  Канон камеры (`up=[0,0,-1] az=90 el=30`) ещё не подобран: эталон jpeg1 — 808×840 (вертикальный),
+  наш — горизонтальный; следующий шаг — `CurrentViewRotate` в нужной последовательности.
+- Модуль: `CreoRender.java` (`base|exploded|both`, доп. аргументы `X|Y|Z угол`), `creo_render.bat`,
+  `render_post.py` (`--margin`, `--compare`). Требует ОДНУ лицензию (второй GUI-Creo не поднимать).
+
 ## 8. Связи (что меняет решение здесь)
 - `Creo\API\SKILL_creo_jlink_direct.md` — Connect/Start, лицензии, `ITEM_EXPLODED_STATE`, грабли `XUnknownModelExtension`.
 - `Prog\SKILL_prog_3d_viewer_edges.md` §12/§16 — канон кадра (`up=[0,0,-1]`, `az=90 el=30`) и паспорт эталонного PNG, по которому сверяется приёмка.
