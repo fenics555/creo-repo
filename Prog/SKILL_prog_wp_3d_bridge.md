@@ -4,7 +4,7 @@ system: Prog
 description: Use when: «Мост на сайт» steklosfera33.ru — синхронизация каталога и .s3d (S3D4) с WordPress, PHP-сниппет Code Snippets, приёмник по токену, веб-пульт 8770, портативность на шаре Z:.
 when: мост на сайт, steklosfera33, WordPress, wp-json, Code Snippets, ACF, model_3d_s3d, catalog_3d_sync, каталожный шифр, STEKLO3D_SYNC_TOKEN, портативный пульт
 priority: high
-date: 21.12.2026
+date: 22.12.2026
 executor: Kilo
 ---
 
@@ -106,3 +106,10 @@ executor: Kilo
 - **Токен обязан добываться живо, не при рендере страницы:** WP Super Cache кэширует встроенный токен → на живой странице fetch ловит `token_window` 403 (ФАКТ 22.12). Решение: плеер держит `data-3d-post` (без URL), JS при открытии fetch-ом просит `?steklo3d_api=s3d_token` — handler ставит `DONOTCACHEPAGE`/`DONOTCACHEOBJECT` + `Cache-Control: no-store`; проверено двумя calls — `exp` разный, `X-Super-Cache` пустой.
 - **Приёмка живой ноги обязательна (слово владельца 22.12):** нога сама проверяет живым браузером (headless Chrome + CDP), а не владелец: кнопка внутри карточки, РЕАЛЬНЫЙ клик `Input.dispatchMouseEvent`, открылся WebGL-плеер (не Fancybox), canvas ненулевой и отрисовал модель, ползунок разнесения меняет кадр. Для `readPixels` в headless обязателен `preserveDrawingBuffer: true` — без него читается ноль и «отрисовка» выглядит ложно (поправка в плеере 22.12). Ползунок/кнопку ниже вьюпорта надо `scrollIntoView` перед `Input.dispatchMouseEvent`.
 - **Приёмка 22.12 (ФАКТ):** кнопка «3D-модель» в `.product-action-btns` рядом с «Запросить стоимость»; клик → open, canvas 454×380, «6722 верш., 13162 граней · инстр. 20», checksum кадра 868055984 → после ползунка 100% 35189 перерисовано → реальный drag мыши изменил кадр снова.
+
+## 14. V7, 22.12.2026 — штатная разведка `--probe-site` + `?steklo3d_api=inspect_wp` (слово владельца)
+
+- `catalog_3d_sync.py`: `--probe-site [--post-id 646]` — headless Chrome CDP (порт 9333: живой переиспользуется, иначе запуск `--headless=new --remote-debugging-port=9333 --user-data-dir=HERE\chrome_probe`), замер: hover-цепочка подменю (retries, `display:block`), `.reviews-items` (slick-класс, justify, ширина), структура `.product-action-btns` + реальный клик `3D-модель` (до/после координаты), селектор состояния. Структурированный отчёт — `logs\probe_*.json` + `log_line`. Пульт: `POST /api/probe_site {"post_id":N}` + кнопка «Разведка сайта». Закон №1 (разведка → варианты → одобрение → правка) — в `Prog\SKILL_prog_steklosfera33_site.md` §0.
+- Мост id=9: маршрут `?steklo3d_api=inspect_wp` (POST, тот же токен) → `{ok, snippets:[{id,name,scope,priority,active,modified,code_bytes,sha256}], options, theme}` + `admin_post_..._steklo3d_inspect_wp`. ФАКТ: сниппеты на сайте 1..11, активные — 9, 10, 11; `options` пуст (настройки AO/WSC не читались в этой выдаче — опции сериализованы, flat только скаляры).
+- Грабель 22.12.2026: `document.styleSheets[i].cssRules` — CSSRuleList, `forEach` не работает (нужен индексный цикл); `Runtime.evaluate` — следить за балансом скобок в однострочных IIFE; замер «до/после» только после `scrollIntoView` (первый прогон дал `button_delta_px=656` и клик мимо из-за старых координат); после правки `.py` пульт держит старый код — `POST /api/restart` перед проверкой через пульт.
+- Приёмка post=646 (обоими путями, CLI и пульт): `button_delta_px=0`, `selector_selected=KATALOG`, `viewer_in_product_info=true`, `menu_gapY=0`/`gapX=0`, `reviews_slick=false` (Slick на живой выдаче отсутствует — факт, не ошибка: блок отзывов — статичный flex с `justify-content:center`).

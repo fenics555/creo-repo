@@ -4,13 +4,19 @@ system: Prog
 description: Use when: сайт steklosfera33.ru — фактическая архитектура WordPress (PHP/MySQL/префикс ms_/тема maksimsov/Autoptimize), карточки products и шифры, проблемы вёрстки и FOUSC, SEO/мусор, правила безопасных правок через пульт 8770.
 when: steklosfera33, WordPress, тема maksimsov, Autoptimize, FOUSC, CPT products, post_title, qTranslate-XT, ACF, yoast, вёрстка, перенос текста, мусор uploads, пульт 8770
 priority: high
-date: 21.12.2026
+date: 22.12.2026
 executor: Kilo
 ---
 
 # SKILL_prog_steklosfera33_site — фактическая карта сайта steklosfera33.ru
 
 Факты проверены по дампу 2026-12-21 и живому сайту. Указатель на транспорт: `Prog\SKILL_prog_wp_3d_bridge.md` (мост/приёмник/пульт).
+
+## 0. ПРАВИЛО №1 — закон владельца (22.12.2026)
+
+**СНАЧАЛА РАЗВЕДКА (штатными инструментами моста с записью в лог) → ВАРИАНТЫ ПРАВКИ → ОДОБРЕНИЕ ВЛАДЕЛЬЦА → ПРАВКА.**
+
+Штатный инструмент разведки (одноразовые скрипты в `tmp\` не писать): `catalog_3d_sync.py --probe-site [--post-id 646]` — headless Chrome CDP (1440×900, живой DOM: hover-подменю `.menu`, карусель `.reviews-items`, строка `.product-action-btns` до/после клика) + инспекция сниппетов/настроек WP через API-мост `?steklo3d_api=inspect_wp`. Структурированный отчёт — в `000_АВТОМАТИЗАЦИЯ\logs\probe_<ДДММГГГГ_ЧЧМСС>.json`; пульт: `POST /api/probe_site {"post_id":N}` + кнопка «Разведка сайта». Контрольные проверки отчёта: `button_delta_px` (кнопка `3D-модель` до и после клика — 0 px, плеер вне flex-строки), `selector_is_katalog`, `viewer_in_product_info`, `menu_gapY` (зазор подменю), `reviews_slick`. Замер до/после — строго после `scrollIntoView` (иначе дельта от прокрутки — грабель 22.12.2026).
 
 ## 1. Архитектура
 
@@ -109,3 +115,11 @@ executor: Kilo
 - Защита от скачивания: `uploads/.htaccess` (FilesMatch `\.s3d$` — deny), выдача только по одноразовому HMAC-токену 60 с + реферер-домен; ФАКТы: прямой `.s3d` = 403, маршрут без токена = 403, свежий токен = 200. Токен запрашивается JS живо (`s3d_token`, `DONOTCACHEPAGE`), т.к. WSC кэширует встроенные токены (инцидент `token_window` 403 на живой странице).
 - Живая приёмка ноги (headless Chrome + CDP, клик `Input.dispatchMouseEvent`): плеер открылся (не Fancybox), canvas 454×380, «6722 верш., 13162 граней · инстр. 20», checksum кадра до=868055984, после ползунка=35189 пикселей перерисовано (checksum изменился), реальный drag ползунка мышью — кадр изменился снова. Для `readPixels` в headless добавлен `preserveDrawingBuffer: true`.
 - Скриншот открытого плеера снят для визуального контроля и удалён по слову владельца.
+
+## 12. ФАКТ 22.12.2026 (закон №1, `--probe-site`, клининг CSS-фикса, вынос плеера, KATALOG)
+
+- Правило №1 закреплено выше; штатная разведка: `--probe-site` + `?steklo3d_api=inspect_wp` (мост id=9), отчёты `Z:\...\000_АВТОМАТИЗАЦИЯ\logs\probe_*.json`.
+- `WP_СНИППЕТ_CSS_ФИКС.php` (id=11) очищен по скриншотам: убраны `#header`/`.menu` (`min-width:0` и `max-width:calc(100% - 15px)` на дропдаунах) и фиксированная ширина `.reviews-item`; оставлен только мягкий `.reviews-item .text { overflow-wrap: break-word; }` без изменения ширины слайда. Атрибуция зазора зондом (headless): `min-width:0` + `max-width:calc(100% - 15px)` сжимали 2-ю колонку 240→160 px при `left:240px` 3-го уровня → зазор 80 px; тема без этих правил примыкает вплотную (`left:240` = 240, `left:290` = 290, gap 0).
+- Плеер id=10: в `.product-action-btns` только кнопка `.steklo3d-btn`; блок `.steklo3d-viewer` переносится `placeWrap` в `.product-info` под `.product-actions` — полноширинный, рамка, `✕ Закрыть` (`data-act="close"`). `KATALOG` по умолчанию (без учёта регистра, иначе первое состояние) — во всех 3 вьюверах.
+- Приёмка `--probe-site` post=646 (1440×900): `button_delta_px=0`, `selector_selected=KATALOG`, `viewer_in_product_info=true`, `menu_gapY=0`/`gapX=0`; на живой выдаче Slick отсутствует (`htmlHasSlick=false`, `scripts.js` — 0 вхождений): блок отзывов — статичный flex `justify-content:center`, 1 элемент 134px (тема style.css:2139) → «сжатый по центру». При загрузке Slick расчёт слайдов больше не перебивается правилом ширины.
+- Push: id=11 `170dcebd…` (2621 B), id=9 `b4b54ec3…` (28513 B, маршрут `inspect_wp`), id=10 `9888b4ed…` (33804 B); `POST /api/clear_cache` ok; пульт перезапущен (живой держал старый код) и проверен `POST /api/probe_site`: delta 0, KATALOG.
