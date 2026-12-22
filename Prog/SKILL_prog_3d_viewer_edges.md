@@ -142,3 +142,9 @@ s1 < 0 и s2 < 0      -> обе грани от камеры, не рисуем
 4. **Правило имён:** `<артикул>-jpeg.drw` (чертёж рендера), `<артикул>-jpeg1.png/pdf`, `<артикул>-jpeg2.png/pdf`, каталожные — `<шифр>-rus|eng.drw/pdf`; артикул вlower-case (`23-1017gri-jpeg1.png`), шифр — имя папки без артикула (`df-401-002-rus.pdf`). Однообразно по 57 из 60 папок `DF Держатели форм +`; исключения: `-jpg` вместо `-jpeg` (`PPl-401-065`) и пара без номера (`PPl-401-029`).
 5. Источник фактов — `Creo\API\SKILL_creo_jlink_raster_render.md` (PNG/альфа/DPI в J-Link нет → пост-ключинг Pillow).
 
+## 17. Факт конвейера `.s3d` на 22.12.2026 (замер счётчиками)
+- `mesh_blobs` (шара-узел `Z:\PTC\CREO-START\plm_reader\db\plm_reader.db`): 1003 строки, все `source=sketch`, `n_faces=0`, `n_lines=1003` — сегодня бескреовый путь даёт **только проволочные кромки** (`i_point_lines` + `srf_prims`-счётчики + `outline6`); закрашенных граней с цветами в БД нет. Локальная house-база: 834 строки — тоже все sketch. Sidecar `.wrl/.obj/.stl` в разделах `+` — 0 шт.
+- Цветные грани S3D4 (`MAGIC4`: инстансы+состояния, §`mesh_codec.py:22`) возможны только: ① Level 2 `mesh_builder` — копия в `%TEMP%` на `D:` + `creo_export.bat vrml` (нужен ЖИВОЙ Creo; `creo_path.find()`/`find_config()` — бат `Z:\PTC\CREO-START\START-STD\CREO-START.bat` → реестр → диск; `config.pro` — первый живой из `START-STD`, `START-Config`, `CREO-LOCAL-START`); ② существующие `.s3d` (на диске — 7, все `DF Держатели форм +`, S3D4, состояний 2 — dry-run-эталон сходится).
+- `build_3d_ram.py` (000_АВТОМАТИЗАЦИЯ) — RAM-only wireframe S3D2 (полилинии + матрицы `model2world`), без граней.
+
+
