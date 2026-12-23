@@ -127,10 +127,16 @@ D:\PTC\CREO13\Creo 13.4.1.0\Common Files\                    ← x86e_win64\lib\
 - Перед экспортом убедиться, что сессия ПОДНЯЛАСЬ: иначе J-Link даёт `XToolkitNotFound`,
   а `mesh_builder.build(precise=True)` молча возвращает `None`.
 
-## ГРАФИЧЕСКИЙ СКРЫТЫЙ СЕАНС (для РАСТРА, 22.12.2026)
+## ГРАФИЧЕСКИЙ СЕАНС ДЛЯ РАСТРА (22.12.2026; исправлено 23.12.2026: окно должно быть ВИДИМО)
 - Растр (`ExportCurrentRasterImage`) требует показанной модели в окне ⇒ `-g:no_graphics` не годится.
-- Рабочий вариант: `Start-Process "D:\PTC\CREO13\Creo 13.4.1.0\Parametric\bin\parametric.exe" -ArgumentList '-i:rpc_input' -WorkingDirectory "Z:\PTC\CREO-START\START-STD" -WindowStyle Hidden`
-  — `xtop` появляется с `MainWindowHandle≠0`, окно скрыто, J-Link работает, TIFF пишется.
+- ~~Рабочий вариант: `-WindowStyle Hidden`~~ — **ОПРОВЕРГНУТО 23.12.2026 (Этап 1 рендера): скрытое окно даёт артефакт кадра**
+  (пустая UI-рамка ~385×25 px в оконных координатах + смещение модели; рамка не зависит от модели). Пример: `VGM_1383_00`
+  и `VGM-1381-00-SB` — одна и та же рамка в одних координатах. Подробности — `Creo\API\SKILL_creo_jlink_raster_render.md`
+  §«ЖИВЫЕ ФАКТЫ 23.12.2026 — ЭТАП 1».
+- **Правильный вариант для растра: старт БЕЗ `-WindowStyle Hidden`** —
+  `Start-Process "D:\PTC\CREO13\Creo 13.4.1.0\Parametric\bin\parametric.exe" -ArgumentList '-i:rpc_input' -WorkingDirectory "Z:\PTC\CREO-START\START-STD"`:
+  окно видно, `xtop` с `MainWindowHandle≠0`, J-Link работает, TIFF чистый. Скрытое окно потом не показать
+  (`ShowWindowAsync(1/3/9/5)=True` при `IsWindowVisible=False`, синхронный `SetWindowPos` вешает вызов) — только закрыть по PID и стартовать заново.
 - Одна лицензия: перед сменой режима снять текущую сессию адресно по PID (xtop/parametric/pro_comm_msg/nmsd),
   затем поднять новый режим. Два Creo одновременно не запускать.
 - **ЗАПРЕЩЕНО глобально скрывать окна Creo пользователя** (слово владельца 23.12.2026): нельзя перебирать чужие окна и гасить их
