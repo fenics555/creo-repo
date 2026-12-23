@@ -148,7 +148,7 @@ executor: Cline
 *   `SKILL_crash_gui-helper-returns-wrong-type` — окно `tkinter` зависает после подключения к общему каркасу `ui_common`.
 *   `SKILL_crash_strict_test_stamp-missing` — проверка `strict_test.py` падает при записи отчёта с `NameError: name 'STAMP' is not defined`.
 *   `SKILL_crash_regex_extraction_triple_quote_loop` — бесконечный цикл при извлечении блоков кода в тройных кавычках регулярным выражением.
-*   `SKILL_crash_handling` — петля из-за превышения лимитов инструментов или длинных цепочек команд.
+*   `SKILL_crash_handling` — петля из-за превышения лимитов инструментов или длинных цепочек команд; алиас-подпись `crash_renameitem_denied-under-held-handle` (rename директории отказан под held-handle сторожа/писателя; запрет повторов §4.7, copy + ASK на тихое окно, 1 попытка junction); ПОВТОРЫ: 12.
 *   `SKILL_crash_scheduler-fire-skip` — задача планировщика с триггером повторения не стартует в расчётное время.
 *   `SKILL_crash_update-version-mismatch` — версия обновления не гаснет из-за расхождения `engine.VERSION` и `APP_VERSION` или кэша GitHub.
 *   `crash_appjs-syntaxerror-no-uicheck` — синтаксическая ошибка в `app.js`/`index.html` ушла без проверки в headless-браузере.
