@@ -162,6 +162,15 @@ executor: Kilo
 - Очередь ext — карта в памяти `ext_transport.py` (1 задача на `tab_id`), `max_concurrent_polls = 12`; реестр вкладок — `chrome.storage.session`, pending — `chrome.storage.local`; F5-resume → `stale_after_reload`, повторная отправка запрещена (`STALE_TASK`/`DUPLICATE_SEND`).
 - CDP 9222 остаётся fallback до приёмки Stage 7; при `transport_mode == "ext"` `launch`/`tab_open` — `NOT_APPLICABLE`; кэш — только в `.cache\pycache`.
 
+### 2.7 ЖИВЫЕ ФАКТЫ 23.12.2026 (DeepSeek-батл: рёбра Creo)
+- Пульт ext считает клиента живым только по поллу **с `tab_id`** (`ext_transport.py:55-72`): SW обязан поллить `apiPoll(null, pollTab, WAIT)`, `pollTab` — из `chrome.tabs.query` по списку платформ (правка в `background.js` 23.12.2026). Полл с `tab_id=null` даёт 204, но клиент «offline».
+- Если `content.js` не внедрён (вкладка открыта до расширения), `deliver()` внедряет его через `chrome.scripting.executeScript` и повторяет отправку (правка 23.12.2026).
+- Reload расширения: в карточке кнопка-стрелка может отсутствовать — работает **общая кнопка «Обновить»** сверху; версия в манифесте поднимается (`1.0.1`), в логе SW — `[kb] v1.0.1 poll tab=…`.
+- После перезапуска пульта моста SW не возобновляет полл сам — нужен reload расширения; **пульт при активном мосте не перезапускать**.
+- Кодировка: текст слать через `send --text-file` (UTF-8) или JSON с `ensure_ascii`; иначе кириллица в composer превращается в «абракадабру».
+- Отправка: `send_files` (≤5) только ставит чипы; текст — отдельным `send`; **Enter** отправляет только после загрузки чипов (ждать ~10 с), иначе `NO_POST_FACTUM`; ответ — только по НОВОМУ `sha256`.
+- DeepSeek 23.12.2026: `display="shadewithedges"` (без подчёркиваний) включает рёбра; `RunMacro(ProCmdEnvShadedEdges)` — fallback; `enable_ambient_occlusion` на окно модели не влияет (AO — только GUI PhotoRender); `Window.Refit()` в Creo 13 нет (совет не подтверждён).
+
 ## 3. Анти-петля и привязка окна Kilo Code
 - Жёсткая привязка к своей `session_id` (`bridge_session.json`), выбор по `time_created DESC`; глобальный `ORDER BY time_updated DESC` запрещён (формула и запрет — дом `IDE\SKILL_ide_window_measure.md` §2, здесь — ссылка).
 - Повторный хеш отправленного текста — отказ guard'ом (анти-петля, зафиксирована smoke).
