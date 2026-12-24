@@ -136,7 +136,7 @@ date: 30.11.2026
   - `AUDIT\SKILL_audit_protocol.md` (правила аудита репозитория).
   - `AUDIT\SKILL_audit_program.md` (аудит программ дома: одна база, одни настройки, проверка ручек).
   - `AUDIT\SKILL_audit_code_review.md` (независимое код-ревью PR/diff, AST-карта зависимостей/вызовов, валидация против ТЗ; гейты `py_compile`/`bridge_check`/`skills_check`/`culture_check`).
-  - **Аудит мостов → `AUDIT\SKILL_audit_protocol.md` §7Б / `D:\AI\tools\agent\dev\bridge_check.py`** (Закон №7 «Четыре Моста»: CLI+API+HTTP+UI+README+smoke; `prog_bridge_matrix`).
+  - **Аудит мостов → `AUDIT\SKILL_audit_protocol.md` §7Б / `D:\AI\tools\AUDIT_PROGRAMM\check\bridge_check.py`** (Закон №7 «Четыре Моста»: CLI+API+HTTP+UI+README+smoke; `prog_bridge_matrix`).
 - **Крахи и ошибки (`crash\`, `Ошибки\`):**
   - `crash\SKILL_crash_constitution.md` (правило вылетов, шаблоны), `crash\SKILL_crash_index.md` (навигатор по всем крах-скиллам), `crash\SKILL_crash_plan-loop-replan-no-exec.md` (указатель), `crash\SKILL_crash_unwired_command.md` (команда вне реестра — вписан 10.12.2026), `crash\SKILL_crash_intent-words-text-loop.md` (текстовая петля намерений без вызова — `.clinerules` §4.7).
   - `Ошибки\SKILL_errors_index.md` (карта ошибок), `Ошибки\ERR_creoson.md`, `Ошибки\ERR_creoson_write_ops.md`.
