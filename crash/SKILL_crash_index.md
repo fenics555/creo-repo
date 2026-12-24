@@ -79,7 +79,7 @@ executor: Cline
 ---
 
 ## 3. Циклы, петли и зацикливание — 10 шт.
-*   `SKILL_crash_agent_loops_17.10.2026` — разбор усталости ноги и серии петель (промахи якорей подряд, повтор запуска тем же методом, ложная тревога).
+*   `SKILL_crash_agent_loops_17.10.2026.md` — разбор усталости ноги и серии петель (промахи якорей подряд, повтор запуска тем же методом, ложная тревога).
 *   `SKILL_crash_execution-loop` — зацикливание на повторе одной и той же неудачной команды или неподходящего инструмента.
 *   `SKILL_crash_loop_economy_failure` — петля из-за попыток «экономить» токены вместо чтения скиллов или соблюдения лимитов инструментов.
 *   `SKILL_crash_plan-loop-replan-no-exec` — один и тот же план 3+ раза в рассуждениях без вызова инструментов; усилен 29.11.2026: **упавшие отладочные прогоны кормят сторожа** (`fail-loop` = 3 ошибки в окне 12) → сверять сигнатуры до прогона и чистить `INBOX.md` после отладки.
@@ -103,7 +103,7 @@ executor: Cline
 *   `SKILL_crash_git_commit-sweeps-foreign-staged` — `git commit` без pathspec подметает чужой staged параллельной ноги.
 *   `SKILL_crash_git_parallel-leg-rebase-reverts-worktree` — параллельная нога сделала rebase, рабочее дерево откатилось, своя работа ушла в stash.
 *   `crash_git-push-says-up-to-date-but-ahead` — `git push` пишет `Everything up-to-date`, но ветка всё ещё `ahead` от `origin/master`.
-*   `SKILL_crash_git_push_gh001_large_file` — push отвергнут GH001: в незапушенном коммите autosave blob >100 МБ (jdk17-temurin); лечится `.gitignore` + пересборкой незапушенных коммитов по слову владельца. ПОВТОРЫ: 1.
+*   `SKILL_crash_git_push_gh001_large_file.md` — push отвергнут GH001: в незапушенном коммите autosave blob >100 МБ (jdk17-temurin); лечится `.gitignore` + пересборкой незапушенных коммитов по слову владельца. ПОВТОРЫ: 1.
 
 ---
 

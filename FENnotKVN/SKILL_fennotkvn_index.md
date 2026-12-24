@@ -128,3 +128,6 @@ py_compile с workdir, Select-String, `tests\test_fennotkvn.py` — **обяза
 - `line_diag.py` + GUI «Тест линии» / «Применить лучший режим под эту сеть»; `versions.json` = 2.0.0.
 - Тесты: **86/88 PASS** (2 admin-only сценария S2/S6 пропущены без элевации), S17 = 12/12 PASS.
 - Реализация/приёмка — `findings §15`, грабли — `grabli §11`.
+
+## 26. Архитектуры вход/выход (entry/exit)
+- `FENnotKVN\SKILL_fennotkvn_entry_exit_architectures.md` — архитектура точек входа/выхода направления (смежный профильный скилл).
