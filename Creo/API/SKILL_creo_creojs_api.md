@@ -17,7 +17,7 @@ priority: critical
 | `vbug.pdf` | 346 | `7e1bf856593d7aaa` | VB API (тот же pfc-объект на VB) |
 | `RUS_configoptions.pdf` | 384 | `8f1b149a3d611025` | опции конфигурации (bookmarks нет — искать по тексту) |
 | `VB_RelNotes.pdf`, `Web_RelNotes.pdf` | 75 / — | — | релиз-ноты |
-Полный TOC Creo.JS и выжимки разделов: `D:\AI\log\urn\cline\creojsug_toc.txt` (15638 б) и *(исторический пример, файла может не быть)*
+Полный TOC Creo.JS и выжимки разделов: `D:\AI\tmp\log\urn\cline\creojsug_toc.txt` (15638 б) и *(исторический пример, файла может не быть)*
 `creojsug_excerpts.txt` (22910 б); общий TOC всех PDF — `creo_docs_toc.txt` (32450 б).
 
 ## Как это работает

@@ -10,7 +10,7 @@ executor: Kilo
 
 # ModelCHECK и таблицы допусков — база `Common Files` Creo 13.4.1.0 (READ-ONLY)
 
-Источник: `D:\PTC\CREO13\Creo 13.4.1.0\Common Files\modchk\` (354 файла) и `...\tol_tables\iso\` (58 файлов). Факты — счётчики/чтение 15.12.2026, сверка в `D:\AI\log\reports\REPORT_creo_common_files_2026-12-15.md`.
+Источник: `D:\PTC\CREO13\Creo 13.4.1.0\Common Files\modchk\` (354 файла) и `...\tol_tables\iso\` (58 файлов). Факты — счётчики/чтение 15.12.2026, сверка в `D:\AI\tmp\log\reports\REPORT_creo_common_files_2026-12-15.md`.
 
 ## 1. Дерево `modchk`
 

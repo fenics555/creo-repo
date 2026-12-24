@@ -61,4 +61,4 @@ date: 04.10.2026
 - `editor` отбивает блок свыше 6 КБ — делить по 3–4 КБ.
 
 ## ОТЧЁТЫ
-`D:\AI\log\reports\REPORT_postregen_clean_*.md` — постройка, аудит и прогоны.
+`D:\AI\tmp\log\reports\REPORT_postregen_clean_*.md` — постройка, аудит и прогоны.

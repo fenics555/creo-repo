@@ -90,7 +90,7 @@ Ollama же умеет просить **«думать НЕДОЛГО»** — `t
 
 ## 7. ЖИВАЯ ПРОБА `think: "low"` (02.10.2026, выполнена)
 
-Запуск: `D:\AI\log\urn\cline\probe_think_low.py` — 4 модели × 2 режима, `num_predict=260`,
+Запуск: `D:\AI\tmp\log\urn\cline\probe_think_low.py` — 4 модели × 2 режима, `num_predict=260`,
 `seed=42`, без системного промпта. Результат:
 
 | модель | `think` | eval_count | content_len | thinking_len | done_reason |
@@ -200,8 +200,8 @@ if not ans.strip() and (msg.get("thinking") or "").strip():
 
 ## 8.5. Проба
 
-- `D:\AI\log\urn\cline\probe_predict_thinking.py` — живая проба 260/800/2000 на gpt-oss. *(исторический пример, файла может не быть)*
-- `D:\AI\log\urn\cline\ct_compare.py` — сравнение прогонов до/после фикса полей. *(исторический пример, файла может не быть)*
+- `D:\AI\tmp\log\urn\cline\probe_predict_thinking.py` — живая проба 260/800/2000 на gpt-oss. *(исторический пример, файла может не быть)*
+- `D:\AI\tmp\log\urn\cline\ct_compare.py` — сравнение прогонов до/после фикса полей. *(исторический пример, файла может не быть)*
 - Проба из §6 (не выполнена): один запрос к gpt-oss с `think: "low"` и `num_predict=260` —
   ответили ли цифры, что размышление короче и `content` появляется.
 - Проверка скилла: назвать (а) при каком `num_predict` появляется `content`,

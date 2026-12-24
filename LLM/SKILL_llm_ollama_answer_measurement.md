@@ -96,7 +96,7 @@ if not ans.strip() and (msg.get("thinking") or "").strip():
 
 ## 8. Проба
 
-- `D:\AI\log\urn\cline\probe_predict_thinking.py` — живая проба 260/800/2000 на gpt-oss.
-- `D:\AI\log\urn\cline\ct_compare.py` — сравнение прогонов до/после фикса полей.
+- `D:\AI\tmp\log\urn\cline\probe_predict_thinking.py` — живая проба 260/800/2000 на gpt-oss.
+- `D:\AI\tmp\log\urn\cline\ct_compare.py` — сравнение прогонов до/после фикса полей.
 - Проверка скилла: назвать (а) при каком `num_predict` появляется `content`, (б) чем отличается `done_reason=length` от `stop`, (в) какой лимит нужен reasoning-моделям, (г) чем `think: "low"` отличается от `think: false`.
 

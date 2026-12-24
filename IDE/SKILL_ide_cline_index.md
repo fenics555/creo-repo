@@ -40,7 +40,7 @@ REMEMBER (вкл. ПАРАЛЛЕЛИЗМ инструментов) → ОБРЯ�
 ФИНАЛ → ИСКЛЮЧЕНИЕ (простой вопрос) → `{{CLINE_RULES}}` → `{{CLINE_METADATA}}`.
 
 **ПОЛНЫЙ ТЕКСТ ЭТАЛОНА:** `D:\AI\tools\agent_settings\config\cline_template_reference.md`
-(извлечён из `extension.js` 4.1.28 скриптом `D:\AI\log\urn\cline\extract_cline_template.py`).
+(извлечён из `extension.js` 4.1.28 скриптом `D:\AI\tmp\log\urn\cline\extract_cline_template.py`).
 
 **Источник (extension.js):** `C:\Users\<User>\.vscode\extensions\saoudrizwan.claude-dev-<ver>\dist\extension.js`.
 

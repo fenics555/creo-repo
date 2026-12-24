@@ -23,7 +23,7 @@ CREOSON, из-за которых это ломается. Сделано по �
 ## ПРОГРАММА
 `D:\AI\tools\agent\postregen_clean\` — отдельная программа со своим окном:
 `postregen_clean_gui.bat` (двойной щелчок, без агента). Подробности — в скилле
-программы. Отчёты: `D:\AI\log\reports\REPORT_postregen_clean_*.md`.
+программы. Отчёты: `D:\AI\tmp\log\reports\REPORT_postregen_clean_*.md`.
 
 ## ГЛАВНОЕ, ЧТО НАДО ЗНАТЬ СРАЗУ (живые факты 04.10.2026)
 1. **Удаление параметров — работает и пишется на диск** (`parameter:delete`).

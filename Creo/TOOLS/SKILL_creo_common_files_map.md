@@ -10,7 +10,7 @@ executor: Kilo
 
 # Карта `Common Files` Creo 13.4.1.0 (39 подпапок, READ-ONLY)
 
-Счётчики — 15.12.2026, полная таблица с деталями: `D:\AI\log\reports\REPORT_creo_common_files_2026-12-15.md`. Источник неизменный: `D:\PTC\CREO13\Creo 13.4.1.0\Common Files\`.
+Счётчики — 15.12.2026, полная таблица с деталями: `D:\AI\tmp\log\reports\REPORT_creo_common_files_2026-12-15.md`. Источник неизменный: `D:\PTC\CREO13\Creo 13.4.1.0\Common Files\`.
 
 ## Справочные библиотеки (ценное для КБ)
 

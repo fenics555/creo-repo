@@ -9,7 +9,7 @@ task: нога 4 сторожа (запуск loop_watch после переза
 ---
 
 ОШИБКА (дословно, для grep):
-  loop_watch already running: PID 13248 - exit (lock: D:\AI\log\urn\cline\loop_watch.lock)
+  loop_watch already running: PID 13248 - exit (lock: D:\AI\tmp\log\urn\cline\loop_watch.lock)
   (при этом сторож НЕ работал; PID 13248 = процесс Code (VS Code))
 
 СИМПТОМ: фоновый процесс (сторож) не запускается — в консоли «already running: PID N». Проверка `Get-Process -Id N` показывает, что процесс **жив**, но это **чужой** процесс (VS Code, другая программа). Сторож считает, что работает, — и молчит. Датчик слеп.

@@ -62,7 +62,7 @@ getRegisteredMcpServers()
 ## 3А. ТОЧНЫЙ ШАБЛОН ПРОМПТА CLINE (обновлено 27.11.2026, extension.js 4.1.28)
 
 > **ПОЛНЫЙ ТЕКСТ ЭТАЛОНА:** `D:\AI\tools\agent_settings\config\cline_template_reference.md`
-> (извлечён скриптом `D:\AI\log\urn\cline\extract_cline_template.py` из extension.js 4.1.28). *(исторический пример, файла может не быть)*
+> (извлечён скриптом `D:\AI\tmp\log\urn\cline\extract_cline_template.py` из extension.js 4.1.28). *(исторический пример, файла может не быть)*
 
 **8 ПЛЕЙСХОЛДЕРОВ CLINE:** `{{PLATFORM_NAME}}` · `{{CURRENT_DATE}}` · `{{IDE_NAME}}` · `{{CWD}}` ·
 `{{CLINE_METADATA}}` · `{{CLINE_RULES}}` · `{{SKILL_NAME}}` · `{{USER_CURRENT_INPUT}}`

@@ -7,7 +7,7 @@ executor: Cline
 task: нога 11 (блок culture в checks.py)
 
 ОШИБКА (дословно, для grep):
-строки ошибки НЕТ — журнал `D:\AI\log\agent\agent_log_2026-10-04.txt` обрывается на
+строки ошибки НЕТ — журнал `D:\AI\tmp\log\agent\agent_log_2026-10-04.txt` обрывается на
 `10-04 18:30:38 реестр: блок <web_tools> подключён автоматически, инструментов: 3`
 и больше не пишется; `netstat -ano | findstr 8765` пуст; `Get-Process -Id <pid>` — процесса нет.
 

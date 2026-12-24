@@ -12,7 +12,7 @@ date: 20.12.2026
 **Домен:** `Prog\` (инструменты дома). Программа: `D:\AI\tools\agent\archive_hub\`.
 
 ## 1. Привычки
-1. **Один дом данных:** хранилище — `D:\AI\backup\archive_hub\` (`blobs\`, `manifests\`, `index\archive_hub.sqlite`), настройки — `settings\archive_hub_settings.json` (`settings_version`), лог — `D:\AI\log\archive_hub\`. Ни `data\`, ни `store\` не попадает в git (свой `.gitignore`).
+1. **Один дом данных:** хранилище — `D:\AI\backup\archive_hub\` (`blobs\`, `manifests\`, `index\archive_hub.sqlite`), настройки — `settings\archive_hub_settings.json` (`settings_version`), лог — `D:\AI\tmp\log\archive_hub\`. Ни `data\`, ни `store\` не попадает в git (свой `.gitignore`).
 2. **Дедуп по контенту, а не по имени:** файл → SHA-256 → blob; повтор неизменённого файла = 0 байт. Манифест снимка хранит `rel/size/sha/mtime` + `manifest_sha256`.
 3. **refcount — закон.** blob удаляется только при `refcount == 0`; `gc` по умолчанию `--dry-run`, удаление только по `--do` со словом владельца (`.clinerules` §4.1). Нельзя «почистить место» раньше ротации.
 4. **GFS считается по живым манифестам:** recent 10 / daily 14 / weekly 8 / monthly 6; decrement refcount при удалении манифеста, затем gc. Ротация не должна удалять blob, на который есть ссылка из оставшегося снимка.
