@@ -6,7 +6,7 @@ priority: medium
 
 # ПОДРАЗДЕЛ MFG (темa Creo Manufacturing / NC)
 Вход темы — главный индекс: `..\SKILL_creo_index.md`.
-Источник знаний: русский Help Creo 13 `D:\PTC\CREO13\Creo 13.4.1.0\creo_help_pma\russian\manufacturing\` (READ-ONLY) + аудит `Z:\PTC\CREO-START\НАСТРОЙКИ\ПРОЗИВОДСТВЕННЫЕ_НАСТРОЙКИ` (отчёты `D:\AI\log\reports\REPORT_cutting_modes_analysis_2026-12-14.md`, `REPORT_creo_mfg_help_2026-12-14.md`).
+Источник знаний: русский Help Creo 13 `D:\PTC\CREO13\Creo 13.4.1.0\creo_help_pma\russian\manufacturing\` (READ-ONLY) + аудит `Z:\PTC\CREO-START\НАСТРОЙКИ\ПРОЗИВОДСТВЕННЫЕ_НАСТРОЙКИ` (отчёты `D:\AI\tmp\log\reports\REPORT_cutting_modes_analysis_2026-12-14.md`, `REPORT_creo_mfg_help_2026-12-14.md`).
 
 Скиллы:
 - `SKILL_CREO_MFG_feeds_speeds.md` — штатный авторасчёт режимов (Vc/fz/z → n/F), параметры `TOOL_ROUGH/FINISH_*`
