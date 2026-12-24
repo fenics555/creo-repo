@@ -1,3 +1,11 @@
+---
+name: creo_entity_role_identification
+system: Creo
+description: "Use when: SKILL: Creo Entity Role Identification (Internal Linkage Principle)"
+when: SKILL, Creo, Entity, Role, Identification, Internal
+date: 24.12.2026
+---
+
 # SKILL: Creo Entity Role Identification (Internal Linkage Principle)
 
 ## ⚠️ ВАЖНО: ПРИНЦИП "ИМЯ — ЭТО ЛОЖЬ"

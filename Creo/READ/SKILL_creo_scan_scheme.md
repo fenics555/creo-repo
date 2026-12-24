@@ -1,3 +1,11 @@
+---
+name: creo_scan_scheme
+system: Creo
+description: "Use when: SKILL: СХЕМА СКАНЕРА — ДВА ХОДА (RAM → БАЗА) + РЫЧАГ ОТЛАДКИ"
+when: SKILL, СХЕМА, СКАНЕРА, ХОДА, БАЗА, РЫЧАГ
+date: 24.12.2026
+---
+
 # SKILL: СХЕМА СКАНЕРА — ДВА ХОДА (RAM → БАЗА) + РЫЧАГ ОТЛАДКИ
 
 > **§184 в `Creo\SKILL_creo_grabli.md`** · слово владельца (30.10.2026)

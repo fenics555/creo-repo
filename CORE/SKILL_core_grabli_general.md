@@ -1,3 +1,11 @@
+---
+name: core_grabli_general
+system: ЯДРО
+description: "Use when: Tooling Limitations"
+when: Tooling, Limitations
+date: 24.12.2026
+---
+
 ## Tooling Limitations
 
 - **Editor**: When `editor` fails to replace text due to `old_text` mismatches or encoding issues, switch to creating a new file (e.g., `filename_vX.py`) to ensure a clean state.

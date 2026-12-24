@@ -1,3 +1,11 @@
+---
+name: creo_reverse_engineering_knowledge
+system: Creo
+description: "Use when: SKILL: Creo Reverse Engineering (Knowledge Base)"
+when: SKILL, Creo, Reverse, Engineering, Knowledge, Base
+date: 24.12.2026
+---
+
 # SKILL: Creo Reverse Engineering (Knowledge Base)
 
 ## 1. Core Architecture: Typed Graph

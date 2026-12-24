@@ -1,3 +1,11 @@
+---
+name: creo_plmreader
+system: Creo
+description: "Use when: SKILL: CREO plmreader — ПЛМ-РИДЕР: АРХИТЕКТУРА, БАЗА, ЗНАНИЯ, ГРАБЛИ"
+when: SKILL, CREO, plmreader, ПЛМ-РИДЕР, АРХИТЕКТУРА, БАЗА
+date: 24.12.2026
+---
+
 # SKILL: `CREO_plmreader` — ПЛМ-РИДЕР: АРХИТЕКТУРА, БАЗА, ЗНАНИЯ, ГРАБЛИ
 
 > **Создан:** 30.10.2026 · **Слово владельца:** «первым делом CREO-plmreader скилл — и туда всё

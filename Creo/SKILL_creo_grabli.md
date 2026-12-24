@@ -1,3 +1,11 @@
+---
+name: creo_grabli
+system: Creo
+description: "Use when: Python Regex & Binary Data"
+when: Python, Regex, Binary, Data
+date: 24.12.2026
+---
+
 ## Python Regex & Binary Data
 
 - **Problem**: `re.PatternError: incomplete escape \x0 at position N`.

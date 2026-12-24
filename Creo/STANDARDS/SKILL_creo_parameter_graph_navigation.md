@@ -1,3 +1,11 @@
+---
+name: creo_parameter_graph_navigation
+system: Creo
+description: "Use when: СКИЛЛ: Навигация по графу параметров Creo"
+when: СКИЛЛ, Навигация, графу, параметров, Creo
+date: 24.12.2026
+---
+
 # СКИЛЛ: Навигация по графу параметров Creo
 
 ## Паттерн «Цепочка команд»

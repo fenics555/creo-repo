@@ -1,3 +1,11 @@
+---
+name: creo_fields_ru
+system: Creo
+description: "Use when: SKILL: СЛОВАРЬ ПОЛЕЙ CREO → РУССКИЙ (карта данных для ПЛМ)"
+when: SKILL, СЛОВАРЬ, ПОЛЕЙ, CREO, РУССКИЙ, карта
+date: 24.12.2026
+---
+
 # SKILL: СЛОВАРЬ ПОЛЕЙ CREO → РУССКИЙ (карта данных для ПЛМ)
 
 > **§181 в `Creo\SKILL_creo_grabli.md`** · основа: **3013 уникальных полей** из черновика скана

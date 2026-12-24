@@ -1,3 +1,11 @@
+---
+name: creo_read_mfg
+system: Creo
+description: "Use when: SKILL: Creo Manufacturing (.mfg) Binary Parsing"
+when: SKILL, Creo, Manufacturing, Binary, Parsing
+date: 24.12.2026
+---
+
 # SKILL: Creo Manufacturing (.mfg) Binary Parsing
 ## Description
 Method for extracting operations, tool references, and workpiece links from .mfg binary files.

@@ -1,3 +1,11 @@
+---
+name: creo_raw_reader
+system: Creo
+description: "Use when: SKILL: Creo Raw Reader (Чтение «в лоб»)"
+when: SKILL, Creo, Reader, Чтение
+date: 24.12.2026
+---
+
 # SKILL: Creo Raw Reader (Чтение «в лоб»)
 
 **Статус:** В разработке (Прорыв достигнут, детализация не завершена).

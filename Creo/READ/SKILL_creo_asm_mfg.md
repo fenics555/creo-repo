@@ -1,3 +1,11 @@
+---
+name: creo_asm_mfg
+system: Creo
+description: "Use when: SKILL: СБОРКИ ( .asm ) И МАНУФАКТУРИНГ ( .mfg ) — КАРТА И ДАННЫЕ"
+when: SKILL, СБОРКИ, МАНУФАКТУРИНГ, КАРТА, ДАННЫЕ
+date: 24.12.2026
+---
+
 # SKILL: СБОРКИ (`.asm`) И МАНУФАКТУРИНГ (`.mfg`) — КАРТА И ДАННЫЕ
 
 > **§179 в `Creo\SKILL_creo_grabli.md`** · замер 30.10.2026

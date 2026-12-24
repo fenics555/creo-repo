@@ -1,3 +1,11 @@
+---
+name: creo_read_drw
+system: Creo
+description: "Use when: SKILL: Creo Drawing (.drw) Binary Parsing"
+when: SKILL, Creo, Drawing, Binary, Parsing
+date: 24.12.2026
+---
+
 # SKILL: Creo Drawing (.drw) Binary Parsing
 ## Description
 Method for extracting model references, sheet information, and drawing attributes from .drw binary files.

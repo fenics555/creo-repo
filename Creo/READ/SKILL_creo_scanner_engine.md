@@ -1,3 +1,11 @@
+---
+name: creo_scanner_engine
+system: Creo
+description: "Use when: SKILL: ЕДИНЫЙ СКАНЕР ДОМА ( engine.py ) — ЧТО ЧИТАЕТ / СОБИРАЕТ / ПИШЕТ"
+when: SKILL, ЕДИНЫЙ, СКАНЕР, ДОМА, engine.py, ЧИТАЕТ
+date: 24.12.2026
+---
+
 # SKILL: ЕДИНЫЙ СКАНЕР ДОМА (`engine.py`) — ЧТО ЧИТАЕТ / СОБИРАЕТ / ПИШЕТ
 
 > **Дата:** 30.10.2026 · **§172 в `Creo\SKILL_creo_grabli.md`**

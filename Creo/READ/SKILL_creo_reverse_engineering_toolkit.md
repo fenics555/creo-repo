@@ -1,3 +1,11 @@
+---
+name: creo_reverse_engineering_toolkit
+system: Creo
+description: "Use when: SKILL: Комплект инструментов для реверс-инжиниринга Creo (CR-Toolkit)"
+when: SKILL, Комплект, инструментов, реверс-инжиниринга, Creo, CR-Toolkit
+date: 24.12.2026
+---
+
 # 🛠️ SKILL: Комплект инструментов для реверс-инжиниринга Creo (CR-Toolkit)
 
 **Паспорт:**

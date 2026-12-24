@@ -1,3 +1,11 @@
+---
+name: creo_toc_map
+system: Creo
+description: "Use when: SKILL: КАРТА ФАЙЛА UGC TOC — ЧИТАТЬ СВЕРХУ ВНИЗ (закон владельца)"
+when: SKILL, КАРТА, ФАЙЛА, ЧИТАТЬ, СВЕРХУ, ВНИЗ
+date: 24.12.2026
+---
+
 # SKILL: КАРТА ФАЙЛА `#UGC_TOC` — ЧИТАТЬ СВЕРХУ ВНИЗ (закон владельца)
 
 > **§178 в `Creo\SKILL_creo_grabli.md`** · замер `ctkd-kalibr-25x1x9g.prt.1` (1 120 050 Б)

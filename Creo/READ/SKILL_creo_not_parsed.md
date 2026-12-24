@@ -1,3 +1,11 @@
+---
+name: creo_not_parsed
+system: Creo
+description: "Use when: SKILL: ЧТО В CREO-ФАЙЛАХ НЕ РАЗОБРАНО (реестр «на потом»)"
+when: SKILL, CREO-ФАЙЛАХ, РАЗОБРАНО, реестр, потом
+date: 24.12.2026
+---
+
 # SKILL: ЧТО В CREO-ФАЙЛАХ **НЕ РАЗОБРАНО** (реестр «на потом»)
 
 > **§182 в `Creo\SKILL_creo_grabli.md`** · реестр открытых заделов (30.10.2026)

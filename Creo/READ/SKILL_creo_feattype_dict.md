@@ -1,3 +1,11 @@
+---
+name: creo_feattype_dict
+system: Creo
+description: "Use when: SKILL: СЛОВАРЬ ТИПОВ ЭЛЕМЕНТОВ pfcFEATTYPE — ИМЯ ЧИТАЕТСЯ ИЗ ФАЙЛА"
+when: SKILL, СЛОВАРЬ, ТИПОВ, ЭЛЕМЕНТОВ, pfcFEATTYPE, ЧИТАЕТСЯ
+date: 24.12.2026
+---
+
 # SKILL: СЛОВАРЬ ТИПОВ ЭЛЕМЕНТОВ `pfcFEATTYPE` — ИМЯ ЧИТАЕТСЯ ИЗ ФАЙЛА
 
 > **Дата:** 30.10.2026 · **Источник:** `D:\PTC\CREO13\Creo 13.4.1.0\Common Files\otk\otk_cpp\include\pfcFeature.h`

@@ -1,3 +1,11 @@
+---
+name: creo_bit_level_anatomy
+system: Creo
+description: "Use when: СКИЛЛ: Анатомия на уровне битов Creo и Reverse Engineering"
+when: СКИЛЛ, Анатомия, уровне, битов, Creo, Reverse
+date: 24.12.2026
+---
+
 # СКИЛЛ: Анатомия на уровне битов Creo и Reverse Engineering
 
 **Статус:** АКТИВЕН / В РАЗРАБОТКЕ

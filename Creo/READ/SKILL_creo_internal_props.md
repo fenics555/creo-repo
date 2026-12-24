@@ -1,3 +1,11 @@
+---
+name: creo_internal_props
+system: Creo
+description: "Use when: SKILL: ВНУТРЕННИЕ ПАРАМЕТРЫ PRO MP + ОКНО «ПОСТРЕГЕНЕРАЦИИ»"
+when: SKILL, ВНУТРЕННИЕ, ПАРАМЕТРЫ, ОКНО, ПОСТРЕГЕНЕРАЦИИ
+date: 24.12.2026
+---
+
 # SKILL: ВНУТРЕННИЕ ПАРАМЕТРЫ `PRO_MP_*` + ОКНО «ПОСТРЕГЕНЕРАЦИИ»
 
 > **Дата:** 30.10.2026 · **§174 в `Creo\SKILL_creo_grabli.md`** · замер `ctkd_015_23_001.prt.1`

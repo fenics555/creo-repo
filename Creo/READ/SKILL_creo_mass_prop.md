@@ -1,3 +1,11 @@
+---
+name: creo_mass_prop
+system: Creo
+description: "Use when: SKILL: МАССА/ОБЪЁМ/ПЛОЩАДЬ — СЕКЦИЯ mass prop (ГЛАВНОЕ ОТКРЫТИЕ 30.10.2026)"
+when: SKILL, МАССА/ОБЪЁМ/ПЛОЩАДЬ, СЕКЦИЯ, mass, prop, ГЛАВНОЕ
+date: 24.12.2026
+---
+
 # SKILL: МАССА/ОБЪЁМ/ПЛОЩАДЬ — СЕКЦИЯ `mass_prop` (ГЛАВНОЕ ОТКРЫТИЕ 30.10.2026)
 
 > **§175 в `Creo\SKILL_creo_grabli.md`** · доказано на живых файлах + **сверено с J-Link**

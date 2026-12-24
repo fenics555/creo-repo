@@ -1,11 +1,10 @@
-# ПАРАМЕТРЫ И МАССОВЫЕ ХАРАКТЕРИСТИКИ CREO
-
-- name: parameters_guide
-- system: Creo
-- description: ПАРАМЕТРЫ И МАССОВЫЕ ХАРАКТЕРИСТИКИ CREO
-- when: параметры, MP_MASS, массовые, вывод на чертеж
-- priority: medium
-- source: parameters_guide.md
+---
+name: creo_parameters_guide
+system: Creo
+description: "Use when: параметры и массовые характеристики Creo — создание, MP_/массовые, вывод на чертёж, единицы"
+when: параметры, MP_MASS, массовые, массовые характеристики, вывод на чертёж, единицы компании
+date: 24.12.2026
+---
 
 ## 1. Создание
 

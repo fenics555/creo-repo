@@ -1,3 +1,11 @@
+---
+name: creo_dependency_graph
+system: Creo
+description: "Use when: SKILL: Creo Dependency Graph (BOM vs Inheritance)"
+when: SKILL, Creo, Dependency, Graph, Inheritance
+date: 24.12.2026
+---
+
 # SKILL: Creo Dependency Graph (BOM vs Inheritance)
 
 ## ⚠️ КРИТИЧЕСКАЯ ПРИНЦИПИОЛОГИЯ

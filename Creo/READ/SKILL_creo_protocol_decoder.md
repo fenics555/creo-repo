@@ -1,3 +1,11 @@
+---
+name: creo_protocol_decoder
+system: Creo
+description: "Use when: SKILL: Creo Protocol Decoder (Deep Binary Forensics)"
+when: SKILL, Creo, Protocol, Decoder, Deep, Binary
+date: 24.12.2026
+---
+
 # 🛠️ SKILL: Creo Protocol Decoder (Deep Binary Forensics)
 
 **Назначение:** Низкоуровневое декодирование проприетарного бинарного протокола `e0`, используемого в секциях `GeomDepen`, `Geomlists` и `FeatDefs`.

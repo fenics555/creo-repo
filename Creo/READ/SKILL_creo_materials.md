@@ -1,3 +1,11 @@
+---
+name: creo_materials
+system: Creo
+description: "Use when: SKILL: МАТЕРИАЛЫ Creo 7.0+ — ВНУТРЕННИЙ PTC SYSTEM MTRL PROPS (открытие 30.10.2026)"
+when: SKILL, МАТЕРИАЛЫ, Creo, 7.0+, ВНУТРЕННИЙ, SYSTEM
+date: 24.12.2026
+---
+
 # SKILL: МАТЕРИАЛЫ Creo 7.0+ — ВНУТРЕННИЙ `PTC_SYSTEM_MTRL_PROPS` (открытие 30.10.2026)
 #
 # ⚠️ 05.11.2026: этот скилл — про ЧТЕНИЕ файла МОДЕЛИ (.prt/.asm). Про саму библиотеку материалов

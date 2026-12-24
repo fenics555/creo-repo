@@ -1,3 +1,11 @@
+---
+name: creo_recovery_passport
+system: Creo
+description: "Use when: SKILL-СПРАВОЧНИК: ПАСПОРТ ВОССТАНОВЛЕНИЯ ДЕКОДЕРА CREO ( creo read.py )"
+when: SKILL-СПРАВОЧНИК, ПАСПОРТ, ВОССТАНОВЛЕНИЯ, ДЕКОДЕРА, CREO, read.py
+date: 24.12.2026
+---
+
 # SKILL-СПРАВОЧНИК: ПАСПОРТ ВОССТАНОВЛЕНИЯ ДЕКОДЕРА CREO (`creo_read.py`)
 
 > Справочник (не процедура). Нужен, если библиотека `D:\AI\tools\plm_reader\creo_read.py` пропала.

@@ -1,3 +1,11 @@
+---
+name: creo_plm_core
+system: Creo
+description: "Use when: КАРТА ПРОИЗВОДСТВА: что PLM Reader собирает, а что нет"
+when: КАРТА, ПРОИЗВОДСТВА, Reader, собирает
+date: 24.12.2026
+---
+
 ## КАРТА ПРОИЗВОДСТВА: что PLM Reader собирает, а что нет
 
 | Что | Где в PLM Reader | Откуда в файле |

@@ -1,3 +1,11 @@
+---
+name: creo_dim_nominal
+system: Creo
+description: "Use when: SKILL: НОМИНАЛ РАЗМЕРА ЧИТАЕТСЯ ИЗ ФАЙЛА — ФОРМАТ 2F B1 B2"
+when: SKILL, НОМИНАЛ, РАЗМЕРА, ЧИТАЕТСЯ, ФАЙЛА, ФОРМАТ
+date: 24.12.2026
+---
+
 # SKILL: НОМИНАЛ РАЗМЕРА ЧИТАЕТСЯ ИЗ ФАЙЛА — ФОРМАТ `2F B1 B2`
 
 > **Дата:** 30.10.2026 · **§173 в `Creo\SKILL_creo_grabli.md`** · замер `ctkd_015_23_001.prt.1` (306 378 Б)

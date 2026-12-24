@@ -1,3 +1,11 @@
+---
+name: creo_read_asm_matrix
+system: Creo
+description: "Use when: SKILL: Извлечение матриц из бинарных файлов Creo (ASM)"
+when: SKILL, Извлечение, матриц, бинарных, файлов, Creo
+date: 24.12.2026
+---
+
 # SKILL: Извлечение матриц из бинарных файлов Creo (ASM)
 # DESCRIPTION:
 # Этот скилл описывает, как находить и извлекать 64-битные матрицы трансформации 
