@@ -76,6 +76,7 @@ if($e.Count -or ([IO.File]::ReadAllBytes($f))[0] -ne 0xEF){
 ```
 **Правило:** русские `.ps1` после `editor` — всегда `ParseFile` + BOM; массовые замены — `UTF8Encoding($true)`.
 **Грабля JSON:** PowerShell 5.1 `Get-Content -Raw` без `-Encoding UTF8` читает UTF-8 как ANSI → «кракозябры», а запись обратно даёт двойную кодировку (UTF-8 JSON ломается; живой случай 24.12.2026 — `gates_baseline.json`). Править JSON — через Python (`json.load`/`json.dump`, `ensure_ascii=False`, `newline="\n"`) или `[IO.File]::ReadAllText($p,[Text.Encoding]::UTF8)` + `WriteAllText(..., UTF8Encoding($false))`.
+**Грабля subprocess:** `subprocess.run(..., capture_output=True, text=True)` без явного `encoding="utf-8"` декодирует вывод в кодировку консоли (cp1251) → «кракозябры» в русских строках и ложные расхождения при сравнении. Всегда `encoding="utf-8", errors="replace"` + `env` с `PYTHONUTF8=1`.
 
 ---
 
