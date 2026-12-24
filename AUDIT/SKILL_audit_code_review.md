@@ -30,6 +30,7 @@ executor: Cline
 | Здоровье окна и усталость ноги | `IDE\SKILL_ide_noga_health.md` |
 | Правка файлов (при записи самого отчёта) | `CORE\SKILL_core_edit_gotchas.md` |
 | Фиксация нарушения протокола ревью | `crash\SKILL_crash_index.md` (по канону имени) |
+| Инструменты аудита, чекеры и AST-анализаторы | `D:\AI\tools\AUDIT_PROGRAMM\README.md` |
 
 ## Шаг 0. Разведка контекста проекта
 
