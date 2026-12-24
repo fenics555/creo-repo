@@ -1471,4 +1471,7 @@ feat_id=51  → b=247  '\x1c_ПТР-401-МТ-01-01'   ← ложная '\x1c_'
 `python checks.py house` → проверка `encoding_files` (в `checks.py`): маркерный скан с порогом
 массового поражения; исключены `data/`, `logs/`, `output/`, `raw_json/`. Ловит и `U+FFFD`.
 
+### Жёсткие пути в скриптах проверок (24.12.2026)
+В `D:\AI\tools\AUDIT_PROGRAMM\check\` литералы `D:\AI\tools\agent`, `D:\AI\PROBA`, `D:\AI\log`, `C:\Users\...` **запрещены** — корни только из `check\_paths.py` (`AGENT_DIR`, `PROBA_DIR`, `URN_DIR`, `TMP_LOG_DIR`, `ensure_agent_on_path()`), вычисляемые от `Path(__file__)`. Иначе перенос папки агента ломает чекер (было в 24 файлах: `bridge_check`, `study_check`, `portable_check`, `probe*`, `run_*` и др.; `portable_check` из-за этого писал в удалённый `D:\AI\log`).
+
 
