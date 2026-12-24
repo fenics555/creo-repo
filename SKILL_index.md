@@ -22,7 +22,7 @@ date: 30.11.2026
 - **Разведка перед чтением (ВСЕГДА перед чтением файла/папки):** `CORE\SKILL_core_recon.md` — **critical**, сначала «сколько» (размер в байтах/строки; по папке — число детей и глубина), потом точечное чтение; против «уперся в лимит → петля».
 - **Параллельные ноги (ВСЕГДА перед git):** `CORE\SKILL_core_parallel_legs.md` — **critical**, закон общих репозиториев `D:\AI\repo` и `D:\AI\tools`: коммит только с pathspec, чужой staged и rebase не трогать.
 - **Анти-галлюцинации (ДО утверждений о фактах/путях):** `CORE\SKILL_core_anti_hallucination.md` — **critical**, уровни ФАКТ / ПРЕДПОЛОЖЕНИЕ / НЕТ ДАННЫХ, запрет имитации проверки, презумпция существования.
-- **Культура файлов и адресов дома:** `CORE\CULTURE_files.md` — адреса логов, отчетов, урны (`D:\AI\log\urn\<исполнитель>\`), запрет выгрузки БД в GitHub, синхронизация `.clinerules`.
+- **Культура файлов и адресов дома:** `CORE\CULTURE_files.md` — адреса логов, отчетов, урны (`D:\AI\tmp\log\urn\<исполнитель>\`), запрет выгрузки БД в GitHub, синхронизация `.clinerules`.
 - **Сторож и INBOX:** `CORE\SKILL_core_watchdog_inbox.md` — **critical**, один владелец `loop_watch.lock`, снятие старых дублей PID, `[СТОП]` ≠ `КРАХ`, архив `INBOX.md` в `log\urn\cline\` перед очисткой.
 - **Журнал и диагностика:** `CORE\SKILL_core_home_log_and_diag.md` — **high**, `home_log.py` (SYS/BRIDGE/PLM/LLM, `err_kind`, маскировка `?api_key=`, `atexit`, `.write.lock`), `diag_report.py` (публичный `/status` вместо `/api/health` без токена), `retention.json` `utf-8-sig` без BOM.
 - **Выживание в Cline / VS Code:** `IDE\SKILL_ide_local_agent_cline.md` — **critical**, режимы §2 (ПОШАГОВО / АВТОНОМНО / ДИСПЕТЧЕР), микро-субагенты (Библиотекарь, Разведчик, Арбитр, Тестировщик), ветка Solo-Chunked, замер окна — `IDE\SKILL_ide_window_measure.md`, чек-лист перед ходом, протокол REVIVE; механизм подгрузки правил/скиллов — `IDE\SKILL_ide_cline_context_mechanism.md`. Старые пути — однострочные указатели (п.7).
@@ -119,7 +119,7 @@ date: 30.11.2026
 - **Web и Визия (`Web\`):** `Web\SKILL_web_index.md`, `SKILL_web_vision_limits.md` (границы чтения сайтов и изображений).
 - **Окна GUI (`Prog\`):** `Prog\SKILL_prog_windows_gui.md` — **critical**, Tkinter-стандарт дома: `ui_common.make_root`/`minsize`, `Thread + root.after`, дизайн-константы, README/СТОП, `SettingsTable`, `result_tree` + `summary` (процент), `RulesEditor`, приёмка `design_check.py`/`win_check`.
 - **Очистка сборок (`Ветерок\`):** `Ветерок\SKILL_veterok_index.md` (вход), `SKILL_veterok_postregen.md`, `SKILL_veterok_creoson_gotchas.md`, `SKILL_veterok_program.md`.
-- **Архив B&W/ОКНА (урна):** `D:\AI\log\urn\repo_cleanup_2026-12-09\B&W\` и `...\ОКНА\` — исторические конспекты (плагины SMART*, 52 проверки SMARTUpdate, дизайн окон). Не руководство: взятое в развитие зафиксировано в `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_EVOLUTION.md`, живой стандарт окон — `Prog\SKILL_prog_windows_gui.md`.
+- **Архив B&W/ОКНА (урна):** `D:\AI\tmp\log\urn\repo_cleanup_2026-12-09\B&W\` и `...\ОКНА\` — исторические конспекты (плагины SMART*, 52 проверки SMARTUpdate, дизайн окон). Не руководство: взятое в развитие зафиксировано в `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_EVOLUTION.md`, живой стандарт окон — `Prog\SKILL_prog_windows_gui.md`.
 - **Трейлы (`Трейлы\`):** `Трейлы\SKILL_trails_index.md` (журнал сессий Creo `TRAIL_JOURNAL.md`).
 - **Локальные модели (узел `LLM\`, плоский):** `LLM\SKILL_llm_ollama_index.md` (**critical**, раннер Ollama), `LLM\SKILL_llm_ollama_answer_measurement.md`, `LLM\SKILL_llm_ollama_answer_vs_thinking.md`, `LLM\SKILL_llm_ollama_num_predict_for_reasoning_models.md`, `LLM\SKILL_llm_ollama_vram_orphan_runners.md`, `LLM\SKILL_llm_ollama_model_size_and_arch_selection.md`; Strata — `LLM\SKILL_llm_strata_index.md`, `LLM\SKILL_llm_strata_revive.md`. (Папки `OLAMA\` и `Strata\` ликвидированы 09.12.2026.)
 - **Проектирование промптов (`PROMPT\`):** `PROMPT\SKILL_prompt_index.md` (указатель правил проектирования промптов); также `PROMPT\SKILL_prompt_rules_edit_loop_ai.md` (правила правки промптов/правил ИИ).
@@ -163,5 +163,5 @@ date: 30.11.2026
 ## Запланировано / Архив (файла нет)
 
 - `SKILL_creoson_inbox_deepseek.md` — **planned** (CREOSON, долги темы); файла нет.
-- `SKILL_bw_plugins.md` — **archive** (B&W Plugins Suite; архив `D:\AI\log\urn\repo_cleanup_2026-12-09\B&W\`); файла нет.
+- `SKILL_bw_plugins.md` — **archive** (B&W Plugins Suite; архив `D:\AI\tmp\log\urn\repo_cleanup_2026-12-09\B&W\`); файла нет.
 - `SKILL_lit_economics.md` — **planned** (Creo/LIT, экономика производства); файла нет.
