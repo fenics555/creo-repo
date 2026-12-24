@@ -176,7 +176,7 @@ Python-сервер на 8000 (не CREOSON и не JLINK) — `SKILL_creo_davyd
 | `INFRA\` | `SKILL_creo_creostart_fleet.md` (флот, старт машин), `SKILL_creo_object_creoson_tests-01_asm.md` (объектные пробы) |
 | корень | этот индекс + `cards\` (карты моделей, сырые близнецы) + `Creo\READ\SKILL_creo_read_core.md` (чтение файлов «в лоб»: история, упакованные числа, оглавление, параметры и отношения; §8.70–8.81 от 28–29.09.2026; инструмент `plm_reader` V24) + `CREO_MAP.md`, `SKILLS_MAP.md` |
 | проверка хозяйства | **спека прогона — `D:\AI\СПЕКИ\СПЕКА_ПРОВЕРКИ_CREO.md`** (установка/настройки `CREO-START`, библиотеки `Libraries`, склад `Work`, тормоза, ошибки, предложения). Читается целиком до первого действия; живые файлы Creo не менять |
-| **СТОРОННИЕ ПЛАГИНЫ (архив)** | конспекты B&W Plugins Suite перенесены в урну `D:\AI\log\urn\repo_cleanup_2026-12-09\B&W\` (03.10.2026: 15 модулей SMART\*, `protkdat`, FlexNet:6501; **ничего не установлено**). Взятое в развитие (52 проверки, правила, feature_rename) — `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_EVOLUTION.md` § UPGRADE; канал — `API\SKILL_creo_api_ecosystem.md` § «СТОРОННИЕ ПЛАГИНЫ» |
+| **СТОРОННИЕ ПЛАГИНЫ (архив)** | конспекты B&W Plugins Suite перенесены в урну `D:\AI\tmp\log\urn\repo_cleanup_2026-12-09\B&W\` (03.10.2026: 15 модулей SMART\*, `protkdat`, FlexNet:6501; **ничего не установлено**). Взятое в развитие (52 проверки, правила, feature_rename) — `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_EVOLUTION.md` § UPGRADE; канал — `API\SKILL_creo_api_ecosystem.md` § «СТОРОННИЕ ПЛАГИНЫ» |
 
 ## КАК ИИ НАХОДИТ СКИЛЛ (правило поиска)
 1. Вход — корневой `SKILL_index.md` (домен Creo) → **этот файл**.
@@ -452,7 +452,7 @@ date: 30.11.2026
 - **Разведка перед чтением (ВСЕГДА перед чтением файла/папки):** `CORE\SKILL_core_recon.md` — **critical**, сначала «сколько» (размер в байтах/строки; по папке — число детей и глубина), потом точечное чтение; против «уперся в лимит → петля».
 - **Параллельные ноги (ВСЕГДА перед git):** `CORE\SKILL_core_parallel_legs.md` — **critical**, закон общих репозиториев `D:\AI\repo` и `D:\AI\tools`: коммит только с pathspec, чужой staged и rebase не трогать.
 - **Анти-галлюцинации (ДО утверждений о фактах/путях):** `CORE\SKILL_core_anti_hallucination.md` — **critical**, уровни ФАКТ / ПРЕДПОЛОЖЕНИЕ / НЕТ ДАННЫХ, запрет имитации проверки, презумпция существования.
-- **Культура файлов и адресов дома:** `CORE\CULTURE_files.md` — адреса логов, отчетов, урны (`D:\AI\log\urn\<исполнитель>\`), запрет выгрузки БД в GitHub, синхронизация `.clinerules`.
+- **Культура файлов и адресов дома:** `CORE\CULTURE_files.md` — адреса логов, отчетов, урны (`D:\AI\tmp\log\urn\<исполнитель>\`), запрет выгрузки БД в GitHub, синхронизация `.clinerules`.
 - **Сторож и INBOX:** `CORE\SKILL_core_watchdog_inbox.md` — **critical**, один владелец `loop_watch.lock`, снятие старых дублей PID, `[СТОП]` ≠ `КРАХ`, архив `INBOX.md` в `log\urn\cline\` перед очисткой.
 - **Журнал и диагностика:** `CORE\SKILL_core_home_log_and_diag.md` — **high**, `home_log.py` (SYS/BRIDGE/PLM/LLM, `err_kind`, маскировка `?api_key=`, `atexit`, `.write.lock`), `diag_report.py` (публичный `/status` вместо `/api/health` без токена), `retention.json` `utf-8-sig` без BOM.
 - **Выживание в Cline / VS Code:** `IDE\SKILL_ide_local_agent_cline.md` — **critical**, режимы §2 (ПОШАГОВО / АВТОНОМНО / ДИСПЕТЧЕР), микро-субагенты (Библиотекарь, Разведчик, Арбитр, Тестировщик), ветка Solo-Chunked, замер окна — `IDE\SKILL_ide_window_measure.md`, чек-лист перед ходом, протокол REVIVE; механизм подгрузки правил/скиллов — `IDE\SKILL_ide_cline_context_mechanism.md`. Старые пути — однострочные указатели (п.7).
@@ -542,7 +542,7 @@ date: 30.11.2026
 - **Web и Визия (`Web\`):** `Web\SKILL_web_index.md`, `SKILL_web_vision_limits.md` (границы чтения сайтов и изображений).
 - **Окна GUI (`Prog\`):** `Prog\SKILL_prog_windows_gui.md` — **critical**, Tkinter-стандарт дома: `ui_common.make_root`/`minsize`, `Thread + root.after`, дизайн-константы, README/СТОП, `SettingsTable`, `result_tree` + `summary` (процент), `RulesEditor`, приёмка `design_check.py`/`win_check`.
 - **Очистка сборок (`Ветерок\`):** `Ветерок\SKILL_veterok_index.md` (вход), `SKILL_veterok_postregen.md`, `SKILL_veterok_creoson_gotchas.md`, `SKILL_veterok_program.md`.
-- **Архив B&W/ОКНА (урна):** `D:\AI\log\urn\repo_cleanup_2026-12-09\B&W\` и `...\ОКНА\` — исторические конспекты (плагины SMART*, 52 проверки SMARTUpdate, дизайн окон). Не руководство: взятое в развитие зафиксировано в `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_EVOLUTION.md`, живой стандарт окон — `Prog\SKILL_prog_windows_gui.md`.
+- **Архив B&W/ОКНА (урна):** `D:\AI\tmp\log\urn\repo_cleanup_2026-12-09\B&W\` и `...\ОКНА\` — исторические конспекты (плагины SMART*, 52 проверки SMARTUpdate, дизайн окон). Не руководство: взятое в развитие зафиксировано в `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_EVOLUTION.md`, живой стандарт окон — `Prog\SKILL_prog_windows_gui.md`.
 - **Трейлы (`Трейлы\`):** `Трейлы\SKILL_trails_index.md` (журнал сессий Creo `TRAIL_JOURNAL.md`).
 - **Локальные модели (узел `LLM\`, плоский):** `LLM\SKILL_llm_ollama_index.md` (**critical**, раннер Ollama), `LLM\SKILL_llm_ollama_answer_measurement.md`, `LLM\SKILL_llm_ollama_answer_vs_thinking.md`, `LLM\SKILL_llm_ollama_num_predict_for_reasoning_models.md`, `LLM\SKILL_llm_ollama_vram_orphan_runners.md`, `LLM\SKILL_llm_ollama_model_size_and_arch_selection.md`; Strata — `LLM\SKILL_llm_strata_index.md`, `LLM\SKILL_llm_strata_revive.md`. (Папки `OLAMA\` и `Strata\` ликвидированы 09.12.2026.)
 - **Проектирование промптов (`PROMPT\`):** `PROMPT\SKILL_prompt_index.md` (указатель правил проектирования промптов); также `PROMPT\SKILL_prompt_rules_edit_loop_ai.md` (правила правки промптов/правил ИИ).
@@ -558,7 +558,7 @@ date: 30.11.2026
 - **Аудит (`AUDIT\`):**
   - `AUDIT\SKILL_audit_protocol.md` (правила аудита репозитория).
   - `AUDIT\SKILL_audit_program.md` (аудит программ дома: одна база, одни настройки, проверка ручек).
-  - **Аудит мостов → `AUDIT\SKILL_audit_protocol.md` §7Б / `D:\AI\tools\agent\dev\bridge_check.py`** (Закон №7 «Четыре Моста»: CLI+API+HTTP+UI+README+smoke; `prog_bridge_matrix`).
+  - **Аудит мостов → `AUDIT\SKILL_audit_protocol.md` §7Б / `D:\AI\tools\AUDIT_PROGRAMM\check\bridge_check.py`** (Закон №7 «Четыре Моста»: CLI+API+HTTP+UI+README+smoke; `prog_bridge_matrix`).
 - **Крахи и ошибки (`crash\`, `Ошибки\`):**
   - `crash\SKILL_crash_constitution.md` (правило вылетов, шаблоны), `crash\SKILL_crash_index.md` (навигатор по всем крах-скиллам), `crash\SKILL_crash_plan-loop-replan-no-exec.md` (указатель).
   - `Ошибки\SKILL_errors_index.md` (карта ошибок), `Ошибки\ERR_creoson.md`, `Ошибки\ERR_creoson_write_ops.md`.

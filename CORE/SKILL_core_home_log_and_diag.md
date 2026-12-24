@@ -34,6 +34,8 @@ executor: Cline
 - **Сервисные ключи и замки в корне лога:** `home_cap_mb` (сервисный ключ `retention.json`) и `diag_report.lock` находятся в корне каталога логов (`CORE\CULTURE_files.md` §1) — обход и ротация должны учитывать корень.
 - **Маскировка секретов (обязательна):** вырезать/маскировать `Bearer`, `api_key=`, `apikey=`, `token=`, `access_token=`, `password=`, `secret=`, `key=` в `msg`, `path` и `data`; значение поля с именем секрета заменять на `***`.
 - **Производительность чтения:** `tail` фильтрует записи **до** отсечения лимита; `stats` не вызывает `tail(1000)` на каждый HTTP-запрос.
+- **Глобальный перехват ошибок (`install_hooks()`):** `home_log.install_hooks()` ставит `sys.excepthook` + `threading.excepthook` — необработанные ошибки главного потока и фоновых потоков пишутся в журнал (`layer=SYS`, `level=ERROR`, `err_kind=RUNTIME`); `KeyboardInterrupt/SystemExit` пропускаются, вывод в `stderr` сохраняется (`sys.__excepthook__`/`threading.__excepthook__`).
+- **Анти-рекурсия хука:** под флагом `threading.local().busy`; исключение внутри самого `emit` глушится — рекурсии нет. Подключать в точках входа: `agent.py`, `prog_host.py`, `rules\gui.py`.
 
 ---
 
