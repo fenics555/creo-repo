@@ -15,9 +15,9 @@ executor: Cline
 Инструмент дома не перечислен в голове модели — он **лежит на диске и ищется**. Прежде чем
 «сделать руками», ответь себе на три вопроса и только потом зови инструмент:
 1. **Направление?** → `D:\AI\repo\SKILL_index.md`, затем вход направления (`.clinerules`, п.3).
-2. **Инструмент в доме или его нет?** → поиск по скилам и по `D:\AI\tools\agent\`:
-   `Select-String -Path D:\AI\tools\agent\*.py -Pattern '<намерение>'` и
-   `Get-ChildItem D:\AI\tools\agent -Directory`.
+2. **Инструмент в доме или его нет?** → поиск по скилам и Discovery по `tool.json` по всему `D:\AI\tools\` (`CORE\references\ETALON_V3.md` §2 — единый реестр сканом, не только `agent\`; программы есть и в `plm_reader`, `session_manager`, `chrome_kilo_bridge`, `llm_router`):
+   `Get-ChildItem D:\AI\tools -Recurse -Filter tool.json` и
+   `Select-String -Path D:\AI\tools\*\*.py -Pattern '<намерение>'`.
 3. **Куда пишет и что у него настраивается?** → его `README.md` и `settings\<имя>_settings.json`.
 Где инструмент уже описан: `SKILL_prog_tool_routing.md` (намерение → инструмент),
 `Prog\SKILL_prog_tool_template.md` (состав любого инструмента дома),

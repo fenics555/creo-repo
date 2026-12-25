@@ -16,7 +16,7 @@ executor: Kilo
 - 🔴 **Gemini заблокирован** (регион) — НЕ платформа моста. Рабочий вход Google — **Google AI Mode `https://www.google.com/search?udm=50&aep=11`** (`DEFAULT_CONFIG.start_url`).
 - Порт `--remote-debugging-port` на основном `User Data` закрыт политикой. Обход: junction `chrome_profile_main` → `User Data` + **CDP 9222**, либо отдельный профиль (`profile_mode`). Junction не дублировать.
 - Веб-пульт `http://127.0.0.1:11520` (`ui_port`), резерв `11521`. Сервер грузит код при старте → после правки ядра пульт перезапустить.
-- UI-ответ: корневой `ok`, содержимое в `result`.
+- Конверт шины V3 `{jsonrpc,id,result|error,trace_id}` (`ETALON_V3.md`§3).
 
 ## 2. Отправка и пост-фактум
 - 🔴 **Префикс-паспорт** первым пунктом КАЖДОГО сообщения во внешние вкладки: `[KILO | BRIDGE | ses:<ses_> | окно:<XX%> (<used>/<limit>, <зона>)]: <текст>`; при неизвестном замере — `ses:UNKNOWN | окно:NO_MEASURE (approx)`.

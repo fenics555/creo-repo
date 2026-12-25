@@ -25,7 +25,7 @@ date: 20.12.2026
 ## 2. Инструменты
 - библиотека `hub_lib.py` (лок `.write.lock`, `run/rotate/gc/verify/restore/export/list`);
 - CLI `archive_hub.py` (`run`, `list`, `verify`, `restore`, `export`, `gc`);
-- пульт `hub_pult.py` (порт из настроек, кнопка README) + `archive_hub_api.py` (`api\in|out`, write-команды с `apply`);
+- пульт `hub_pult.py` (порт из настроек, кнопка README) + `archive_hub_api.py` (`api\in|out`, write-команды с `apply` + обязательный `idem_key` и сквозной `trace_id` — `CORE\references\ETALON_V3.md`, разделы 5 и 7);
 - `.bat` — тихий старт пульта по `Python\SKILL_python_hidden_run.md`.
 - `hub_daily.py` + `archive_hub_daily.bat` — тихий ежедневный снимок `code` + `settings`: задача `archive`
   в `night_tasks` планировщика дома (`agent_sched.py`), запуск `pythonw.exe` с `CREATE_NO_WINDOW`,
