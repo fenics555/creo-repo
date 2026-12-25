@@ -4,11 +4,11 @@ system: Prog
 description: Use when: создаётся или правится программа-инструмент дома — обязательный состав, канон папки, Закон №7 (четыре моста), автономность, приёмка.
 when: новый инструмент, окно, ридми, кнопка ридми, лог, время работы, настройки, слои кнопок, версия в шапке, три руки, tool.json, portable_check, bridge_check, retention, автообновление
 priority: critical
-date: 24.12.2026
+date: 25.12.2026
 executor: Cline
 ---
 
-# ШАБЛОН ИНСТРУМЕНТА ДОМА (обязательный состав) — V2 (24.12.2026)
+# ШАБЛОН ИНСТРУМЕНТА ДОМА (обязательный состав) — V3 (25.12.2026)
 
 Инструмент без любого пункта = **долг**, а не готовый. Закон №7 и API-блок — `CORE\SKILL_core_api.md`; адреса — `CORE\CULTURE_files.md` §1; гейты — `D:\AI\tools\AUDIT_PROGRAMM\README.md`.
 
@@ -58,6 +58,9 @@ README.md ; log\
 
 ## Вид шапки окна (образец)
 `<Имя> V<n> — <назначение>   |   [слой 1: папка/пороги/Настройки/README]   |   [слой 2: рабочие кнопки]`
+
+## Эталон V3 (`CORE\references\ETALON_V3.md`)
+6 контрактов Эталона: **Hexagonal** (ядро без каналов, пути от `__file__`); **SSOT** (авто-скан `tool.json`=`schema()`); **конверт** (JSON-RPC: `{cmd,params,trace_id,idem_key}`→`{result|error,trace_id}`); **сервис** (`status/schema/settings/db_health`); **идемпотентность** (`idem_key`+`Lock`+`os.replace`); **Писарь** (`api\out` чистит лишь каркас).
 
 ## Связи
 `CORE\SKILL_core_api.md` (Закон №7, API), `CORE\CULTURE_files.md` §1 (адреса), `D:\AI\tools\AUDIT_PROGRAMM\README.md` (гейты), `Prog\SKILL_prog_windows_gui.md` (окно), `Prog\SKILL_prog_automated_validation.md` (Этап 7), `Python\SKILL_python_hidden_run.md` (тихий запуск).

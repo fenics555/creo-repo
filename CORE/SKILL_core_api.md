@@ -4,11 +4,11 @@ system: дом
 description: "Use when: всё про API дома — файловый API подпрограмм (api\\in|out без скриптов-обёрток), HTTP-роуты Агента, CLI-мост, турбо-поллинг, Закон Писаря, навигация API Creo. 🔴 ЗАКОН ПИСАРЯ: файлы API чистит сам каркас программы (ротор out, чистка in), а не клиент."
 when: API, API дома, API подпрограммы, program_api, файловый API, управление без скриптов, api/in, api/out, вкладка API, schema, api_call, prog_bridge_call, prog_host, prog_bridge_matrix, cli_call, турбо, poll, писарь, ротор out, API Creo, creoson
 priority: high
-date: 24.12.2026
+date: 25.12.2026
 executor: Cline
 ---
 
-# API ДОМА: АРХИТЕКТУРА И КОНТРАКТЫ (v2.2)
+# API ДОМА: АРХИТЕКТУРА И КОНТРАКТЫ (v2.3)
 
 **Домен:** дом. Единые дома (не дублируются): Закон №7 «Четыре Моста» и класс Р — `Prog\SKILL_prog_tool_template.md`; адреса — `CORE\CULTURE_files.md`; реестр аудита/гейт мостов — `D:\AI\tools\AUDIT_PROGRAMM\README.md`; API Creo — `Creo\API\_INDEX.md`; эталон каркаса — `D:\AI\tools\agent\frame_reference.json`; план — `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_API.md`.
 
@@ -58,6 +58,14 @@ executor: Cline
 - Write без `"apply": true` → отказ `ok: false` до движка.
 - Гейты переносимости/мостов (`tool_contract.py`, `AUDIT_PROGRAMM\check\bridge_check.py`) → `0` ошибок.
 
-## 7. Связи и история
+## 7. Эталон V3 — шина и сервисы (детали — `CORE\references\ETALON_V3.md`)
+- **Hexagonal:** ядро не знает канал; адаптер импортирует ядро, не наоборот; пути от `__file__`, fallback `data\`/`log\` рядом.
+- **Discovery (SSOT):** реестр — авто-скан `tool.json` по `tools\`; `commands` (JSON Schema) = `schema()` адаптера.
+- **Конверт (JSON-RPC 2.0 + trace):** запрос `{jsonrpc,id,cmd(=method),params,trace_id,idem_key}`; ответ `{jsonrpc,id,result|error{code,message,data},trace_id}` (result XOR error); `trace_id` от входа до `home_log`; `command/args` запрещены, `detail`=алиас `data`.
+- **Сервис (IETF Health):** `status` (`pass|warn|fail`, `version`, `checks{db,storage,dependencies}`, `output`), `schema`, `settings_get/set`, `db_health`, `db_maintenance` — из любого канала.
+- **Идемпотентность (Stripe):** «Ж» → `idem_key`; `in_flight/done/failed` под `threading.Lock`; повтор `done` = прежний `result`; `tmp+os.replace`.
+- **Чистый Писарь:** клиент `api\out` НЕ удаляет; очередью владеет только каркас.
+
+## 8. Связи и история
 - **Связи:** `Prog\SKILL_prog_tool_template.md` (Закон №7 + класс Р); `Prog\SKILL_prog_python_fileexchange.md` (атомарный обмен); `Prog\SKILL_prog_windows_gui.md` (вкладка «API» в Tkinter); `Python\SKILL_python_hidden_run.md` (тихий запуск).
-- **История:** v1.0 (30.11.2026) — свод API, Закон Писаря, турбо; v2.1 (24.12.2026) — тонкое ядро, вынос списка носителей, ссылки на `CULTURE_files.md`/`AUDIT_PROGRAMM`, контракты UP-014/UP-017.3/UP-018, грабли `rules`/`batch_params`; **v2.2 (24.12.2026) — сжатие ≤10 КБ (реальный размер ~8.6 КБ, исправлено прежнее ложное «~8.5»)**.
+- **История:** v1.0 (30.11.2026) — свод API, Закон Писаря, турбо; v2.1 (24.12.2026) — тонкое ядро, вынос списка носителей, ссылки на `CULTURE_files.md`/`AUDIT_PROGRAMM`, контракты UP-014/UP-017.3/UP-018, грабли `rules`/`batch_params`; **v2.2 (24.12.2026) — сжатие ≤10 КБ**; **v2.3 (25.12.2026) — Эталон V3 (6 стандартов), детали — `CORE\references\ETALON_V3.md`**.
