@@ -1,5 +1,5 @@
 ---
-name: skill-authoring-standard
+name: authoring_standard
 system: агенты
 description: Use when: стандарт авторства скиллов
 when: стандарт авторства скиллов, шаблон скилла, как писать скилл

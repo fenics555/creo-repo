@@ -1,5 +1,5 @@
 ---
-name: skill_creo_read_feature_types
+name: creo_read_feature_types
 system: Creo
 description: ВНУТРЕННИЕ ТИПЫ ФИЧ лежат в файле как английские коды (cutextrude, featround, dtmplane) рядом с русскими именами операций — читаются открытым текстом. Плюс: масса плавает между ревизиями, IEEE-754 тут ни при чём
 when: FEATTYPE, тип фичи, дерево построений, cutextrude, featround, dtmplane, ВЫТЯГИВАНИЕ, СКРУГЛЕНИЕ, масса, ревизия, CREOSON feature:list

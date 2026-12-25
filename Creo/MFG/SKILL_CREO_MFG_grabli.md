@@ -1,4 +1,4 @@
-name: creo-mfg-grabli
+name: CREO_MFG_grabli
 system: Creo
 description: Use when: грабли папки ПРОЗИВОДСТВЕННЫЕ_НАСТРОЙКИ — противоречия режимов и библиотек
 when: грабли, дубли, единицы, коллизии, пресеты ЧПУ

@@ -1,5 +1,5 @@
 ---
-name: skill_creo_file_format
+name: creo_file_format
 system: Creo
 description: ПОЛНЫЙ АНАТОМИЧЕСКИЙ СКЕЛЕТ файла .prt/.asm — оглавление #UGC_TOC с именами 28+ секций, смещениями и длинами; формат записи typed_data(<КЛАСС>) с полями и длинами; история ревизий в тексте
 when: анатомия файла, оглавление, TOC, секции, SolidPrimdata, AllFeatur, FeatDefs, MdlRefInfo, LargeText, typed_data, как читать файл целиком

@@ -1,5 +1,5 @@
 ---
-name: cline-cleanup-maintenance
+name: ide_cline_cleanup_maintenance
 system: CLINE
 description: Схема хранения истории Cline и безопасная ротация/очистка по окну N дней. Папки sessions\<id>\, SQLite-индекс db\sessions.db (+WAL), поисковый индекс db\session-search.db, логи. Протокол: закрыть Code.exe/Cline.exe, проверить блокировку БД, бэкап, синхронное удаление папок + строк + VACUUM.
 when: чистка истории cline, ротация сессий cline, sessions.db, session-search.db, WAL, очистка .cline\data, clean_cline_20d.py, обслуживание cline, бэкап сессий, taskHistory

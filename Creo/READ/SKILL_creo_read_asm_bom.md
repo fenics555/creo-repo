@@ -1,5 +1,5 @@
 ---
-name: skill_creo_read_asm_bom
+name: creo_read_asm_bom
 system: Creo
 description: Чтение состава сборок (.asm) прямо из байтов — заголовок UGC как текст, @model_name, @comp_ids, d N (имя.PRT), поле to_name, фильтр ASSEM_MFG
 when: сборка, .asm, состав изделия, BOM, спецификация, компоненты, ASSEM_MFG, to_name, model_name, comp_ids, обёртка, ЧПУ

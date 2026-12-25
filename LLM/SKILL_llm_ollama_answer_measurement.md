@@ -1,5 +1,5 @@
 ---
-name: llm-answer-measurement
+name: llm_ollama_answer_measurement
 system: PROMPT
 description: Измерение ответов локальных моделей: content = ответ, thinking = размышление, пустой content при непустом thinking = класс провала T; num_predict ограничивает суммарную генерацию размышления с ответом; гибридный режим think/num_predict. Объединено из SKILL_llm_ollama_num_predict_for_reasoning_models.md + SKILL_llm_ollama_answer_vs_thinking.md.
 when: замер моделей на loop_revive_test.py; модель отвечает пустым content; done_reason=length; reasoning-модели (gpt-oss, deepseek-r1, qwen с thinking); решение "какой num_predict ставить"; балл модели ниже ожидания и падает при смене лимита; content vs thinking; подмена полей измерения

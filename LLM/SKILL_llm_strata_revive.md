@@ -1,5 +1,5 @@
 ---
-name: strata_revive
+name: llm_strata_revive
 system: STRATA
 description: Алгоритм реанимации стека (llm_router + Strata) после перезагрузки системы или сбоя сервисов.
 when: после перезагрузки, не цепляются модели, stand_gateway, ключ Strata, 401, llm_router, рестарт, не работает API

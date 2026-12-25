@@ -1,4 +1,4 @@
-name: creo-mfg-tooling-holders
+name: CREO_MFG_tooling_holders
 system: Creo
 description: Use when: библиотека инструмента Creo NC — .tpm, 3D-модели, оправки/патроны, VERICUT .tls
 when: tpm, tool setup, holder, оправка, патрон, solid tool models, vericut tls

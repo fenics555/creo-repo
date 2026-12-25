@@ -1,4 +1,4 @@
-name: creo-mfg-feeds-speeds
+name: CREO_MFG_feeds_speeds
 system: Creo
 description: Use when: режимы резания Creo NC — как штатно считается n и F из Vc, fz, z, D
 when: feeds, speeds, surface speed, подача на зуб, SPINDLE_SPEED, CUT_FEED, tpm

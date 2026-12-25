@@ -1,5 +1,5 @@
 ---
-name: window-measure
+name: ide_window_measure
 system: IDE-агенты
 description: Use when: замер заполнения окна ноги любой IDE-среды. ЕДИНСТВЕННАЯ точка формулы замера для ветки IDE\ (Cline — .cline\sessions + globalState.json, Kilo Code — kilo.db mode=ro).
 when: замер окна, inputTokens, contextWindow, num_ctx, kilo.db, step-finish, MAX_CTX, заполнение окна, футер окно

@@ -1,5 +1,5 @@
 ---
-name: skill_creo_read_mass_double
+name: creo_read_mass_double
 system: CREO
 description: Чтение массы/объёма/площади из .prt — ФОРМАТ НАЙДЕН и проверен 6/6 против JLINK (структура e3 32 + 7 байт, восстановление ведущего байта по плотности)
 when: DOUBLE, MASS, PRO_MP_MASS, PRO_MP_VOLUME, PRO_MP_AREA, mass_properties, ведущий байт, плотность, JLINK, mass_probe

@@ -1,4 +1,4 @@
-name: creo-mfg-relations-templates
+name: CREO_MFG_relations_templates
 system: Creo
 description: Use when: формулы/отношения и шаблоны операций в Creo NC (Relations, Process Table)
 when: relations, уравнения, шаблон, process table, наследование параметров, udf

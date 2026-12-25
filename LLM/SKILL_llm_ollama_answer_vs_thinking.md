@@ -1,4 +1,4 @@
-name: answer-vs-thinking
+name: llm_ollama_answer_vs_thinking
 system: PROMPT
 description: УКАЗАТЕЛЬ — тело скилла перенесено в SKILL_llm_ollama_num_predict_for_reasoning_models.md (LLM answer measurement). Читать основной файл.
 when: content vs thinking, подмена полей измерения, см. SKILL_llm_ollama_num_predict_for_reasoning_models.md

@@ -1,5 +1,5 @@
 ---
-name: ollama-model-size-and-arch-selection
+name: llm_ollama_model_size_and_arch_selection
 system: ОБЩЕЕ
 description: Как выбирать модель под локальную карту — проверка параметров/активных, arch и размера кванта ДО закачки (vLLM-рецепты + HF API).
 when: выбор модели, новая архитектура, сколько параметров, активные параметры, влезет ли модель, MoE, A3B, A4B, квант, GGUF, скачать модель, ollama pull не работает, размер модели

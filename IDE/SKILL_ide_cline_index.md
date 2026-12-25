@@ -1,5 +1,5 @@
 ---
-name: cline-index
+name: ide_cline_index
 system: CLINE
 description: Вход направления Cline (VS Code / claude-dev) — как Cline грузит правила и скиллы, шаблон промпта, выживание ноги, аудит сессий. Схема, которой стенд имитирует Cline.
 when: cline, клайн, механизм правил cline, шаблон промпта cline, {{CLINE_RULES}}, схема claude-dev, роли/обряд, extension.js, выживание в cline, аудит сессии

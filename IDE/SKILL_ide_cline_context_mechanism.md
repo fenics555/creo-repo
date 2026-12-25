@@ -1,5 +1,5 @@
 ---
-name: cline-context-mechanism
+name: ide_cline_context_mechanism
 system: repo
 description: Как Cline грузит ПРАВИЛА и СКИЛЛЫ в контекст модели (раскопано в extension.js 4.1.24). Нужно для своего механизма.
 when: механизм правил, подгрузка скиллов, как клин читает rules, use_skill, контекст модели, свой загрузчик

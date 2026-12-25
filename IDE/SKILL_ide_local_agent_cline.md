@@ -1,5 +1,5 @@
 ---
-name: local-agent-cline
+name: ide_local_agent_cline
 system: общее
 description: Use when: локальная модель ИИ работает в VS Code / Cline — как не вылетать, как жить в ограниченном контексте, где что лежит, протокол REVIVE
 when: Cline, локальная модель, gemma, выживание, вылет, контекст, транспорт, редактор, крах, REVIVE

@@ -1,5 +1,5 @@
 ---
-name: strata_index
+name: llm_strata_index
 system: STRATA
 description: Всё про локальный сервер Strata (модели Qwen3.8/Qwen3.6, порт 18500, ключ sk-strata, подключение Kilo Code/Cline); вход и решённые вопросы + что изучить, чтобы Strata работала как Ollama (автоподгрузка и смена модели «на лету» для любого клиента).
 when: strata, страта, qwen3.8, qwen3.6, 18500, sk-strata, missing or wrong API key, subagent, субагент не работает, локальная модель, модель в оперативке, ollama-like, автоподгрузка модели, смена модели

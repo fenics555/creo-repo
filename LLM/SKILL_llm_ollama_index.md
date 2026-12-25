@@ -1,5 +1,5 @@
 ---
-name: ollama-index
+name: llm_ollama_index
 system: ОБЩЕЕ
 description: Вход в направление Ollama — локальный раннер моделей. От хелпа и документации до измерений: где что лежит, что уже изучено, с чего начинать нога.
 when: ollama, раннер моделей, num_predict, num_ctx, think, reasoning, content, thinking, OLLAMA_HOST, OLLAMA_LOAD_TIMEOUT, ollama ps, ollama serve, измерение локальных моделей, стенд loop_revive_test

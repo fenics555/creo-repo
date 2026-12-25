@@ -1,4 +1,4 @@
-name: creo-mfg-post-vericut
+name: CREO_MFG_post_vericut
 system: Creo
 description: Use when: постпроцессоры Creo NC (uncx01, G-Post) и связка с VERICUT
 when: постпроцессор, uncx01, INTCOM, CL, MCD, vericut, gph, workcell
