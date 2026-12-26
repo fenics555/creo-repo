@@ -1,4 +1,4 @@
-import sys, os, re, collections
+import sys, os, re, collections, json, urllib.request
 sys.path.insert(0, r'D:\AI\repo\Creo\TOOLS\ftype_probe')
 import creo_json as cj
 

@@ -157,6 +157,33 @@ else:
     print('\nВЫВОД: связки нет. Прежние "305 найдено" — ложное срабатывание '
           'substring-поиска, а не записи.')
 
+def u16(b):
+    return (b[0] << 8) | b[1]
+
+REC = re.compile(
+    rb'\xe3\xc0(..)(..)(?:\xf6)?\xc0(..)'
+    rb'([\w\xd0-\xd1][\w\xd0-\xd1 ]{1,30}?)\x00'
+    rb'\xc0(..)(.)(\w+)\x00',
+    re.S)
+
+st = ms
+
+recs = []
+for m in REC.finditer(st):
+    try:
+        nm = m.group(4).decode('utf-8')
+    except Exception:
+        nm = m.group(4).decode('latin-1')
+    recs.append({
+        'A': u16(m.group(1)), 'B': u16(m.group(3)),
+        'C': u16(m.group(5)), 'flag': m.group(6)[0],
+        'name': nm.strip(), 'type': m.group(7).decode(),
+    })
+
+kids = collections.defaultdict(list)
+for r in recs:
+    kids[r['B']].append(r)
+
 print('\n--- диагностика: что на самом деле значит B ---')
 # если B = предок, то у каждого B должен быть ребёнок. Проверим обратное:
 without_kid = [b for b in {r['B'] for r in recs} if b not in kids or not kids[b]]

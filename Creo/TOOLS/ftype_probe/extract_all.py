@@ -1,4 +1,4 @@
-import sys
+import sys, re
 sys.path.insert(0, r'D:\AI\repo\Creo\TOOLS\ftype_probe')
 from creo_sections import read_toc
 
