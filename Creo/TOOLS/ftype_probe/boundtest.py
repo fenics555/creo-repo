@@ -13,7 +13,7 @@ import re, sys, io, os, collections
 
 MARK = {0xF8: 'F8', 0xF7: 'F7', 0xFB: 'FB', 0xE0: 'E0', 0xE3: 'E3',
         0xF1: 'F1', 0xF2: 'F2', 0xF6: 'F6', 0x84: '84', 0xE1: 'E1',
-        0xF9: 'F9', 0xC0: 'C0', 0xFB: 'FB'}
+        0xF9: 'F9', 0xC0: 'C0'}
 
 def load(p):
     with open(p, 'rb') as f:
