@@ -21,7 +21,7 @@ def analyze(path, label):
     # Проверяем: есть ли кириллица в текстовой части?
     head = d[:first_bin or 200000]
     ru = set()
-    for m in re.finditer(rb'[А-Яа-яЁё]{4,}', head):
+    for m in re.finditer(rb'(?:\xd0[\x81\x90-\xbf]|\xd1[\x80-\x8f\x91]){4,}', head):
         ru.add(m.group(0).decode('utf-8'))
     print('  кириллица В ТЕКСТОВОЙ ЧАСТИ: %d уникальных' % len(ru))
     if ru:
