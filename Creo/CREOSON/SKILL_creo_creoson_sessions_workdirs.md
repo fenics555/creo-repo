@@ -18,7 +18,7 @@ priority: critical
 - [6. ЖИВЫЕ ПРОБЫ УПРАВЛЕНИЯ CREO (17.09.2026)](#6-живые-пробы-управления-creo-17092026) — §6–§7 ([ref](references/creo_creoson_live_probes_ref.md))
 - [7. ДВЕ СЕССИИ И ЧУЖАЯ РАБОЧАЯ ПАПКА — горький урок 17.09.2026](#7-две-сессии-и-чужая-рабочая-папка--горький-урок-17092026) — §6–§7 ([ref](references/creo_creoson_live_probes_ref.md))
 - [8. ЧТО kill_creo ДЕЛАЕТ С JVM И КАК УБИВАТЬ НУЖНЫЙ ИНСТАНС (18.09.2026)](#8-что-kill_creo-делает-с-jvm-и-как-убивать-нужный-инстанс-18092026) — §8–§10 ([ref](references/creo_creoson_kill_creo_and_jvm_ref.md))
-- [9. ЭКСПЕРИМЕНТ «НЕСКОЛЬКО CREO — УБИТЬ ТОЛЬКО НУЖНЫЙ» (19.09.2026)](#9-эксперимент-«несколько-creo--убить-только-нужный»-19092026) — §8–§10 ([ref](references/creo_creoson_kill_creo_and_jvm_ref.md))
+- [9. ЭКСПЕРИМЕНТ «НЕСКОЛЬКО CREO — УБИТЬ ТОЛЬКО НУЖНЫЙ» (19.09.2026)](#9-эксперимент-несколько-creo--убить-только-нужный-19092026) — §8–§10 ([ref](references/creo_creoson_kill_creo_and_jvm_ref.md))
 - [10. ВТОРОЙ CREOSON ПРИ ДВУХ CREO — ОТКАЗ И ПАДЕНИЕ JVM (22.09.2026)](#10-второй-creoson-при-двух-creo--отказ-и-падение-jvm-22092026) — §8–§10 ([ref](references/creo_creoson_kill_creo_and_jvm_ref.md))
 
 ## 1. СЕССИИ: что такое sessionId

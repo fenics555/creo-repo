@@ -19,7 +19,7 @@ date: 24.12.2026
 - [0ж. АВТОНОМНАЯ ГЕОМЕТРИЯ БЕЗ CREO (прорыв 16.12.2026, z1.prt/z2.prt)](#0ж-автономная-геометрия-без-creo-прорыв-16122026-z1prtz2prt) — §0ж ([ref](references/creo_raw_reader_autonomous_geometry_ref.md))
 - [0з. РЕГЕНЕРАЦИЯ И ИСПОЛНЕНИЯ (16.12.2026)](#0з-регенерация-и-исполнения-16122026) — §0з–§3 ([ref](references/creo_raw_reader_regen_executions_and_roadmap_ref.md))
 - [1. Описание метода (The "How")](#1-описание-метода-the-how) — §0з–§3 ([ref](references/creo_raw_reader_regen_executions_and_roadmap_ref.md))
-- [2. Выявленные «Грабли» (КРАШ-точки)](#2-выявленные-«грабли»-краш-точки) — §0з–§3 ([ref](references/creo_raw_reader_regen_executions_and_roadmap_ref.md))
+- [2. Выявленные «Грабли» (КРАШ-точки)](#2-выявленные-грабли-краш-точки) — §0з–§3 ([ref](references/creo_raw_reader_regen_executions_and_roadmap_ref.md))
 - [3. Дорожная карта (Roadmap)](#3-дорожная-карта-roadmap) — §0з–§3 ([ref](references/creo_raw_reader_regen_executions_and_roadmap_ref.md))
 
 ## 0. КАК ВЫЗВАТЬ (владелец, 15.10.2026) — ОБЯЗАТЕЛЬНО ПРОЧИТАТЬ ПЕРЕД ИСПОЛЬЗОВАНИЕМ
