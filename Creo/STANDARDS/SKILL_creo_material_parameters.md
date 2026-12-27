@@ -109,6 +109,8 @@ PRO_UNIT_MASS · PRO_UNIT_LENGTH · PRO_UNIT_SYS
 - `Creo\STANDARDS\CARDS\MATERIALS_INDEX.md` — карточки 20 марок (`*.json`).
 - `Creo\READ\SKILL_creo_read_core.md` §8.7.5 — `config.pro` и пути склада.
 - Инструмент чтения дома: `D:\AI\tools\agent\plm_reader\`.
+см. [ref](references/material_formats_and_dictionaries_ref.md) §7
+
 ## 12. 🔴🔴 ПРАВИЛА PTC О ДОПУСТИМЫХ ЗНАЧЕНИЯХ (06.11.2026, ПЕРВОИСТОЧНИК)
 **⇒ Ни один файл библиотеки не имеет своей кривой усталости** — все на `'unknown:2331'`.
 см. [ref](references/material_ptc_rules_ref.md)

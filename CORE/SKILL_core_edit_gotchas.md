@@ -44,9 +44,10 @@ executor: Cline
 2. Кириллицу и сложные строки — только через файл.
 см. [ref](references/edit_grabli_console_and_powershell_ref.md)
 
+## 5. (полный §5 — ref)
 ## 6. `old_text` НЕ СОВПАЛ — СМ. §1
 ## 7. РЕГУЛЯРКИ: LOOKBEHIND ПЕРЕМЕННОЙ ДЛИНЫ НЕ ПОДДЕРЖАН
-см. [ref](references/edit_grabli_console_and_powershell_ref.md)
+[якорь](references/edit_grabli_console_and_powershell_ref.md#-7-регулярки-lookbehind-переменной-длины-не-поддержан)
 
 ## 8. ЯКОРЬ «ЗАГОЛОВОК» СЪЕДАЕТ РАЗДЕЛ
 см. [ref](references/edit_grabli_editor_and_anchors_ref.md)
@@ -82,6 +83,9 @@ $p='<файл>'; $b=[IO.File]::ReadAllBytes($p); $s=[IO.File]::ReadAllText($p)
 ## 17. ФУНКЦИЯ «ЧТЕНИЕ» МОЖЕТ ПИСАТЬ — ПРОБА ИСПОРТИЛА ЖИВЫЕ НАСТРОЙКИ
 см. [ref](references/edit_grabli_encoding_and_runtime_ref.md)
 
+## 18. (полный §18 — ref)
+## 19. (полный §19 — ref)
+
 ## 20. POWERSHELL `-eq` НЕ РАЗЛИЧАЕТ РЕГИСТР → ПРАВКА ПРОПУСКАЕТСЯ
 см. [ref](references/edit_grabli_console_and_powershell_ref.md)
 
@@ -99,6 +103,8 @@ $s = $v.ToString('0.000000e-00',$inv)    # -> "2.780000e-06"  (ТОЧКА)
 `.frm.1`, `.prt`, `.asm`, `.drw` — только через Creo. Текстовые правки — `.mtl`, `.mat`, `.pro`, `.inf`, `.txt`, `.md`.
 см. [ref](references/edit_grabli_encoding_and_runtime_ref.md)
 
+## 24. (полный §24 — ref)
+
 ## 25. ТРАНСПОРТ `run_commands`
 1. Таймаут 30 с, `python -c` запрещён, `Test-Path` перед чтением созданного — `.clinerules` §4.5; §13 этого скилла.
 см. [ref](references/edit_grabli_console_and_powershell_ref.md)
@@ -109,6 +115,8 @@ $s = $v.ToString('0.000000e-00',$inv)    # -> "2.780000e-06"  (ТОЧКА)
 
 ## 27. МАТЕРИАЛЫ CREO: «МОЛЧАЛИВЫЙ ОТСЕВ» `.mtl`
 см. [ref](references/edit_grabli_encoding_and_runtime_ref.md)
+
+## 28. (полный §28 — ref)
 
 ## 29. POWERSHELL 5.1: BOM, HEREDOC, `&` И ЛОМАЮЩИЕСЯ JSON (09.12.2026)
 читаться (`Unexpected UTF-8 BOM`), smoke/версия упали. Лечение — только явный UTF-8 без BOM:
