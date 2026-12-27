@@ -1,6 +1,6 @@
 # SKILL_creo_jlink_raster_render (reference)
 
-> Нарезка F-3 (проход 6, 27.12.2026): main [SKILL_creo_jlink_raster_render.md](../SKILL_creo_jlink_raster_render.md) — оглавление и якоря; сюда перенесено дословно (фактически: §9–§12, §8, §8).
+> Нарезка F-3 (проход 6, 27.12.2026): main [SKILL_creo_jlink_raster_render.md](../SKILL_creo_jlink_raster_render.md) — оглавление и якоря; сюда перенесено дословно (фактически: §9–§12, ЖИВЫЕ ФАКТЫ 23.12.2026, ЭТАП 1, §8).
 
 ## 9. ЖИВОЙ ПРОГОН 22.12.2026 — модуль `D:\AI\tools\agent\creo_render` (ФАКТ)
 - Запуск: GUI-Creo **скрыто** `parametric.exe -i:rpc_input` (без `-g:no_graphics`), start-in `Z:\PTC\CREO-START\START-STD`;
