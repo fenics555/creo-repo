@@ -1,6 +1,6 @@
 # PLM Core (reference)
 
-> Правила и красные линии остаются в main [SKILL_creo_plm_core.md](../SKILL_creo_plm_core.md) §11–§14. Сюда перенесено дословно (F-3, 27.12.2026).
+> Правила и красные линии остаются в main [SKILL_creo_plm_core.md](../SKILL_creo_plm_core.md) §11–§12. Сюда перенесено дословно (F-3, 27.12.2026).
 
 ## 11. PLM READER: ВКЛАДКА «СВОЙСТВА ДЕТАЛИ» (04.10.2026)
 

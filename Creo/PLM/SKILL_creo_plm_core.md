@@ -11,8 +11,8 @@ date: 24.12.2026
 > Нарезка батчем F-3 (проход 3, 27.12.2026): весь текст перенесён дословно в `references/`; здесь — оглавление и якоря разделов.
 ## Оглавление (references)
 - [plm_core_card_and_extra_ref.md](references/plm_core_card_and_extra_ref.md) — блоки без номеров: карта производства, история «до», факты прочки, данные из тела модели
-- [plm_core_sizes_and_base_ref.md](references/plm_core_sizes_and_base_ref.md) — §11–§14
-- [plm_core_window_and_hygiene_ref.md](references/plm_core_window_and_hygiene_ref.md) — §15–§19
+- [plm_core_sizes_and_base_ref.md](references/plm_core_sizes_and_base_ref.md) — §11–§12
+- [plm_core_window_and_hygiene_ref.md](references/plm_core_window_and_hygiene_ref.md) — §13–§19
 - [plm_core_split_settings_and_roots_ref.md](references/plm_core_split_settings_and_roots_ref.md) — §20–§27
 
 ## 11. PLM READER: ВКЛАДКА «СВОЙСТВА ДЕТАЛИ» (04.10.2026) (полный §11 — [ref](references/plm_core_sizes_and_base_ref.md))
