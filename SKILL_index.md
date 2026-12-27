@@ -55,7 +55,7 @@ date: 30.11.2026
 
 Подразделы `Creo\` (в каждом есть свой `_INDEX.md`):
 | - **PLM Core & Archives:** `Creo\PLM\SKILL_creo_plm_core.md` (main 4392 B / 36 строк, нарезан F-3 проход 3: 4 ref в `Creo\PLM\references\` — 10100/10608/24006/16842 B; §26 — единый дом `allowed_roots`, гейт `network_blocked`; §27 — Река/Цветок-Роза вкладки PLM; §23 — статус `plm_toolwin`), `Creo\PLM\SKILL_creo_plm_archives.md` |
-- **`API\`:** `SKILL_creo_creojs_api.md` (Creo.JS / `pfc*`), `SKILL_creo_api_ecosystem.md` (каналы API: OTK, JLINK, VB, Web.Link, CREOSON), справочник по справке CREO13 (вписано 15.12.2026): `SKILL_creo_api_overview_help.md` — **critical**; справочник Common Files (Этап 5, 15.12.2026): `SKILL_creo_sdk_examples_common_files.md`, `SKILL_creo_jlink_raster_render.md` (рендер/растр через J-Link: чего нет в API — PNG, альфа, DPI > 600, фон; DisplayStyle, датумы, PDF из чертежа) — **critical**. Смежная тема (API **программ дома**) — `CORE\SKILL_core_api.md`.
+- **`API\`:** `SKILL_creo_creojs_api.md` (Creo.JS / `pfc*`), `SKILL_creo_api_ecosystem.md` (каналы API: OTK, JLINK, VB, Web.Link, CREOSON), справочник по справке CREO13 (вписано 15.12.2026): `SKILL_creo_api_overview_help.md` — **critical**; справочник Common Files (Этап 5, 15.12.2026): `SKILL_creo_sdk_examples_common_files.md`, `SKILL_creo_jlink_raster_render.md` (main 5593 B / 40 строк, нарезан F-3 проход 6: 4 ref в `Creo\API\references\` — 3393/6287/14706/16680 B; рендер/растр через J-Link: чего нет в API — PNG, альфа, DPI > 600, фон; DisplayStyle, датумы, PDF из чертежа) — **critical**. Смежная тема (API **программ дома**) — `CORE\SKILL_core_api.md`.
 - **`DOCS\`:** `SKILL_creo_docs_map.md` (карта документации, хелпов и PDF в установке Creo) — **high**; справочник по справке CREO13 (вписано 15.12.2026): `SKILL_creo_dtl_options_help.md`.
 - **`CREOSON\`:** `SKILL_creo_creoson_workflow.md`, `SKILL_creo_creoson_complete.md`, `SKILL_creo_creoson_sessions_workdirs.md`, `SKILL_creo_commands.md`, `SKILL_creo_creoson_write_rules.md`, `SKILL_creo_creoson_rename_mechanism.md`, `SKILL_creo_creoson_probe_method.md`, `SKILL_creo_creoson_routine.md`, `SKILL_creo_creoson_pfc_map.md` — **critical**.
 - **`COPY\`:** `SKILL_creo_copy_assembly_project.md` (умная копия проекта со спутниками и семействами), `SKILL_creo_copy_rename.md` — **critical**.
@@ -116,7 +116,7 @@ date: 30.11.2026
 ---
 
 ### 4. PDF, Web, Интерфейсы и Спецнаправления
-- **PDF (`PDF\`):** `PDF\SKILL_pdf_index.md` (вход), `PDF\SKILL_pdf_routine.md` (**critical**, вывод и обновление PDF чертежей), `PDF\SKILL_pdf_control.md` (**high**, контроль дублей и пар).
+- **PDF (`PDF\`):** `PDF\SKILL_pdf_index.md` (вход), `PDF\SKILL_pdf_routine.md` (**critical**, main 4655 B / 39 строк, нарезан F-3 проход 6: 4 ref в `PDF\references\` — 2868/7891/12780/13077 B, вывод и обновление PDF чертежей), `PDF\SKILL_pdf_control.md` (**high**, контроль дублей и пар).
 - **Web и Визия (`Web\`):** `Web\SKILL_web_index.md`, `SKILL_web_vision_limits.md` (границы чтения сайтов и изображений).
 - **Окна GUI (`Prog\`):** `Prog\SKILL_prog_windows_gui.md` — **critical**, Tkinter-стандарт дома: `ui_common.make_root`/`minsize`, `Thread + root.after`, дизайн-константы, README/СТОП, `SettingsTable`, `result_tree` + `summary` (процент), `RulesEditor`, приёмка `design_check.py`/`win_check`.
 - **Очистка сборок (`Ветерок\`):** `Ветерок\SKILL_veterok_index.md` (вход), `SKILL_veterok_postregen.md`, `SKILL_veterok_creoson_gotchas.md`, `SKILL_veterok_program.md`.
