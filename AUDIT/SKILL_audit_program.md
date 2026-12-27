@@ -27,7 +27,7 @@ when: аудит программы, проверка инструмента, ч
 ## 3. ТЯЖЁЛОЕ — ПО ФАКТУ, А НЕ ПО СПИСКУ (полный §3 — [ref](references/audit_essence_ref.md))
 ## 4. МУСОР — СРАЗУ (с честной оговоркой) (полный §4 — [ref](references/audit_essence_ref.md))
 ## 5. ГРАБЛИ, ПРОВЕРЕННЫЕ НА ЖИЗНИ (02.10.2026, plm_reader) (полный §5 — [ref](references/audit_grabli_wave1_ref.md))
-## 6. ОТЧЁТ (полный §6 — [ref](references/audit_grabli_wave1_ref.md))
+## 6. ОТЧЁТ (полный §6 — [ref](references/audit_essence_ref.md))
 ## 7. НОВЫЕ ГРАБЛИ АУДИТА ПРОГРАММЫ (02.10.2026, orphan_scan) (полный §7 — [ref](references/audit_grabli_wave1_ref.md))
 ## 8. ГРАБЛИ 02.10.2026, config_audit (вторая нога) (полный §8 — [ref](references/audit_grabli_wave1_ref.md))
 ## 9. ГРАБЛИ 02.10.2026, copy (служба копирования) (полный §9 — [ref](references/audit_grabli_wave1_ref.md))
