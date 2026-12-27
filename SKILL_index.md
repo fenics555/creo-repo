@@ -44,7 +44,7 @@ date: 30.11.2026
 
 | - **Общие грабли:** `CORE\SKILL_core_grabli_general.md` (main 8231 B / 144 строк, нарезан F-3 проход 8: дословные TOC-строки и указатели — 4 ref в `CORE\references\` — 5304/4653/3011/9901 B; тела — `CHRONICLE.md`) |
 | - **Грабли СТЕНДА (журнал ошибок стенда):** `D:\AI\tools\agent_settings\ГРАБЛИ\ГРАБЛИ.md` (свой git-репо) |
-| - **Грабли PLM:** `Creo\PLM\SKILL_creo_plm_grabli.md` (main 7283 B / 119 строк, нарезан F-3 проход 9: дословные TOC-строки и указатели — 3 ref в `Creo\PLM\references\` — 4771/7375/6502 B; тела — `CHRONICLE.md`) |
+| - **Грабли PLM:** `Creo\PLM\SKILL_creo_plm_grabli.md` (main 7283 B / 118 строк (.Count), нарезан F-3 проход 9: дословные TOC-строки и указатели — 3 ref в `Creo\PLM\references\` — 4771/7375/6502 B; тела — `CHRONICLE.md`) |
 | - **Грабли Creo:** `Creo\SKILL_creo_grabli.md` (main 8694 B / 141 строк, нарезан F-3 проход 8: дословные TOC-строки и указатели — 4 ref в `Creo\references\` — 5283/5968/8723/3239 B; тела — `CHRONICLE.md`) |
 
 ---
@@ -123,7 +123,7 @@ date: 30.11.2026
 - **Архив B&W/ОКНА (урна):** `D:\AI\tmp\log\urn\repo_cleanup_2026-12-09\B&W\` и `...\ОКНА\` — исторические конспекты (плагины SMART*, 52 проверки SMARTUpdate, дизайн окон). Не руководство: взятое в развитие зафиксировано в `D:\AI\ЭСТАФЕТЫ\PLAN_AGENT_EVOLUTION.md`, живой стандарт окон — `Prog\SKILL_prog_windows_gui.md`.
 - **Трейлы (`Трейлы\`):** `Трейлы\SKILL_trails_index.md` (журнал сессий Creo `TRAIL_JOURNAL.md`).
 - **Локальные модели (узел `LLM\`, плоский):** `LLM\SKILL_llm_ollama_index.md` (**critical**, раннер Ollama), `LLM\SKILL_llm_ollama_answer_measurement.md`, `LLM\SKILL_llm_ollama_answer_vs_thinking.md`, `LLM\SKILL_llm_ollama_num_predict_for_reasoning_models.md`, `LLM\SKILL_llm_ollama_vram_orphan_runners.md`, `LLM\SKILL_llm_ollama_model_size_and_arch_selection.md`; Strata — `LLM\SKILL_llm_strata_index.md`, `LLM\SKILL_llm_strata_revive.md`. (Папки `OLAMA\` и `Strata\` ликвидированы 09.12.2026.)
-- **Проектирование промптов (`PROMPT\`):** `PROMPT\SKILL_prompt_index.md` (указатель правил проектирования промптов); также `PROMPT\SKILL_prompt_rules_edit_loop_ai.md` (правила правки промптов/правил ИИ; main 4009 B / 62 строк, нарезан F-3 проход 9: факты, команды, пути и красные линии — 4 ref в `PROMPT\references\` — 4687/3715/9248/9133 B).
+- **Проектирование промптов (`PROMPT\`):** `PROMPT\SKILL_prompt_index.md` (указатель правил проектирования промптов); также `PROMPT\SKILL_prompt_rules_edit_loop_ai.md` (правила правки промптов/правил ИИ; main 4009 B / 61 строк (.Count), нарезан F-3 проход 9: факты, команды, пути и красные линии — 4 ref в `PROMPT\references\` — 4687/3715/9248/9133 B).
 - **DPI-обход (`FENnotKVN\`):** `FENnotKVN\SKILL_fennotkvn_index.md` (архитектура 3 ОС, движки ciadpi/winws, формат strategies.json, маркер NEED_ENGINE_UPDATE); находки — `FENnotKVN\SKILL_fennotkvn_findings.md` (свободные туннели, поведение линии, аудит); T01/туннель — `FENnotKVN\SKILL_fennotkvn_t01.md`; грабли — `FENnotKVN\SKILL_fennotkvn_grabli.md`; продолжение — `FENnotKVN\SKILL_fennotkvn_continuation.md`; живой замер линии — `FENnotKVN\SKILL_fennotkvn_line_probe.md`; матрица транспортов 2026 — `FENnotKVN\SKILL_fennotkvn_transports.md`; Android v2 (ПК-тесты, libbox/line_diag, byedpi) — `FENnotKVN\SKILL_fennotkvn_android_v2.md`.
 
 ---
