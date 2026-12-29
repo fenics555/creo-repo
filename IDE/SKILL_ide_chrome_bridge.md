@@ -23,8 +23,8 @@ executor: Kilo
 - **React value-tracker:** `el.value=` игнорируется — только нативный сеттер `Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set` (fallback `HTMLInputElement`) + события `input`,`change`.
 - 🔴 **Пост-фактум: `content_present` первичен и обязателен** (текст в DOM вне composer; предки кнопки отправки исключаются; `message_found` обязателен при пост-чеке доставки, `cdp_chrome.py:306/347`). `editor_cleared` — вторичный (composer-зеркало даёт ложное «отправлено»). Конфиг — `extension/selectors.json` → `confirmation_default` (8000 мс, 2 pulls). Без подтверждения — честный `NO POST-FACTUM`, UI не пишет «отправлено».
 - **Ответ раунда** — только по НОВОМУ `sha256` + содержательному ответу; `read` с тем же `sha256`, что у прошлого ответа = новый send не доставлен.
-- 🔴 **Одна кнопка — штатная ручка `send_attach_wait`** (CLI/API/HTTP): attach → chip-гейт → send → пост-чек `message_found` → ожидание конца стриминга с таймаутом → верификация нового ответа (`bridge_core.py:746-773`). 🔴 **Запрещены фиксированные `sleep()` и одноразовые обёртки `deliver*.py`** — работа только этой ручкой.
-- **Вложения:** ≤5 за `send_files` (`bridge_core.py:656`, практика ≤10/сообщение); 🔴 **≤50 КБ на файл** (`ATTACH_MAX_FILE_BYTES`, `bridge_core.py:606`) — сверх мост сам режет по строкам (`_split_text_file`). Успех прикрепления — **chip-ready-гейт** (спиннер исчез, готовый чип, Send разблокирован; `cdp_chrome.py:702-703`), `set_ok:true` с `leaf:null` — НЕ успех. 🔴 **`send_files` НЕ повторять** при `EXT_TIMEOUT`/`NO_POST_FACTUM` — повторяй только `send` текста + Enter; иначе дубли чипов. Чипы копятся → чистка `navigate --url <chat_url>`.
+- 🔴 **Одна кнопка — штатная ручка `send_attach_wait`** (CLI/API/HTTP): attach → chip-гейт → send → пост-чек `message_found` → ожидание конца стриминга с таймаутом → верификация нового ответа (`bridge_core.py:794-821`). 🔴 **Запрещены фиксированные `sleep()` и одноразовые обёртки `deliver*.py`** — работа только этой ручкой.
+- **Вложения:** ≤20 файлов, ≤50 МБ/файл (`attach_max_*`); текст/код >50 КБ — сплит по строкам, **бинарники/PDF/CAD/архивы — сырьём без нарезки**. Успех — **гейт всех N чипов** (спиннер исчез, Send активен; `_js_attach_gate`), `leaf:null` — НЕ успех; после `↑` `chips_remaining==0`, иначе `ATTACH_CHIPS_STUCK`. ext: `attach_file` только ставит чипы — `send_attach_wait` досылает текст. 🔴 **`send_files` НЕ повторять** при `EXT_TIMEOUT`/`NO_POST_FACTUM` — только `send`+Enter. Чипы копятся → `navigate --url <chat_url>`.
 - `send` вернул `NO_POST_FACTUM` — норма: текст в композере; дожать `exec key --selector <textarea> --key Enter` → `read`.
 - `withLease` — эксклюзив debugger: deadline 9 с, TTL 11 с (`extension/background.js:21-22`).
 
@@ -56,7 +56,7 @@ executor: Kilo
 
 ## 7. Проба
 - Живой цикл на вкладке: `status` → `tab_select` → `send --text-file` → `read` (новый `sha256`, `content_present`).
-- Проба вложений — только `send_attach_wait` (≤5, chip-гейт, `message_found`, верификация нового ответа).
+- Проба вложений — только `send_attach_wait` (≤20, гейт всех N чипов, `message_found`, верификация нового ответа).
 
 ## 8. Связи
 - `ИЗУЧЕНО\chrome_kilo_bridge\STUDY_NOTES.md` — матрица, вложения, MV3, хроники.
