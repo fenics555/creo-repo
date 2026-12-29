@@ -35,8 +35,8 @@ executor: Kilo
 
 ## 4. Четыре моста (Закон №7) и приёмка Этапа 7
 - **CLI** — `python -X utf8 bridge_cli.py <cmd> [args] [--json]`.
-- **HTTP** — GET/POST ручки пульта (`/api/status|read|send|send_files|report|tabs|navigate|exec|ext/poll` …; список — README).
-- **Файловый API** — `api\in\*.json` → `api\out\*.json` (`bridge_api_adapter.py`, `tool.json`); сервисные ручки `status`/`schema`/`ping`. 🔴 Write-команды — только через file-API `poll_once` с `apply:true` под `_lock` (lookup/store `self._idem` строго `with self._lock`), а не прямым `safe_run` HTTP. Идемпотентность V3 §5: `idem_key`, `params_hash`→1003, `in_flight`→1003, `done`→replay, `IDEM_TTL=86400`, `trace_id` на write.
+- **HTTP** — GET/POST ручки пульта (`/api/status|read|send|send_files|report|tabs|navigate|exec|ext/poll|schema|ping` …; список — README); сервисные read-only POST без apply-гейта (bridge_http.py:57,128).
+- **Файловый API** — `api\in\*.json` → `api\out\*.json` (`bridge_api_adapter.py`, `tool.json`); сервисные ручки `status`/`schema`/`ping`. 🔴 Write-команды — только через file-API `poll_once` с `apply:true` под `_lock` (lookup/store `self._idem` строго `with self._lock`), а не прямым `safe_run` HTTP. Идемпотентность V3 §5: `idem_key`, `params_hash`→1003, `in_flight`→1003, `done`→replay, `IDEM_TTL=86400`, `trace_id` на write. Граница: `safe_run` вне idem-контура — повтор → 200 не 1003, live-smoke 29.12.
 - **Web UI** — `ui/index.html` + `ui/app.js` (для человека), ходит на HTTP.
 - Канал доставки: long-poll ext 20 с → `/api/ext/poll`; trusted-события — `chrome.debugger`; CDP 9222 — fallback до Stage 7.
 - Приёмка: живой цикл send→ответ→read; негативы; `node --check`/`py_compile`/`smoke_bridge.py`; гейт `home_log.py --gate --since <ts> --program chrome_kilo_bridge` → `ok:true, errors=0`. Не коммитить `config.json`, `journal\`, `logs\`, `state.json`, `tests\fixtures\`.
