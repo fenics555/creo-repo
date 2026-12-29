@@ -35,6 +35,7 @@ executor: Gemini
    - `D:\AI\tools\session_manager\` (**отдельный git-репо**) — сессии, `noga.py`, сторож `loop_watch.py`.
    - `D:\AI\tools\llm_router\` (**отдельный git-репо**) — шлюз LLM (`11510` / Ollama `11434`), PID-замок `api\.poller.lock`, отслеживаемый `log/llm_router.log` снят с трекинга.
    - `D:\AI\tools\chrome_kilo_bridge\` (**отдельный git-репо**) — мост Chrome (`11520`), `apply`-гейт на write-командах.
+   - Железо стенда FREZER-4 (29.12.2026): CPU Intel Core Ultra 9 285K (24 ядра, 8P+16E), GPU NVIDIA RTX 5060 Ti 16 ГБ (Blackwell), RAM 64 ГБ DDR5. Состав моста сайта на 29.12.2026: пульт 127.0.0.1:8770 + chrome_kilo_bridge 11520 — живые; батл 28.12 шёл через 11520.
    - `D:\AI\repo\` (**отдельный git-репо**) — база знаний (`SKILL_*.md` + подпапки `references/`), `CORE\CULTURE_files.md`, `CORE\SKILL_core_api.md` (v2.3), `CORE\references\ETALON_V3.md`, `Prog\SKILL_prog_tool_template.md` (V3), `IDE\SKILL_ide_subagent_orchestration.md` (раздел 10), `IDE\SKILL_ide_gemini_architect.md`.
    - `D:\AI\.clinerules` (идентичная копия в `D:\AI\repo\.clinerules`, синхронизация через `sync_clinerules.bat`): главный закон дома.
    - `D:\AI\tmp\log\`: журналы (`home\`, `agent\`, `plm_reader\`, `reports\REPORT_<задача>_<исполнитель>_<дата>.md`, `urn\`, `audit_trend\`).

@@ -16,6 +16,7 @@
 - Тема: `maksimsov`; Autoptimize 3.1.18; WP Super Cache.
 - Хостинг Beget: анти-бот — без cookie запросы к `/wp-admin/*` дают JS-челлендж; с `Cookie: beget=begetok` + UA Mozilla запрос проходит. Анонимный REST `/wp-json/` = 404.
 - Активные плагины (33): ACF free + pro, qTranslate-XT 3.16.1 (мультиязык через маркеры `[:ru]...[:en]` прямо в `post_title`), WooCommerce, duplicate-post, code-snippets, Google Site Kit, Yoast (таблицы `ms_yoast_*`), Permalink Manager Pro, Relevanssi, cyr2lat, classic-editor, disable-comments.
+- ФАКТ 28.12: пункты меню — в `ms_posts.post_title` (маркеры `[:ru]…[:]`) и `ms_terms.name` + таблица `qtranslate_term_name` (доказательство: `tmp\log\urn\kilo\peek\menu_detail.json`). Фикс меню F' — CSS-сниппет `WP_СНИППЕТ_CSS_ФИКС.php` id=11 (`display:none !important`, `#wrapper overflow-x: clip`), применён, motion-тест PASS.
 
 ## 2. Карточки products (CPT `products`)
 

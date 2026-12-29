@@ -87,5 +87,6 @@ executor: Kilo
 ## 21. V5.3+, 28.12.2026 — живой контракт (дом — README на Z:)
 - Приёмник: `post_type='products'`, таксономия `products-categoies` (`php:93,168`), статусы `draft|publish` (`:134`), publish приоритетнее draft (`:89,121`), дубль-контроль по `catalog_number` (`:137`); автосоздание — `create_if_missing=true` → `apply=1` + `wp_insert_post` (`:187`).
 - `action=preview` — только `thumb|gallery|both` (`:634`); стандарт пост-превью **940×940 + pHYs 39370** (1000 dpi, 24-bit, A2), raw-исходники рендера сохраняются.
+- ФАКТ 28–29.12: сниппеты-тумблеры раздельные — `WP_СНИППЕТ_ORPHAN_MEDIA.php` id=14 (активен, залит), `WP_СНИППЕТ_TEXT_EDIT.php` id=15 (сегменты qTranslate `[:ru]…[:]` — по слову владельца 29.12). Пульт 8770: bind 127.0.0.1 + Origin-гейт + `SEND_LOCK` на POST; Origin/`SEND_LOCK` — внедряемые; .htaccess на `uploads/steklo3d-backups/textedit/` — рекомендован (был только .s3d); фильтр `*_users`/`*_usermeta` в DB-бэкапе — к внедрению.
 - `push_player` — префлайт `player_preflight()` (`py:587,611`) перед отправкой, автобэкап кода сниппета в `wp_option` `steklo3d_snippet_backup_<id>` (`php:298`), `/api/push_player` с sha256 до/после.
 - Пульт `GET /` → 200; бэкапы правок — `backups\backup_2026-12-28\`.
